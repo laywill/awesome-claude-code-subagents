@@ -36,16 +36,16 @@ Display as a scannable list:
 ```
 ## Subagent Catalog
 
-### 01. Core Development
-api-designer, backend-developer, frontend-developer, fullstack-developer, ...
+### Review
+accessibility-tester, code-reviewer, dependency-auditor, license-auditor, research-analyst, security-auditor
 
-### 02. Language Specialists
-typescript-pro, python-pro, rust-engineer, golang-pro, ...
+### Test and Debug
+coverage-gap-filler, debugger, log-analyzer, regression-hunter, snapshot-updater
 
-### 03. Infrastructure
-cloud-architect, devops-engineer, kubernetes-specialist, terraform-engineer, ...
+### Infrastructure
+kubernetes-specialist, secret-rotator, terraform-engineer, windows-infra-admin
 
-[...continue for all 10 categories...]
+[...continue for every plugin...]
 ```
 
 ### Tips

@@ -51,7 +51,7 @@ def test_file_without_frontmatter_only_gets_whole_file_checks() -> None:
 
 @pytest.mark.parametrize(
     "directory",
-    ["categories/22-deployment-and-release", "categories/anything", "elsewhere"],
+    ["categories/production", "categories/anything", "elsewhere"],
 )
 def test_directory_plays_no_part(directory: str) -> None:
     text = make_agent(name="x")

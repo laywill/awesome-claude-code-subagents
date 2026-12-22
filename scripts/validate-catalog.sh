@@ -25,7 +25,7 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.." || exit 1
 # scripts/lint-enforced-categories.txt, and the pre-v3 catalog raises
 # thousands of warnings. By default they print as counts by rule and by
 # category. --verbose prints every warning; naming category directories
-# (e.g. 03-analysis-and-review) prints every warning for those. Arguments
+# (e.g. review) prints every warning for those. Arguments
 # change only what is printed, never what fails, so catalog_lint.py's --file,
 # which narrows what is linted, is refused here: run it directly instead.
 
@@ -231,7 +231,7 @@ elif [ "$badge_count" != "$actual_count" ]; then
   fail "the README badge says $badge_count subagents but the catalog holds $actual_count"
 fi
 
-marketplace_count=$(grep -oE 'Curated collection of [0-9]+' "$marketplace" 2>/dev/null | grep -oE '[0-9]+$')
+marketplace_count=$(grep -oE '[0-9]+ Claude Code subagents' "$marketplace" 2>/dev/null | head -n 1 | grep -oE '^[0-9]+')
 
 if [ -z "$marketplace_count" ]; then
   fail "could not find the subagent count in the $marketplace description"

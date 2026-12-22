@@ -18,31 +18,23 @@ There is no build system. The "source" is markdown; correctness means the manife
 
 ## Repository Structure
 
-13 risk-tiered categories under `categories/` (cut from 24 by decision record 0002, #395; #391 regroups them):
+Five plugins under `categories/`, one directory each, grouped by function (decision records [0001](docs/decisions/0001-group-by-function-derive-capability.md) and [0002](docs/decisions/0002-triage-agents-before-uplift.md), #391):
 
 ```text
-01-research-and-discovery/              # 🟢 Tier 1 | Research & exploration
-03-analysis-and-review/                 # 🟢 Tier 1 | Code analysis & audit
-04-documentation/                       # 🟢 Tier 1 | Docs & guides
-05-planning-and-estimation/             # 🟢 Tier 1 | Project planning
-09-testing-and-qa/                      # 🟡 Tier 2 | Testing & QA
-10-refactoring-and-modernization/       # 🟡 Tier 2 | Code improvement
-11-bug-fixing-and-debugging/            # 🟡 Tier 2 | Debugging & diagnostics
-16-dependency-and-package-management/   # 🟠 Tier 3 | Dependency management
-19-infrastructure-as-code/              # 🔴 Tier 4 | IaC & cloud
-20-security-and-secrets/                # 🔴 Tier 4 | Security hardening
-22-deployment-and-release/              # ⛔ Tier 5 | Production deployment
-23-production-ops-and-observability/    # ⛔ Tier 5 | Production operations
-24-production-data-ops/                 # ⛔ Tier 5 | Production data
+review/            # laywill-review         | findings: code, security, dependency, licence and a11y review; research
+test-and-debug/    # laywill-test-debug     | tests, debugging, logs, regressions in the local checkout
+maintenance/       # laywill-maintenance    | lint fixes, dependency upgrades, .NET modernisation, changelogs, plans
+infrastructure/    # laywill-infrastructure | live: Terraform, Kubernetes, Windows Server, secret rotation
+production/        # laywill-production     | live: deployments, incidents, production data
 ```
 
-**Risk Tier Guide:** Tier 1 (🟢) read-only/advisory · Tier 2 (🟡) local code changes · Tier 3 (🟠) data/dependencies/build · Tier 4 (🔴) external systems & infrastructure · Tier 5 (⛔) production changes.
+The directory carries no risk: an agent's profile comes from its `tools` (Profiles, below). "Category" in the scripts and below means one of these plugin directories.
 
 Other top-level pieces:
 
-- `.claude-plugin/marketplace.json` — marketplace manifest; one entry per category, each pointing at `./categories/NN-.../`
-- `categories/NN-*/.claude-plugin/plugin.json` — per-category plugin manifest listing every agent file explicitly
-- `.claude/agents/` — repo-maintenance agents used *on* this repo. `agent-uplifter` applies the v3 template to one agent file end to end, stamps it and lints it clean; the per-category uplifts run one per file, and the calling session owns everything outside the file (four places, allowlist, ratchet, version bump). For bulk description rewrites without Claude tokens, use `scripts/compress-descriptions.py`.
+- `.claude-plugin/marketplace.json` — marketplace manifest; one entry per plugin, each pointing at `./categories/<plugin>/`, plus a `renames` map from every v2 plugin name to its v3 plugin, or `null` where none of its agents survived. Treat `renames` as append-only
+- `categories/<plugin>/.claude-plugin/plugin.json` — per-plugin manifest listing every agent file explicitly
+- `.claude/agents/` — repo-maintenance agents used *on* this repo. `agent-uplifter` applies the v3 template to one agent file end to end, stamps it and lints it clean; the per-plugin uplifts run one per file, and the calling session owns everything outside the file (four places, allowlist, ratchet, version bump). For bulk description rewrites without Claude tokens, use `scripts/compress-descriptions.py`.
 - `install-agents.sh` — interactive installer; works from a clone (local mode) or standalone via the GitHub API (remote mode)
 - `tools/` — Claude Code skills that browse/fetch the catalog, installed to `~/.claude/commands/`
 - `AGENT_SECURITY_GUIDELINES.md` — authoritative keep/delete policy for safety content in agent files (read before writing any)
@@ -59,12 +51,12 @@ Claude Code ships its own subagents: `Explore` (read-only codebase search, skips
 
 Adding, renaming, moving, or deleting an agent means updating all four, or the plugin ships broken:
 
-1. `categories/NN-category/agent-name.md` — the definition itself
-2. `categories/NN-category/.claude-plugin/plugin.json` — add `"./agent-name.md"` to the `agents` array (this list is explicit, not a glob)
-3. `categories/NN-category/README.md` — description under "Available Subagents", plus the "Quick Selection Guide" table row
-4. Root `README.md` — `- [**agent-name**](categories/NN-category/agent-name.md) - Brief description`, alphabetical within the category
+1. `categories/<plugin>/agent-name.md` — the definition itself
+2. `categories/<plugin>/.claude-plugin/plugin.json` — add `"./agent-name.md"` to the `agents` array (this list is explicit, not a glob)
+3. `categories/<plugin>/README.md` — description under "Available Subagents", plus the "Quick Selection Guide" table row
+4. Root `README.md` — `- [**agent-name**](categories/<plugin>/agent-name.md) - Brief description`, alphabetical within the plugin
 
-Bump versions when publishing changes: the category's `plugin.json` `version`, and `.claude-plugin/marketplace.json` `metadata.version`. The exception is work on an open release train (see Git Workflow), where the train sets every version once and PRs into it change none.
+Bump versions when publishing changes: the plugin's `plugin.json` `version`, and `.claude-plugin/marketplace.json` `metadata.version`. The exception is work on an open release train (see Git Workflow), where the train sets every version once and PRs into it change none.
 
 ## Agent File Format
 
@@ -130,7 +122,7 @@ Every agent has one profile. It drives the frontmatter fields below, the stamped
 
 - **`findings`:** `tools` holds none of `Write`, `Edit` or `NotebookEdit`. The deliverable is findings returned to the caller. Holding Bash doesn't change it.
 - **`local`:** `tools` holds one of them. The agent changes files in the working tree, and hands back anything beyond the checkout as commands.
-- **`live`:** declared, not derived, for an agent whose own commands, doing its described job, change state outside the local checkout: a remote database, a cloud account, a cluster, a registry, a SaaS tenant, production. It sits in the stamp marker, `profile=live`, written by `python3 scripts/stamp_sections.py --live <file>`; a plain re-stamp keeps it. An agent that authors locally and only sometimes applies (`package-publisher`, `webhook-configurator`) is not live. Each category's uplift confirms its own live agents against the ● marks in the decision record.
+- **`live`:** declared, not derived, for an agent whose own commands, doing its described job, change state outside the local checkout: a remote database, a cloud account, a cluster, a registry, a SaaS tenant, production. It sits in the stamp marker, `profile=live`, written by `python3 scripts/stamp_sections.py --live <file>`; a plain re-stamp keeps it. An agent that authors locally and only sometimes applies (`package-publisher`, `webhook-configurator`) is not live. Each plugin's uplift confirms its own live agents against the ● marks in the decision record.
 
 | Field | `findings` | `local` | `live` |
 | --- | --- | --- | --- |
@@ -319,9 +311,9 @@ Adding an agent therefore means updating the count in the README badge and in `.
 
 The rules marked as linted under Agent File Format (frontmatter keys, values and profile rules; Body skeleton; Markup; Operating notes; the Retired and Structural lines of Banned content) are checked by `scripts/agent_lint.py`, one file at a time. It parses each file once into `scripts/lint_model.py`'s immutable model, then runs the rules in `scripts/lint_frontmatter.py`, `scripts/lint_body.py` and `scripts/lint_content.py`, which are functions over that model and never re-parse text. `scripts/catalog_lint.py` runs it over the catalog and applies the ratchet, and `validate-catalog.sh` runs that. The stamper reads files through the same model, so the two can't disagree about a heading, a fence or a stamp marker. Most agent files predate v3, so these findings are ratcheted:
 
-- **`scripts/lint-enforced-categories.txt`** lists category directories. In a listed category every content finding fails the build; elsewhere it is a warning. Each category's v3 uplift adds its category as its last step; #328 requires every category and removes the ratchet.
+- **`scripts/lint-enforced-categories.txt`** lists category directories. In a listed category every content finding fails the build; elsewhere it is a warning. Each plugin's v3 uplift adds its directory as its last step; #328 requires every category and removes the ratchet.
 - Two exceptions to the ratchet: a stamped block that exists but has drifted or is malformed, and a `sonnet-instead-of-opus` entry on a live agent, always fail; the invented-metric heuristic (`metric-invented`) only ever warns.
-- Warnings print as counts by rule and by category. `./scripts/validate-catalog.sh --verbose` lists every one; `./scripts/validate-catalog.sh 03-analysis-and-review` lists that category's. Arguments change what is printed, never what fails.
+- Warnings print as counts by rule and by category. `./scripts/validate-catalog.sh --verbose` lists every one; `./scripts/validate-catalog.sh review` lists that category's. Arguments change what is printed, never what fails.
 - **`scripts/lint-allowlist.txt`** holds the reviewed per-file exceptions, one per line as `<agent-name>: <rule> # <reason>`. The one rule is `sonnet-instead-of-opus`, valid on agents that are not live. The reason is mandatory.
 - **`python3 scripts/catalog_lint.py --file <path>`** (repeatable) lints only the named agent files, reading no other agent file, and prints every finding for them in full, warnings included, then a count. The ratchet still decides FAIL or WARN. Unlike the arguments above, it changes what fails, so `validate-catalog.sh` refuses it. `agent-uplifter` uses it, since parallel uplifts are editing the sibling files.
 - **`python3 scripts/stamp_sections.py [--live] <file...>`** writes or refreshes a file's stamped block, choosing the profile as the validator does; `--live` declares `live`, and a later plain run keeps it. It needs explicit paths, and a second run changes nothing.
