@@ -67,13 +67,14 @@ fetch_categories_remote() {
         return 1
     fi
 
-    # Parse JSON response - extract directory names starting with numbers
+    # Parse JSON response - every entry under categories/ is a plugin
+    # directory; names with a dot are files and are skipped
     REMOTE_CATEGORIES=()
     while IFS= read -r line; do
         if [[ -n "$line" ]]; then
             REMOTE_CATEGORIES+=("$line")
         fi
-    done < <(echo "$response" | grep -o '"name": "[0-9][^"]*"' | sed 's/"name": "//;s/"$//' | sort)
+    done < <(echo "$response" | grep -o '"name": "[^".]*"' | sed 's/"name": "//;s/"$//' | sort)
 
     return 0
 }
@@ -238,7 +239,7 @@ show_header() {
     fi
 }
 
-# Function to get category display name (remove number prefix)
+# Function to get category display name (Title Case; strips a v2 number prefix if present)
 # Uses awk for Title Case conversion (compatible with macOS and Linux)
 get_category_name() {
     local dir="$1"
@@ -290,8 +291,8 @@ select_category() {
             if [[ -d "$dir" && $(basename "$dir") != "." ]]; then
                 local dirname
                 dirname=$(basename "$dir")
-                # Skip if it's not a category directory (doesn't start with number)
-                if [[ "$dirname" =~ ^[0-9]+ ]]; then
+                # Skip directories that aren't plugins (no plugin manifest)
+                if [[ -f "$dir.claude-plugin/plugin.json" ]]; then
                     categories+=("$dirname")
                     local display_name
                     display_name=$(get_category_name "$dirname")

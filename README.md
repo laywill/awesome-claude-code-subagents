@@ -14,7 +14,7 @@
 
 # Awesome Claude Code Subagents
 
-This repository serves as the definitive collection of Claude Code subagents, specialized AI assistants designed for specific development tasks. Organized into 13 categories with a risk-tiered structure for production-safe automation.
+A small set of 25 Claude Code subagents, each doing a job Claude Code's built-in agents don't, grouped into five plugins by function, with tools sized to the job. Each draws a boundary the main session can't: it keeps noise out of your context, limits its tools, reviews with fresh eyes, runs on a cheaper model, or works on a live system behind a turn cap.
 
 ## Installation
 
@@ -28,22 +28,14 @@ claude plugin install <plugin-name>
 Examples:
 
 ```bash
-claude plugin install laywill-research-discovery         # category 01 Research and Discovery
-claude plugin install laywill-analysis-review            # category 03 Analysis and Review
-claude plugin install laywill-documentation              # category 04 Documentation
-claude plugin install laywill-planning-estimation        # category 05 Planning and Estimation
-claude plugin install laywill-testing-qa                 # category 09 Testing and QA
-claude plugin install laywill-refactoring-modernization  # category 10 Refactoring and Modernization of legacy code
-claude plugin install laywill-bug-fixing-debugging       # category 11 Debugging and bug fixing
-claude plugin install laywill-dependency-management      # category 16 Dependency Management
-claude plugin install laywill-infrastructure-code        # category 19 Infrastructure as Code
-claude plugin install laywill-security-secrets           # category 20 Security and Secrets management
-claude plugin install laywill-deployment-release         # category 22 Deployment and Release
-claude plugin install laywill-production-ops             # category 23 Production and Operations
-claude plugin install laywill-production-data-ops        # category 24 Production Data Operations
+claude plugin install laywill-review          # Code, security, dependency, licence and accessibility review; research
+claude plugin install laywill-test-debug      # Coverage gaps, snapshots, debugging, logs, regressions
+claude plugin install laywill-maintenance     # Lint fixes, dependency upgrades, .NET modernisation, changelogs, plans
+claude plugin install laywill-infrastructure  # Terraform, Kubernetes, Windows Server, secret rotation (live systems)
+claude plugin install laywill-production      # Deployments, incidents, data migrations, backups, retention (live systems)
 ```
 
-See [Categories](#-categories) below for all available plugins.
+See [Plugins](#-plugins) below for every plugin and its agents.
 
 ### Manual Installation
 
@@ -61,7 +53,7 @@ cd awesome-claude-code-subagents
 ./install-agents.sh
 ```
 
-This interactive script lets you browse categories, select agents, and install/uninstall them with a single command.
+This interactive script lets you browse plugins, select agents, and install/uninstall them with a single command.
 
 ### Option 3: Standalone Installer (no clone required)
 
@@ -88,7 +80,7 @@ claude plugin uninstall <plugin-name>
 Examples:
 
 ```bash
-claude plugin install laywill-research-discovery         # category 01 Research and Discovery
+claude plugin uninstall laywill-review
 ```
 
 ### Manual Uninstallation
@@ -105,139 +97,71 @@ cd awesome-claude-code-subagents
 ./install-agents.sh
 ```
 
-This interactive script lets you browse categories, select agents, and uninstall them with a single command.
+This interactive script lets you browse plugins, select agents, and uninstall them with a single command.
 
-## 🔒 Risk Tiers at a Glance
+## 📚 Plugins
 
-| Tier | Icon | Categories | Risk Level | Key Characteristics |
-|------|------|------------|------------|---------------------|
-| 1 | 🟢 | 01–05 | Low (Read-Only/Advisory) | Analysis, research, planning, documentation |
-| 2 | 🟡 | 09–11 | Medium (Local Code) | Testing, refactoring, debugging |
-| 3 | 🟠 | 16 | Medium-High (Data/Deps/Build) | Dependencies |
-| 4 | 🔴 | 19–20 | High (External Systems) | Infrastructure, secrets |
-| 5 | ⛔ | 22–24 | Critical (Production) | Deployment, operations, data migration |
+### [Review](categories/review/)
 
-<br />
+**Plugin:** `laywill-review`
 
-## 📚 Categories
+Review subagents return findings with evidence rather than changes: code review, security, dependency and licence audits, accessibility audits, and cited external research.
 
-### 🟢 01. [Research and Discovery](categories/01-research-and-discovery/)
+- [**accessibility-tester**](categories/review/accessibility-tester.md) - A11y compliance expert
+- [**code-reviewer**](categories/review/code-reviewer.md) - Code quality guardian
+- [**dependency-auditor**](categories/review/dependency-auditor.md) - Dependency audit and risk assessment
+- [**license-auditor**](categories/review/license-auditor.md) - License compliance by distribution model
+- [**research-analyst**](categories/review/research-analyst.md) - Cited research on markets, competitors, trends and datasets
+- [**security-auditor**](categories/review/security-auditor.md) - Security vulnerability expert
 
-**Plugin:** `laywill-research-discovery`
+Codebase search and plan-mode research are covered by Claude Code's built-in `Explore` and `Plan` agents, so this plugin does not duplicate them.
 
-Research and discovery subagents research markets, competitors, trends and datasets with cited sources.
+### [Test and Debug](categories/test-and-debug/)
 
-- [**research-analyst**](categories/01-research-and-discovery/research-analyst.md) - Cited research on markets, competitors, trends and datasets
+**Plugin:** `laywill-test-debug`
 
-Codebase search and plan-mode research are covered by Claude Code's built-in `Explore` and `Plan` agents, so this category does not duplicate them.
+Test and debug subagents close coverage gaps, update snapshot tests, diagnose bugs, analyze logs, and hunt regressions in the local checkout.
 
-### 🟢 03. [Analysis and Review](categories/03-analysis-and-review/)
+- [**coverage-gap-filler**](categories/test-and-debug/coverage-gap-filler.md) - Test coverage improvement specialist
+- [**debugger**](categories/test-and-debug/debugger.md) - Advanced debugging specialist
+- [**log-analyzer**](categories/test-and-debug/log-analyzer.md) - Log analysis and diagnostics expert
+- [**regression-hunter**](categories/test-and-debug/regression-hunter.md) - Regression detection specialist
+- [**snapshot-updater**](categories/test-and-debug/snapshot-updater.md) - Snapshot test management
 
-**Plugin:** `laywill-analysis-review`
+### [Maintenance](categories/maintenance/)
 
-Analysis and review subagents audit code quality, security, dependencies, licences, and accessibility. They identify risks and improvements before code reaches production.
+**Plugin:** `laywill-maintenance`
 
-- [**accessibility-tester**](categories/03-analysis-and-review/accessibility-tester.md) - A11y compliance expert
-- [**code-reviewer**](categories/03-analysis-and-review/code-reviewer.md) - Code quality guardian
-- [**dependency-auditor**](categories/03-analysis-and-review/dependency-auditor.md) - Dependency audit and risk assessment
-- [**license-auditor**](categories/03-analysis-and-review/license-auditor.md) - License compliance by distribution model
-- [**security-auditor**](categories/03-analysis-and-review/security-auditor.md) - Security vulnerability expert
+Maintenance subagents clear lint violations at scale, upgrade dependencies by semver risk, modernize legacy .NET, generate changelogs, and keep project plans and tracker state current.
 
-### 🟢 04. [Documentation](categories/04-documentation/)
+- [**changelog-generator**](categories/maintenance/changelog-generator.md) - Changelog creation expert
+- [**dependency-upgrader**](categories/maintenance/dependency-upgrader.md) - Dependency upgrade automation specialist
+- [**dotnet-modernizer**](categories/maintenance/dotnet-modernizer.md) - Legacy .NET (Framework or old .NET Core) migration specialist
+- [**linter-fixer**](categories/maintenance/linter-fixer.md) - Linting and code style automation
+- [**project-manager**](categories/maintenance/project-manager.md) - Project management specialist
 
-**Plugin:** `laywill-documentation`
+### [Infrastructure](categories/infrastructure/)
 
-Documentation subagents generate changelogs from commit history.
+**Plugin:** `laywill-infrastructure`
 
-- [**changelog-generator**](categories/04-documentation/changelog-generator.md) - Changelog creation expert
+Infrastructure subagents change live infrastructure through Terraform, Kubernetes, and Windows infrastructure tooling, and rotate secrets and credentials.
 
-### 🟢 05. [Planning and Estimation](categories/05-planning-and-estimation/)
+- [**kubernetes-specialist**](categories/infrastructure/kubernetes-specialist.md) - Container orchestration master
+- [**secret-rotator**](categories/infrastructure/secret-rotator.md) - Secret rotation and management specialist
+- [**terraform-engineer**](categories/infrastructure/terraform-engineer.md) - Infrastructure as Code expert
+- [**windows-infra-admin**](categories/infrastructure/windows-infra-admin.md) - Active Directory and Windows infrastructure expert
 
-**Plugin:** `laywill-planning-estimation`
+### [Production](categories/production/)
 
-Planning and estimation subagents keep project plans and tracker state current.
+**Plugin:** `laywill-production`
 
-- [**project-manager**](categories/05-planning-and-estimation/project-manager.md) - Project management specialist
+Production subagents deploy and roll back releases, respond to incidents, and migrate, back up, restore, and retire production data.
 
-### 🟡 09. [Testing and QA](categories/09-testing-and-qa/)
-
-**Plugin:** `laywill-testing-qa`
-
-Testing and QA subagents close coverage gaps and update snapshot tests.
-
-- [**coverage-gap-filler**](categories/09-testing-and-qa/coverage-gap-filler.md) - Test coverage improvement specialist
-- [**snapshot-updater**](categories/09-testing-and-qa/snapshot-updater.md) - Snapshot test management
-
-### 🟡 10. [Refactoring and Modernization](categories/10-refactoring-and-modernization/)
-
-**Plugin:** `laywill-refactoring-modernization`
-
-Refactoring and modernization subagents clear lint violations at scale and modernize legacy .NET codebases.
-
-- [**dotnet-modernizer**](categories/10-refactoring-and-modernization/dotnet-modernizer.md) - Legacy .NET (Framework or old .NET Core) migration specialist
-- [**linter-fixer**](categories/10-refactoring-and-modernization/linter-fixer.md) - Linting and code style automation
-
-### 🟡 11. [Bug Fixing and Debugging](categories/11-bug-fixing-and-debugging/)
-
-**Plugin:** `laywill-bug-fixing-debugging`
-
-Bug fixing and debugging subagents diagnose and fix bugs, analyze logs, and hunt regressions. They help teams resolve production issues quickly.
-
-- [**debugger**](categories/11-bug-fixing-and-debugging/debugger.md) - Advanced debugging specialist
-- [**log-analyzer**](categories/11-bug-fixing-and-debugging/log-analyzer.md) - Log analysis and diagnostics expert
-- [**regression-hunter**](categories/11-bug-fixing-and-debugging/regression-hunter.md) - Regression detection specialist
-
-### 🟠 16. [Dependency and Package Management](categories/16-dependency-and-package-management/)
-
-**Plugin:** `laywill-dependency-management`
-
-Dependency and package management subagents upgrade dependencies in batches by semver risk.
-
-- [**dependency-upgrader**](categories/16-dependency-and-package-management/dependency-upgrader.md) - Dependency upgrade automation specialist
-
-### 🔴 19. [Infrastructure as Code](categories/19-infrastructure-as-code/)
-
-**Plugin:** `laywill-infrastructure-code`
-
-Infrastructure as code subagents change live infrastructure through Terraform, Kubernetes, and Windows infrastructure tooling.
-
-- [**kubernetes-specialist**](categories/19-infrastructure-as-code/kubernetes-specialist.md) - Container orchestration master
-- [**terraform-engineer**](categories/19-infrastructure-as-code/terraform-engineer.md) - Infrastructure as Code expert
-- [**windows-infra-admin**](categories/19-infrastructure-as-code/windows-infra-admin.md) - Active Directory and Windows infrastructure expert
-
-### 🔴 20. [Security and Secrets](categories/20-security-and-secrets/)
-
-**Plugin:** `laywill-security-secrets`
-
-Security and secrets subagents rotate secrets and credentials.
-
-- [**secret-rotator**](categories/20-security-and-secrets/secret-rotator.md) - Secret rotation and management specialist
-
-### ⛔ 22. [Deployment and Release](categories/22-deployment-and-release/)
-
-**Plugin:** `laywill-deployment-release`
-
-Deployment and release subagents manage production deployments and rollbacks.
-
-- [**deployer**](categories/22-deployment-and-release/deployer.md) - Deployment automation specialist
-
-### ⛔ 23. [Production Ops and Observability](categories/23-production-ops-and-observability/)
-
-**Plugin:** `laywill-production-ops`
-
-Production ops and observability subagents triage and contain production incidents.
-
-- [**incident-responder**](categories/23-production-ops-and-observability/incident-responder.md) - System incident response expert
-
-### ⛔ 24. [Production Data Ops](categories/24-production-data-ops/)
-
-**Plugin:** `laywill-production-data-ops`
-
-Production data ops subagents manage production data migrations, backup and restore, and retention policies.
-
-- [**backup-restore-manager**](categories/24-production-data-ops/backup-restore-manager.md) - Backup and recovery specialist
-- [**data-migrator**](categories/24-production-data-ops/data-migrator.md) - Data migration specialist
-- [**retention-policy-enforcer**](categories/24-production-data-ops/retention-policy-enforcer.md) - Data retention policy management
+- [**backup-restore-manager**](categories/production/backup-restore-manager.md) - Backup and recovery specialist
+- [**data-migrator**](categories/production/data-migrator.md) - Data migration specialist
+- [**deployer**](categories/production/deployer.md) - Deployment automation specialist
+- [**incident-responder**](categories/production/incident-responder.md) - System incident response expert
+- [**retention-policy-enforcer**](categories/production/retention-policy-enforcer.md) - Data retention policy management
 
 <br />
 
@@ -308,9 +232,9 @@ Every subagent is a Markdown file with YAML frontmatter, built from [`templates/
 
 Contributions are welcome! Please follow these guidelines:
 
-1. **New Subagent**: Create a new `.md` file in the appropriate category directory
-2. **Update Category README**: Add your subagent to the category's `README.md`
-3. **Update Main README**: Add a link in this file under the correct category
+1. **New Subagent**: Create a new `.md` file in the appropriate plugin directory under `categories/`
+2. **Update Plugin README**: Add your subagent to that directory's `README.md`
+3. **Update Main README**: Add a link in this file under the correct plugin
 4. **Plugin Update**: Verify the `.claude-plugin/plugin.json` includes your agent
 5. **Test**: Verify the agent works as intended in Claude Code
 

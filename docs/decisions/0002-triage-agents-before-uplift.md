@@ -3,7 +3,7 @@
 - **Status:** proposed (#395); in force once its PR merges
 - **Date:** 2026-12-22
 - **Applies to:** v3.0.0, on `release/v3.0.0`
-- **Amends:** 0001 (#393, not yet merged) §2 (the category list). 0001's rules on `tools`, `live` and profiles stand for every agent that survives.
+- **Amends:** [0001](0001-group-by-function-derive-capability.md) §2 (the category list). 0001's rules on `tools`, `live` and profiles stand for every agent that survives.
 - **Extends:** #322, which applied the same test to category 01 only
 
 ## Summary

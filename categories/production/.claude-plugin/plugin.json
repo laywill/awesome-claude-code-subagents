@@ -1,0 +1,18 @@
+{
+  "name": "laywill-production",
+  "version": "3.0.0",
+  "description": "Production subagents act on live production systems: deployments and rollbacks, incident response, data migrations, backup and restore, and retention enforcement.",
+  "author": {
+    "name": "laywill Community",
+    "url": "https://github.com/laywill"
+  },
+  "repository": "https://github.com/laywill/awesome-claude-code-subagents",
+  "license": "MIT",
+  "agents": [
+    "./backup-restore-manager.md",
+    "./data-migrator.md",
+    "./deployer.md",
+    "./incident-responder.md",
+    "./retention-policy-enforcer.md"
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "description": "Curated collection of 25 specialized Claude Code subagents organized into 13 focused categories with risk-tiered structure",
+    "description": "A small set of 25 Claude Code subagents, each doing a job Claude Code's built-in agents don't, grouped into five plugins by function, with tools sized to the job. Each draws a boundary the main session can't: it keeps noise out of your context, limits its tools, reviews with fresh eyes, runs on a cheaper model, or works on a live system behind a turn cap.",
     "version": "3.0.0"
   },
   "name": "laywill-subagents",
@@ -10,233 +10,109 @@
   },
   "plugins": [
     {
-      "category": "research",
-      "description": "Research and discovery subagents explore new technologies, assess feasibility, analyze markets and trends, and conduct deep investigations. They help teams understand the landscape before committing to major decisions.",
-      "keywords": [
-        "analysis",
-        "competitive-analysis",
-        "data-research",
-        "feasibility",
-        "market-research",
-        "research",
-        "search",
-        "technology-exploration",
-        "trend-analysis"
-      ],
-      "name": "laywill-research-discovery",
-      "source": "./categories/01-research-and-discovery",
-      "version": "3.0.0"
-    },
-    {
       "category": "quality",
-      "description": "Analysis and review subagents audit code quality, security, performance, accessibility, and compliance. They identify risks and improvements before code reaches production.",
+      "description": "Review subagents return findings with evidence: code review, security, dependency and licence audits, accessibility audits, and cited external research.",
       "keywords": [
         "accessibility",
         "audit",
         "code-review",
-        "compliance",
-        "complexity-analysis",
         "dependency-audit",
         "license-compliance",
-        "performance-review",
-        "qa",
-        "quality-assurance",
-        "security-audit"
+        "research",
+        "security-audit",
+        "wcag"
       ],
-      "name": "laywill-analysis-review",
-      "source": "./categories/03-analysis-and-review",
+      "name": "laywill-review",
+      "source": "./categories/review",
       "version": "3.0.0"
     },
     {
-      "category": "documentation",
-      "description": "Documentation subagents create and maintain API docs, ADRs, runbooks, READMEs, changelogs, and technical guides. They ensure knowledge is captured and accessible.",
+      "category": "testing",
+      "description": "Test and debug subagents close coverage gaps, update snapshot baselines, diagnose defects, analyse logs and bisect regressions in the local checkout.",
       "keywords": [
-        "adr",
-        "api-documentation",
-        "changelog",
-        "documentation",
-        "guides",
-        "readme",
-        "runbooks",
-        "technical-writing"
+        "coverage",
+        "debugging",
+        "git-bisect",
+        "log-analysis",
+        "regression",
+        "snapshot-testing",
+        "testing"
       ],
-      "name": "laywill-documentation",
-      "source": "./categories/04-documentation",
-      "version": "3.0.0"
-    },
-    {
-      "category": "planning",
-      "description": "Planning and estimation subagents help teams scope work, estimate effort, plan migrations and releases, and assess risks. They enable better project management and delivery confidence.",
-      "keywords": [
-        "estimation",
-        "migration-planning",
-        "planning",
-        "project-management",
-        "release-planning",
-        "risk-assessment",
-        "scrum",
-        "task-planning"
-      ],
-      "name": "laywill-planning-estimation",
-      "source": "./categories/05-planning-and-estimation",
-      "version": "3.0.0"
-    },
-    {
-      "category": "quality",
-      "description": "Testing and QA subagents create automated tests, chaos experiments, fixtures, and coverage reports. They ensure code quality through comprehensive testing strategies.",
-      "keywords": [
-        "chaos-engineering",
-        "coverage-analysis",
-        "e2e-testing",
-        "integration-testing",
-        "qa",
-        "testing",
-        "test-automation",
-        "unit-testing"
-      ],
-      "name": "laywill-testing-qa",
-      "source": "./categories/09-testing-and-qa",
+      "name": "laywill-test-debug",
+      "source": "./categories/test-and-debug",
       "version": "3.0.0"
     },
     {
       "category": "development",
-      "description": "Refactoring and modernization subagents improve code quality by reducing technical debt, applying design patterns, upgrading frameworks, and modernizing language features.",
+      "description": "Maintenance subagents do the recurring upkeep of a codebase: lint fixes at scale, dependency upgrades by semver risk, legacy .NET modernisation, changelogs and tracker state.",
       "keywords": [
-        "design-patterns",
-        "dotnet",
-        "framework-upgrade",
-        "language-modernization",
-        "legacy-code",
-        "linting",
-        "refactoring",
-        "technical-debt"
-      ],
-      "name": "laywill-refactoring-modernization",
-      "source": "./categories/10-refactoring-and-modernization",
-      "version": "3.0.0"
-    },
-    {
-      "category": "quality",
-      "description": "Bug fixing and debugging subagents diagnose and fix bugs, analyze logs and stack traces, and hunt regressions. They help teams resolve production issues quickly.",
-      "keywords": [
-        "bug-fixing",
-        "debugging",
-        "error-detection",
-        "log-analysis",
-        "regression-testing",
-        "stack-traces",
-        "troubleshooting"
-      ],
-      "name": "laywill-bug-fixing-debugging",
-      "source": "./categories/11-bug-fixing-and-debugging",
-      "version": "3.0.0"
-    },
-    {
-      "category": "tooling",
-      "description": "Dependency and package management subagents manage dependencies, handle upgrades, patch vulnerabilities, resolve lockfiles, publish packages, and manage monorepos.",
-      "keywords": [
-        "dependency-management",
+        "changelog",
         "dependency-upgrade",
-        "lockfile-resolution",
-        "monorepo",
-        "package-publishing",
-        "vulnerability-patching"
+        "dotnet",
+        "linting",
+        "modernization",
+        "project-management"
       ],
-      "name": "laywill-dependency-management",
-      "source": "./categories/16-dependency-and-package-management",
+      "name": "laywill-maintenance",
+      "source": "./categories/maintenance",
       "version": "3.0.0"
     },
     {
       "category": "infrastructure",
-      "description": "Infrastructure as code subagents manage cloud infrastructure, Kubernetes, containerization, networking, and platform engineering. They ensure reliable, scalable infrastructure.",
+      "description": "Infrastructure subagents change live infrastructure with Terraform, Kubernetes and Windows Server tooling, and rotate secrets, planning before they apply.",
       "keywords": [
-        "aws",
-        "azure",
-        "cloud-infrastructure",
-        "cloudformation",
-        "containers",
-        "devops",
-        "docker",
-        "gcp",
-        "helm",
+        "active-directory",
+        "infrastructure-as-code",
         "kubernetes",
-        "network-engineering",
-        "platform-engineering",
+        "secret-rotation",
         "terraform",
         "windows-server"
       ],
-      "name": "laywill-infrastructure-code",
-      "source": "./categories/19-infrastructure-as-code",
+      "name": "laywill-infrastructure",
+      "source": "./categories/infrastructure",
       "version": "3.0.0"
     },
     {
-      "category": "security",
-      "description": "Security and secrets subagents harden systems, conduct penetration testing, manage secrets and certificates, handle IAM policies, and configure CORS. They protect applications and data.",
-      "keywords": [
-        "active-directory",
-        "certificate-management",
-        "cors",
-        "iam-policies",
-        "penetration-testing",
-        "powershell-security",
-        "secret-management",
-        "security-engineering",
-        "vault"
-      ],
-      "name": "laywill-security-secrets",
-      "source": "./categories/20-security-and-secrets",
-      "version": "3.0.0"
-    },
-    {
-      "category": "infrastructure",
-      "description": "Deployment and release subagents manage deployments, handle blue-green and canary strategies, manage feature flags, and control rollbacks. They enable safe, controlled releases.",
-      "keywords": [
-        "blue-green-deployment",
-        "canary-releases",
-        "deployment",
-        "deployment-automation",
-        "feature-flags",
-        "release-management",
-        "rollback"
-      ],
-      "name": "laywill-deployment-release",
-      "source": "./categories/22-deployment-and-release",
-      "version": "3.0.0"
-    },
-    {
-      "category": "infrastructure",
-      "description": "Production ops and observability subagents manage incidents, configure monitoring and logging, build dashboards, manage SLAs, and handle scaling. They ensure systems run smoothly in production.",
-      "keywords": [
-        "alerting",
-        "dashboards",
-        "incident-management",
-        "incident-response",
-        "logging",
-        "monitoring",
-        "observability",
-        "scaling",
-        "sla-management",
-        "sre"
-      ],
-      "name": "laywill-production-ops",
-      "source": "./categories/23-production-ops-and-observability",
-      "version": "3.0.0"
-    },
-    {
-      "category": "data",
-      "description": "Production data ops subagents manage data migrations, anonymization, backup and restore, replication, and retention policies. They ensure data safety and compliance in production.",
+      "category": "operations",
+      "description": "Production subagents act on live production systems: deployments and rollbacks, incident response, data migrations, backup and restore, and retention enforcement.",
       "keywords": [
         "backup",
-        "data-anonymization",
         "data-migration",
-        "data-protection",
-        "recovery",
-        "replication",
-        "retention-policies"
+        "deployment",
+        "incident-response",
+        "restore",
+        "retention-policies",
+        "rollback"
       ],
-      "name": "laywill-production-data-ops",
-      "source": "./categories/24-production-data-ops",
+      "name": "laywill-production",
+      "source": "./categories/production",
       "version": "3.0.0"
     }
-  ]
+  ],
+  "renames": {
+    "laywill-research-discovery": "laywill-review",
+    "laywill-architecture-design": null,
+    "laywill-analysis-review": "laywill-review",
+    "laywill-documentation": "laywill-maintenance",
+    "laywill-planning-estimation": "laywill-maintenance",
+    "laywill-business-product": null,
+    "laywill-language-specialists": null,
+    "laywill-general-development": null,
+    "laywill-testing-qa": "laywill-test-debug",
+    "laywill-refactoring-modernization": "laywill-maintenance",
+    "laywill-bug-fixing-debugging": "laywill-test-debug",
+    "laywill-frontend-ui": null,
+    "laywill-developer-experience": null,
+    "laywill-data-database": null,
+    "laywill-data-science-ai": null,
+    "laywill-dependency-management": "laywill-maintenance",
+    "laywill-build-ci-cd": null,
+    "laywill-api-service-integration": null,
+    "laywill-infrastructure-code": "laywill-infrastructure",
+    "laywill-security-secrets": "laywill-infrastructure",
+    "laywill-specialized-domains": null,
+    "laywill-deployment-release": "laywill-production",
+    "laywill-production-ops": "laywill-production",
+    "laywill-production-data-ops": "laywill-production"
+  }
 }
