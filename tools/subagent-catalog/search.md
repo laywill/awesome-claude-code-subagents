@@ -16,8 +16,7 @@ Find agents by name, description, or category.
 
 | Agent | Description |
 |-------|-------------|
-| [kubernetes-specialist](https://github.com/laywill/awesome-claude-code-subagents/blob/main/categories/03-infrastructure/kubernetes-specialist.md) | Container orchestration master |
-| [devops-engineer](https://github.com/laywill/awesome-claude-code-subagents/blob/main/categories/03-infrastructure/devops-engineer.md) | CI/CD and automation expert |
+| [kubernetes-specialist](https://github.com/laywill/awesome-claude-code-subagents/blob/main/categories/infrastructure/kubernetes-specialist.md) | Container orchestration master |
 
 → use `/subagent-catalog:fetch <name>` to get full definition
 ```
@@ -51,8 +50,8 @@ Format each match as a table row with GitHub link.
 
 | query | matches |
 |-------|---------|
-| `kubernetes` | kubernetes-specialist, devops-engineer |
-| `security` | security-engineer, security-auditor, penetration-tester |
-| `python` | python-pro, django-developer |
-| `review` | code-reviewer, architect-reviewer |
-| `infrastructure` | entire category 03 |
+| `kubernetes` | kubernetes-specialist |
+| `security` | security-auditor, secret-rotator |
+| `dependency` | dependency-auditor, dependency-upgrader |
+| `debug` | debugger |
+| `infrastructure` | entire infrastructure plugin |

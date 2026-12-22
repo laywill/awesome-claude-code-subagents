@@ -29,12 +29,12 @@ When you add a new agent, you MUST update these files:
    - Maintain alphabetical order
    - Format: `- [**agent-name**](path/to/agent.md) - Brief description`
 
-2. **Category README.md** (e.g., `categories/02-language-specialists/README.md`)
+2. **Category README.md** (e.g., `categories/review/README.md`)
    - Add detailed agent description in the "Available Subagents" section
    - Update the "Quick Selection Guide" table
    - If applicable, add to "Common Technology Stacks" section
 
-3. **Your Agent File** (e.g., `categories/02-language-specialists/your-agent.md`)
+3. **Your Agent File** (e.g., `categories/review/your-agent.md`)
    - Follow [`templates/agent-template.md`](templates/agent-template.md)
    - Include all required sections (see Subagent Requirements above)
 

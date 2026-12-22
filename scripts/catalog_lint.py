@@ -22,7 +22,7 @@ class decides whether it fails:
 Outside the enforced categories the pre-v3 catalog raises thousands of
 warnings, so by default they print as counts by rule and by category.
 --verbose prints every warning; naming category directories (e.g.
-03-analysis-and-review) prints every warning for those. Those arguments change
+review) prints every warning for those. Those arguments change
 only what is printed, never what fails.
 
 --file is different: it narrows what is linted, so it changes what fails, and

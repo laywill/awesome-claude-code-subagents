@@ -19,10 +19,10 @@ from lint_model import Severity
 
 
 def test_parse_enforced() -> None:
-    text = "# comment\n\n03-analysis-and-review\n  14-data-and-database  # note\r\n"
+    text = "# comment\n\nreview\n  production  # note\r\n"
     assert catalog_lint.parse_enforced(text) == [
-        "03-analysis-and-review",
-        "14-data-and-database",
+        "review",
+        "production",
     ]
 
 
@@ -341,7 +341,7 @@ def test_run_only_rejects_non_agent_paths(
 
 def test_main_rejects_file_with_categories() -> None:
     with pytest.raises(SystemExit) as exc:
-        catalog_lint.main(["--file", "x.md", "03-analysis-and-review"])
+        catalog_lint.main(["--file", "x.md", "review"])
     assert exc.value.code == 2
 
 
