@@ -28,6 +28,9 @@
   // accept both. Add project-specific terms here as they come up.
   "words": [
     "laywill",
+    "oasdiff",
+    "ollama",
+    "worktree",
     "Linters",
     "LINTERS",
     "JSONLINT",
