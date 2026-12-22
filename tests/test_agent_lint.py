@@ -18,6 +18,7 @@ from builders import (
     FINDINGS,
     LIVE,
     LOCAL,
+    ROSTER,
     TEMPLATES,
     lint,
     make_agent,
@@ -54,10 +55,11 @@ def test_file_without_frontmatter_only_gets_whole_file_checks() -> None:
     ["categories/22-deployment-and-release", "categories/anything", "elsewhere"],
 )
 def test_directory_plays_no_part(directory: str) -> None:
+    path = f"{directory}/x.md"
     text = make_agent(name="x")
-    assert agent_lint.lint_file(f"{directory}/x.md", text, TEMPLATES, Allowlist()) == []
+    assert agent_lint.lint_file(path, text, TEMPLATES, Allowlist(), ROSTER) == []
     bad = make_agent(name="x", color="red")
-    findings = agent_lint.lint_file(f"{directory}/x.md", bad, TEMPLATES, Allowlist())
+    findings = agent_lint.lint_file(path, bad, TEMPLATES, Allowlist(), ROSTER)
     assert rules(findings) == {"color-profile"}
 
 

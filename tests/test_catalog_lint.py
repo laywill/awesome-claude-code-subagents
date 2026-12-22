@@ -5,6 +5,7 @@
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 import agent_file
@@ -13,6 +14,7 @@ import pytest
 from agent_file import Profile
 from agent_lint import Finding
 from builders import CATEGORY, ROOT, TEMPLATES, make_agent
+from lint_content import RETIRED_FILE, Roster
 from lint_model import Severity
 
 
@@ -48,6 +50,49 @@ def test_check_allowlist_accepts_valid_and_rejects_repeats() -> None:
     assert catalog_lint.check_allowlist(text, names) == []
     failures = catalog_lint.check_allowlist(text + f"a-agent: {RULE} # again\n", names)
     assert failures == [f"{agent_file.ALLOWLIST_FILE}:3 repeats a-agent: {RULE}"]
+
+
+AGENTS = {"a-agent", "b-agent"}
+
+
+@pytest.mark.parametrize(
+    ("line", "wording"),
+    [
+        ("old-agent: a-agent", "is not '<retired-name>: <replacement> # <reason>'"),
+        ("Old-Agent: a-agent # why", "is not '<retired-name>"),
+        ("old-agent: a-agent #  ", "has no reason"),
+        ("a-agent: - # why", "a-agent is still an agent"),
+        ("old-agent: gone-agent # why", "replacement gone-agent is not an agent"),
+        ("old-agent: old-agent # why", "replacement old-agent is not an agent"),
+    ],
+)
+def test_check_retired(line: str, wording: str) -> None:
+    failures = catalog_lint.check_retired(line + "\n", AGENTS)
+    assert len(failures) == 1 and wording in failures[0], failures
+
+
+def test_check_retired_accepts_valid_and_rejects_repeats() -> None:
+    text = (
+        "# header: comment\n\nold-agent: a-agent # merged\n"
+        "gone-agent: - # deleted\nexplorer-2.0: Explore # built-in\n"
+    )
+    assert catalog_lint.check_retired(text, AGENTS) == []
+    failures = catalog_lint.check_retired(text + "old-agent: - # again\n", AGENTS)
+    assert failures == [f"{RETIRED_FILE}:6 repeats old-agent"]
+
+
+def test_retired_file_records_every_name_decision_0002_removes() -> None:
+    """Each deleted or merged row of 0002's triage table, with its keeper."""
+    record = agent_file.read_text(
+        ROOT / "docs/decisions/0002-triage-agents-before-uplift.md"
+    )
+    row = re.compile(
+        r"\| `([a-z0-9.-]+)` \| [a-z-]+ \| (delete|merge) \| *`?([a-z-]*)`? *\|"
+    )
+    removed = {m[1]: m[3] or "-" for m in row.finditer(record)}
+    retired = Roster.parse_retired(agent_file.read_text(ROOT / RETIRED_FILE))
+    assert len(removed) == 169
+    assert {name: retired.get(name) for name in removed} == removed
 
 
 def test_templates_match_guidelines_section_7() -> None:
@@ -118,6 +163,7 @@ def repo_fixture(tmp_path: Path) -> Path:
     (tmp_path / guidelines).write_bytes((ROOT / guidelines).read_bytes())
     (tmp_path / catalog_lint.ENFORCED_FILE).write_text("# none yet\n")
     (tmp_path / agent_file.ALLOWLIST_FILE).write_text("# none yet\n")
+    (tmp_path / RETIRED_FILE).write_text("old-agent: clean-agent # merged\n")
     add_agent(tmp_path, "clean-agent", make_agent(name="clean-agent"))
     return tmp_path
 
@@ -162,6 +208,37 @@ def test_run_fails_on_missing_ratchet_files(repo: Path) -> None:
 def test_run_fails_on_unknown_enforced_category(repo: Path) -> None:
     (repo / catalog_lint.ENFORCED_FILE).write_text("99-nothing\n")
     assert catalog_lint.run(repo, verbose=False, detail=set()) == 1
+
+
+def test_run_fails_on_missing_or_bad_retired_file(repo: Path) -> None:
+    (repo / RETIRED_FILE).write_text("clean-agent: - # still here\n")
+    assert catalog_lint.run(repo, verbose=False, detail=set()) == 1
+    (repo / RETIRED_FILE).unlink()
+    assert catalog_lint.run(repo, verbose=False, detail=set()) == 1
+
+
+def test_run_fails_on_a_retired_name_outside_enforced_categories(
+    repo: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    text = make_agent(name="new-agent").replace("Sample scope.", "Ask old-agent.")
+    add_agent(repo, "new-agent", text)
+    assert catalog_lint.run(repo, verbose=False, detail=set()) == 1
+    err = capsys.readouterr().err
+    assert "new-agent.md: [handoff-retired]" in err
+    assert "name `clean-agent` instead" in err
+
+
+def test_run_warns_on_an_unknown_handoff_but_knows_every_agent(
+    repo: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    scope = "Route to `clean-agent`, not `ghost-agent`."
+    text = make_agent(name="new-agent").replace("Sample scope.", scope)
+    add_agent(repo, "new-agent", text)
+    only = [f"{CATEGORY}/new-agent.md"]
+    assert catalog_lint.run(repo, verbose=False, detail=set(), only=only) == 0
+    out = capsys.readouterr().out
+    assert "[handoff-unknown]" in out and "`ghost-agent`" in out
+    assert "`clean-agent` is not an agent" not in out
 
 
 def test_run_fails_on_template_drift(repo: Path) -> None:

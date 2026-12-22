@@ -14,11 +14,23 @@ from types import ModuleType
 import agent_file
 import agent_lint
 from agent_file import Profile
+from lint_content import Roster
 
 ROOT = Path(__file__).resolve().parent.parent
 TEMPLATES = agent_file.load_templates(ROOT / "templates")
 
 FINDINGS, LOCAL, LIVE = Profile.FINDINGS, Profile.LOCAL, Profile.LIVE
+
+# The catalog names a hand-off may and may not use, for every lint() call.
+ROSTER = Roster(
+    agents=frozenset({"sample-agent", "code-reviewer"}),
+    retired={
+        "bug-fixer": "debugger",
+        "dotnet-expert": "-",
+        "codebase-explorer": "Explore",
+        "powershell-7.1-expert": "-",
+    },
+)
 
 # Any directory under categories/ will do: nothing is read from its name.
 CATEGORY = "categories/analysis-and-review"
@@ -89,9 +101,11 @@ def lint(
     name: str = "sample-agent",
     allow: agent_file.Allowlist | None = None,
 ) -> list[agent_lint.Finding]:
-    """Lint text as categories/<a category>/<name>.md."""
+    """Lint text as categories/<a category>/<name>.md, against ROSTER."""
     path = f"{CATEGORY}/{name}.md"
-    return agent_lint.lint_file(path, text, TEMPLATES, allow or agent_file.Allowlist())
+    return agent_lint.lint_file(
+        path, text, TEMPLATES, allow or agent_file.Allowlist(), ROSTER
+    )
 
 
 def rules(findings: list[agent_lint.Finding]) -> set[str]:
