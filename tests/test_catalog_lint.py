@@ -210,9 +210,15 @@ def test_run_fails_on_unknown_enforced_category(repo: Path) -> None:
     assert catalog_lint.run(repo, verbose=False, detail=set()) == 1
 
 
-def test_run_fails_on_missing_or_bad_retired_file(repo: Path) -> None:
+def test_run_fails_on_missing_or_bad_retired_file(
+    repo: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
     (repo / RETIRED_FILE).write_text("clean-agent: - # still here\n")
     assert catalog_lint.run(repo, verbose=False, detail=set()) == 1
+    # Reported once, against the list, not again in clean-agent's own file.
+    err = capsys.readouterr().err
+    assert "clean-agent is still an agent" in err
+    assert "[handoff-retired]" not in err
     (repo / RETIRED_FILE).unlink()
     assert catalog_lint.run(repo, verbose=False, detail=set()) == 1
 

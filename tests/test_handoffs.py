@@ -68,12 +68,13 @@ def test_retired_name_needs_a_whole_token_outside_code(sentence: str) -> None:
 
 
 @pytest.mark.parametrize("section", ["Sample scope.", "Findings."])
-def test_unknown_quoted_name_in_scope_or_output_warns(section: str) -> None:
-    findings = lint(in_scope("Route licences to `licence-checker`.", section))
+@pytest.mark.parametrize("name", ["licence-checker", "dotnet-framework-4.9-expert"])
+def test_unknown_quoted_name_in_scope_or_output_warns(section: str, name: str) -> None:
+    findings = lint(in_scope(f"Route this to `{name}`.", section))
     assert [(f.severity, f.rule) for f in findings] == [
         (Severity.WARN, "handoff-unknown")
     ]
-    assert "`licence-checker`" in findings[0].message
+    assert f"`{name}`" in findings[0].message
 
 
 @pytest.mark.parametrize(

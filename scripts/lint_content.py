@@ -133,7 +133,9 @@ BUILT_IN_AGENTS = frozenset({"Explore", "Plan", "general-purpose", "claude"})
 RETIRED_ENTRY_RE = re.compile(r"([a-z0-9][a-z0-9.-]*):[ \t]+(\S+)[ \t]+#(.*)")
 # Where an unknown name in backticks is taken for a hand-off.
 HANDOFF_SECTIONS = frozenset({"## Scope", "## Output"})
-AGENT_SHAPED_RE = re.compile(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)+")
+# Kebab case, with a dot only between digits, as in a version
+# (powershell-5.1-expert), so a file name like package-lock.json isn't one.
+AGENT_SHAPED_RE = re.compile(r"[a-z][a-z0-9]*(?:-[a-z0-9]+(?:\.[0-9]+)*)+")
 CODE_SPAN_RE = re.compile(r"`([^`]+)`")
 
 

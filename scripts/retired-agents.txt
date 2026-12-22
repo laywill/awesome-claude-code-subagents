@@ -19,10 +19,13 @@
 # a replacement that is neither a catalog agent, a built-in nor "-".
 #
 # Removing, renaming or merging an agent adds its old name here in the same PR.
-# Seeded from decision record 0002 (docs/decisions/), #356, #369 and #374.
+# Seeded from decision record 0002 (docs/decisions/), #295, #356, #369, #374
+# and the 2025 restructure (3d0f57e).
 
 ad-security-reviewer: security-auditor # merged into security-auditor by record 0002
 adr-author: - # deleted by record 0002
+agent-installer: - # removed with category 00, superseded by native Claude Code features (#295)
+agent-organizer: - # removed with category 00, superseded by native Claude Code features (#295)
 ai-engineer: - # deleted by record 0002
 alert-configurator: - # deleted by record 0002
 angular-architect: - # deleted by record 0002
@@ -50,10 +53,12 @@ competitive-analyst: research-analyst # merged into research-analyst (#356)
 complexity-analyzer: - # deleted by record 0002
 compliance-auditor: security-auditor # merged into security-auditor by record 0002
 content-marketer: - # deleted by record 0002
+context-manager: - # removed with category 00, superseded by native Claude Code features (#295)
 cors-policy-manager: - # deleted by record 0002
 cpp-pro: - # deleted by record 0002
 csharp-developer: - # merged into dotnet-expert (#374), which record 0002 deleted
 customer-success-manager: - # deleted by record 0002
+customer-support: - # empty placeholder removed in the 2025 restructure (3d0f57e); its nearest successor customer-success-manager was deleted by record 0002
 dashboard-builder: - # deleted by record 0002
 data-analyst: - # deleted by record 0002
 data-anonymizer: retention-policy-enforcer # merged into retention-policy-enforcer by record 0002
@@ -71,6 +76,7 @@ devops-incident-responder: incident-responder # merged into incident-responder b
 django-developer: - # deleted by record 0002
 docker-composer: - # deleted by record 0002
 documentation-engineer: - # deleted by record 0002
+documentation-expert: - # empty placeholder removed in the 2025 restructure (3d0f57e); its nearest successor documentation-engineer was deleted by record 0002
 dotnet-core-expert: - # merged into dotnet-expert (#374), which record 0002 deleted
 dotnet-expert: - # deleted by record 0002; it had absorbed csharp-developer and dotnet-core-expert (#374)
 dotnet-framework-4.8-expert: dotnet-modernizer # replaced by dotnet-modernizer, re-scoped to migration (#369)
@@ -81,6 +87,7 @@ electron-pro: - # deleted by record 0002
 elixir-expert: - # deleted by record 0002
 embedded-systems: - # deleted by record 0002
 environment-configurator: - # deleted by record 0002
+error-coordinator: - # removed with category 00, superseded by native Claude Code features (#295)
 error-detective: log-analyzer # merged into log-analyzer by record 0002
 feasibility-assessor: - # deleted by record 0002
 feature-flag-manager: - # deleted by record 0002
@@ -100,8 +107,10 @@ i18n-extractor: - # deleted by record 0002
 iam-policy-author: security-auditor # merged into security-auditor by record 0002
 integration-test-writer: coverage-gap-filler # merged into coverage-gap-filler by record 0002
 iot-engineer: - # deleted by record 0002
+it-ops-orchestrator: - # removed with category 00, superseded by native Claude Code features (#295)
 java-architect: - # deleted by record 0002
 javascript-pro: - # deleted by record 0002
+knowledge-synthesizer: - # removed with category 00, superseded by native Claude Code features (#295)
 kotlin-specialist: - # deleted by record 0002
 language-modernizer: - # deleted by record 0002
 laravel-specialist: - # deleted by record 0002
@@ -123,6 +132,7 @@ mlops-engineer: - # deleted by record 0002
 mobile-app-developer: - # deleted by record 0002
 mobile-developer: - # deleted by record 0002
 monorepo-manager: - # deleted by record 0002
+multi-agent-coordinator: - # removed with category 00, superseded by native Claude Code features (#295)
 network-engineer: - # deleted by record 0002
 nextjs-developer: - # deleted by record 0002
 nlp-engineer: - # deleted by record 0002
@@ -133,6 +143,7 @@ pattern-migrator: - # deleted by record 0002
 payment-integration: - # deleted by record 0002
 penetration-tester: - # deleted by record 0002
 performance-engineer: - # deleted by record 0002
+performance-monitor: - # removed with category 00, superseded by native Claude Code features (#295)
 php-pro: - # deleted by record 0002
 pipeline-builder: - # deleted by record 0002
 platform-engineer: - # deleted by record 0002
@@ -161,6 +172,7 @@ risk-manager: - # deleted by record 0002
 rollback-manager: deployer # merged into deployer by record 0002
 runbook-writer: - # deleted by record 0002
 rust-engineer: - # deleted by record 0002
+sales-automator: - # empty placeholder removed in the 2025 restructure (3d0f57e); its nearest successor sales-engineer was deleted by record 0002
 sales-engineer: - # deleted by record 0002
 scaling-manager: - # deleted by record 0002
 schema-designer: - # deleted by record 0002
@@ -181,6 +193,7 @@ stack-trace-interpreter: debugger # merged into debugger by record 0002
 style-refactorer: - # deleted by record 0002
 swift-expert: - # deleted by record 0002
 system-modeler: - # deleted by record 0002
+task-distributor: - # removed with category 00, superseded by native Claude Code features (#295)
 task-planner: project-manager # merged into project-manager by record 0002
 tech-debt-reducer: - # deleted by record 0002
 technical-writer: - # deleted by record 0002
@@ -203,3 +216,4 @@ webhook-configurator: - # deleted by record 0002
 websocket-engineer: - # deleted by record 0002
 wordpress-master: - # deleted by record 0002
 workflow-author: - # deleted by record 0002
+workflow-orchestrator: - # removed with category 00, superseded by native Claude Code features (#295)
