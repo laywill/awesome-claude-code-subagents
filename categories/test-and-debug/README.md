@@ -1,14 +1,15 @@
-# Test & Debug Subagents
+# Test and Debug Subagents
 
 **Plugin:** `laywill-test-debug`
 
-```text
-/plugin install laywill-test-debug --marketplace laywill/awesome-claude-code-subagents
+```bash
+claude plugin marketplace add laywill/awesome-claude-code-subagents
+claude plugin install laywill-test-debug@laywill-subagents
 ```
 
-Test & Debug subagents write and maintain tests, and diagnose and fix defects, in the local working tree. They close the highest-risk coverage gaps, update snapshot baselines after intentional changes, reproduce and isolate bugs, extract root causes from logs, and find the commit that introduced a regression. Their changes are local and reviewable with `git diff`, and fixes come with a regression test.
+Test and Debug subagents write and maintain tests, and diagnose and fix defects, in the local working tree. They close the highest-risk coverage gaps, update snapshot baselines after intentional changes, reproduce and isolate bugs, extract root causes from logs, and find the commit that introduced a regression. Their changes are local and reviewable with `git diff`, and fixes come with a regression test.
 
-## When to Use Test & Debug Agents
+## When to Use Test and Debug Agents
 
 Use these subagents when you need to:
 

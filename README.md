@@ -22,17 +22,17 @@ A small set of 25 Claude Code subagents, each doing a job Claude Code's built-in
 
 ```bash
 claude plugin marketplace add laywill/awesome-claude-code-subagents
-claude plugin install <plugin-name>
+claude plugin install <plugin-name>@laywill-subagents
 ```
 
 Examples:
 
 ```bash
-claude plugin install laywill-review          # Code, security, dependency, licence and accessibility review; research
-claude plugin install laywill-test-debug      # Coverage gaps, snapshots, debugging, logs, regressions
-claude plugin install laywill-maintenance     # Lint fixes, dependency upgrades, .NET modernisation, changelogs, plans
-claude plugin install laywill-infrastructure  # Terraform, Kubernetes, Windows Server, secret rotation (live systems)
-claude plugin install laywill-production      # Deployments, incidents, data migrations, backups, retention (live systems)
+claude plugin install laywill-review@laywill-subagents          # Code, security, dependency, licence and accessibility review; research
+claude plugin install laywill-test-debug@laywill-subagents      # Coverage gaps, snapshots, debugging, logs, regressions
+claude plugin install laywill-maintenance@laywill-subagents     # Lint fixes, dependency upgrades, .NET modernisation, changelogs, plans
+claude plugin install laywill-infrastructure@laywill-subagents  # Terraform, Kubernetes, Windows Server, secret rotation (live systems)
+claude plugin install laywill-production@laywill-subagents      # Deployments, incidents, data migrations, backups, retention (live systems)
 ```
 
 See [Plugins](#-plugins) below for every plugin and its agents.
@@ -43,7 +43,7 @@ See [Plugins](#-plugins) below for every plugin and its agents.
 2. Copy desired agent files to:
    - `~/.claude/agents/` for global access
    - `.claude/agents/` for project-specific use
-3. Customize based on your project requirements
+3. Customise based on your project requirements
 
 ### Interactive Installer
 
@@ -74,13 +74,13 @@ Run the `/plugins` command to see which plugins you have installed. Agents insta
 ### As Claude Code Plugin (Recommended)
 
 ```bash
-claude plugin uninstall <plugin-name>
+claude plugin uninstall <plugin-name>@laywill-subagents
 ```
 
 Examples:
 
 ```bash
-claude plugin uninstall laywill-review
+claude plugin uninstall laywill-review@laywill-subagents
 ```
 
 ### Manual Uninstallation
@@ -105,12 +105,12 @@ This interactive script lets you browse plugins, select agents, and uninstall th
 
 **Plugin:** `laywill-review`
 
-Review subagents return findings with evidence rather than changes: code review, security, dependency and licence audits, accessibility audits, and cited external research.
+Review subagents return findings with evidence: code review, security, dependency and licence audits, accessibility audits, and cited external research.
 
 - [**accessibility-tester**](categories/review/accessibility-tester.md) - A11y compliance expert
 - [**code-reviewer**](categories/review/code-reviewer.md) - Code quality guardian
 - [**dependency-auditor**](categories/review/dependency-auditor.md) - Dependency audit and risk assessment
-- [**license-auditor**](categories/review/license-auditor.md) - License compliance by distribution model
+- [**license-auditor**](categories/review/license-auditor.md) - Licence compliance by distribution model
 - [**research-analyst**](categories/review/research-analyst.md) - Cited research on markets, competitors, trends and datasets
 - [**security-auditor**](categories/review/security-auditor.md) - Security vulnerability expert
 
@@ -120,7 +120,7 @@ Codebase search and plan-mode research are covered by Claude Code's built-in `Ex
 
 **Plugin:** `laywill-test-debug`
 
-Test and debug subagents close coverage gaps, update snapshot tests, diagnose bugs, analyze logs, and hunt regressions in the local checkout.
+Test and debug subagents close coverage gaps, update snapshot baselines, diagnose defects, analyse logs and bisect regressions in the local checkout.
 
 - [**coverage-gap-filler**](categories/test-and-debug/coverage-gap-filler.md) - Test coverage improvement specialist
 - [**debugger**](categories/test-and-debug/debugger.md) - Advanced debugging specialist
@@ -132,7 +132,7 @@ Test and debug subagents close coverage gaps, update snapshot tests, diagnose bu
 
 **Plugin:** `laywill-maintenance`
 
-Maintenance subagents clear lint violations at scale, upgrade dependencies by semver risk, modernize legacy .NET, generate changelogs, and keep project plans and tracker state current.
+Maintenance subagents do the recurring upkeep of a codebase: lint fixes at scale, dependency upgrades by semver risk, legacy .NET modernisation, changelogs and tracker state.
 
 - [**changelog-generator**](categories/maintenance/changelog-generator.md) - Changelog creation expert
 - [**dependency-upgrader**](categories/maintenance/dependency-upgrader.md) - Dependency upgrade automation specialist
@@ -144,7 +144,7 @@ Maintenance subagents clear lint violations at scale, upgrade dependencies by se
 
 **Plugin:** `laywill-infrastructure`
 
-Infrastructure subagents change live infrastructure through Terraform, Kubernetes, and Windows infrastructure tooling, and rotate secrets and credentials.
+Infrastructure subagents change live infrastructure with Terraform, Kubernetes and Windows Server tooling, and rotate secrets, planning before they apply.
 
 - [**kubernetes-specialist**](categories/infrastructure/kubernetes-specialist.md) - Container orchestration master
 - [**secret-rotator**](categories/infrastructure/secret-rotator.md) - Secret rotation and management specialist
@@ -155,7 +155,7 @@ Infrastructure subagents change live infrastructure through Terraform, Kubernete
 
 **Plugin:** `laywill-production`
 
-Production subagents deploy and roll back releases, respond to incidents, and migrate, back up, restore, and retire production data.
+Production subagents act on live production systems: deployments and rollbacks, incident response, data migrations, backup and restore, and retention enforcement.
 
 - [**backup-restore-manager**](categories/production/backup-restore-manager.md) - Backup and recovery specialist
 - [**data-migrator**](categories/production/data-migrator.md) - Data migration specialist
@@ -167,7 +167,7 @@ Production subagents deploy and roll back releases, respond to incidents, and mi
 
 ## 🤖 Understanding Subagents
 
-Subagents are specialized AI assistants that enhance Claude Code's capabilities by providing task-specific expertise. They act as dedicated helpers that Claude Code can call upon when encountering particular types of work.
+Subagents are specialised AI assistants that enhance Claude Code's capabilities by providing task-specific expertise. They act as dedicated helpers that Claude Code can call upon when encountering particular types of work.
 
 ### What Makes Subagents Special?
 
@@ -175,10 +175,10 @@ Subagents are specialized AI assistants that enhance Claude Code's capabilities 
 Every subagent operates within its own isolated context space, preventing cross-contamination between different tasks and maintaining clarity in the primary conversation thread.
 
 **Domain-Specific Intelligence**
-Subagents come equipped with carefully crafted instructions tailored to their area of expertise, resulting in superior performance on specialized tasks.
+Subagents come equipped with carefully crafted instructions tailored to their area of expertise, resulting in superior performance on specialised tasks.
 
 **Shared Across Projects**
-After creating a subagent, you can utilize it throughout various projects and distribute it among team members to ensure consistent development practices.
+After creating a subagent, you can utilise it throughout various projects and distribute it among team members to ensure consistent development practices.
 
 **Granular Tool Permissions**
 You can configure each subagent with specific tool access rights, enabling fine-grained control over which capabilities are available for different task types.
@@ -186,7 +186,7 @@ You can configure each subagent with specific tool access rights, enabling fine-
 ### Core Advantages
 
 - **Memory Efficiency**: Isolated contexts prevent the main conversation from becoming cluttered with task-specific details
-- **Enhanced Accuracy**: Specialized prompts and configurations lead to better results in specific domains
+- **Enhanced Accuracy**: Specialised prompts and configurations lead to better results in specific domains
 - **Workflow Consistency**: Team-wide subagent sharing ensures uniform approaches to common tasks
 - **Security Control**: Tool access can be restricted based on subagent type and purpose
 
@@ -202,17 +202,17 @@ A subagent is a markdown file with YAML frontmatter. Put it in `.claude/agents/`
 - Configure tool access (leave empty to inherit all available tools)
 - Write the system prompt as the body of the file
 
-**3. Deploy and Utilize**
+**3. Deploy and Utilise**
 Your subagent is picked up without a restart, unless it is the first file in a new `agents` directory or lives in an `--add-dir` directory; then restart the session. Claude Code will automatically engage it when suitable, or you can explicitly request its help:
 
 Implicitly requesting an agent:
 ```plaintext
-> Have the code-reviewer subagent analyze my latest commits
+> Have the code-reviewer subagent analyse my latest commits
 ```
 
 Explicitly requesting an agent with `@agent` syntax:
 ```plaintext
-> Have the @"code-reviewer (agent)" analyze my latest commits
+> Have the @"code-reviewer (agent)" analyse my latest commits
 ```
 
 ### Subagent Storage Locations

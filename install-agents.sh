@@ -240,10 +240,10 @@ show_header() {
 }
 
 # Function to get category display name (Title Case; strips a v2 number prefix if present)
-# Uses awk for Title Case conversion (compatible with macOS and Linux)
+# Uses awk for Title Case conversion, leaving "and" lower case (compatible with macOS and Linux)
 get_category_name() {
     local dir="$1"
-    echo "$dir" | sed 's/^[0-9]*-//' | tr '-' ' ' | awk '{for(i=1;i<=NF;i++) $i=toupper(substr($i,1,1)) tolower(substr($i,2))}1'
+    echo "$dir" | sed 's/^[0-9]*-//' | tr '-' ' ' | awk '{for(i=1;i<=NF;i++) if (i == 1 || $i != "and") $i=toupper(substr($i,1,1)) tolower(substr($i,2))}1'
 }
 
 # Function to check if an agent is installed
@@ -263,16 +263,16 @@ get_agent_description() {
 # Function to display category selection menu
 select_category() {
     show_header
-    echo -e "${BOLD}Select a category:${NC}\n"
+    echo -e "${BOLD}Select a plugin:${NC}\n"
 
     local categories=()
     local i=1
 
     if [[ "$SOURCE_MODE" == "remote" ]]; then
         # Remote mode: fetch from GitHub API
-        echo -e "${CYAN}Fetching categories from GitHub...${NC}\n"
+        echo -e "${CYAN}Fetching plugins from GitHub...${NC}\n"
         if ! fetch_categories_remote; then
-            echo -e "${RED}Failed to fetch categories. Press Enter to retry.${NC}"
+            echo -e "${RED}Failed to fetch plugins. Press Enter to retry.${NC}"
             read -r
             select_category
             return
@@ -339,7 +339,7 @@ select_agents() {
     if [[ "$SOURCE_MODE" == "remote" ]]; then
         # Remote mode: fetch from GitHub API
         show_header
-        echo -e "${BOLD}Category: ${CYAN}$category_name${NC}\n"
+        echo -e "${BOLD}Plugin: ${CYAN}$category_name${NC}\n"
         echo -e "${CYAN}Fetching agents from GitHub...${NC}\n"
 
         if ! fetch_agents_remote "$category"; then
@@ -376,7 +376,7 @@ select_agents() {
 
     while true; do
         show_header
-        echo -e "${BOLD}Category: ${CYAN}$category_name${NC}\n"
+        echo -e "${BOLD}Plugin: ${CYAN}$category_name${NC}\n"
         echo -e "Use number keys to toggle selection. ${GREEN}[✓]${NC} = will be installed, ${RED}[ ]${NC} = will be removed\n"
 
         local i=1
@@ -406,7 +406,7 @@ select_agents() {
         echo -e "  ${YELLOW}a)${NC} Select all"
         echo -e "  ${YELLOW}n)${NC} Deselect all"
         echo -e "  ${YELLOW}c)${NC} Confirm selection"
-        echo -e "  ${YELLOW}b)${NC} Back to categories"
+        echo -e "  ${YELLOW}b)${NC} Back to plugins"
         echo -e "  ${YELLOW}q)${NC} Quit"
         echo ""
 

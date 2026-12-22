@@ -2,8 +2,9 @@
 
 **Plugin:** `laywill-maintenance`
 
-```text
-/plugin install laywill-maintenance --marketplace laywill/awesome-claude-code-subagents
+```bash
+claude plugin marketplace add laywill/awesome-claude-code-subagents
+claude plugin install laywill-maintenance@laywill-subagents
 ```
 
 Maintenance subagents do the recurring upkeep of a codebase and the project around it: clearing lint violations at scale, upgrading dependencies in batches by semver risk, moving legacy .NET onto a supported release, generating changelogs from commit history, and keeping project plans and tracker state current. Code changes stay in the local working tree and should be verified by tests before merging.

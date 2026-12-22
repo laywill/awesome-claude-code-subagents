@@ -2,8 +2,9 @@
 
 **Plugin:** `laywill-infrastructure`
 
-```text
-/plugin install laywill-infrastructure --marketplace laywill/awesome-claude-code-subagents
+```bash
+claude plugin marketplace add laywill/awesome-claude-code-subagents
+claude plugin install laywill-infrastructure@laywill-subagents
 ```
 
 Infrastructure subagents change live infrastructure through Terraform, Kubernetes and Windows Server tooling, and rotate the secrets and credentials that infrastructure depends on. Their commands act on real cloud accounts, clusters, directories and secret stores, which incur costs and affect shared systems. Review `plan` and dry-run output before applying, and test in non-production environments first.

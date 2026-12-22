@@ -2,8 +2,9 @@
 
 **Plugin:** `laywill-production`
 
-```text
-/plugin install laywill-production --marketplace laywill/awesome-claude-code-subagents
+```bash
+claude plugin marketplace add laywill/awesome-claude-code-subagents
+claude plugin install laywill-production@laywill-subagents
 ```
 
 Production subagents act on live production systems and data: shipping releases with progressive rollout and rollback, triaging and containing incidents, migrating production data, managing backups and restores, and enforcing retention policies. Every action here reaches live users or live data, and some, such as data deletion under a retention policy, cannot be undone. Test in staging first, confirm a tested backup and a rollback plan before you start, and escalate when uncertain.

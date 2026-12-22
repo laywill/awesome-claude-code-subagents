@@ -2,8 +2,9 @@
 
 **Plugin:** `laywill-review`
 
-```text
-/plugin install laywill-review --marketplace laywill/awesome-claude-code-subagents
+```bash
+claude plugin marketplace add laywill/awesome-claude-code-subagents
+claude plugin install laywill-review@laywill-subagents
 ```
 
 Review subagents examine code, dependencies, user interfaces and external sources, and hand back findings with the evidence behind each one. Their deliverable is a report, not a change: they catch security vulnerabilities, risky dependencies, licence obligations, accessibility violations and quality gaps before they reach production, and research questions that need primary sources and citations.
