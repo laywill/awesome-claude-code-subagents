@@ -1,7 +1,7 @@
 """Reading agent definition files: the primitives under scripts/lint_model.py.
 
-Line endings, frontmatter, fence syntax, a file's tier and its stamp tier,
-the allowlist and the templates. scripts/lint_model.py builds its parsed
+Line endings, frontmatter, fence syntax, a file's profile, the allowlist and
+the templates. scripts/lint_model.py builds its parsed
 model from these, and the lint, the catalog run and the stamper all read
 through one or the other, so they can't disagree. The module name uses
 underscores, unlike the hyphenated shell scripts beside it, so that it can be
@@ -14,21 +14,38 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
+from enum import StrEnum
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 ALLOWLIST_FILE = "scripts/lint-allowlist.txt"
 TEMPLATE_DIR = "templates"
 
-BEGIN_MARK = "<!-- BEGIN GENERATED: operating-notes tier="
+# Every BEGIN line starts with this, whatever follows it: a profile=<name>
+# marker or a pre-#390 tier=N one. The stamper replaces either in place.
+BEGIN_MARK = "<!-- BEGIN GENERATED: operating-notes "
 END_MARK = "<!-- END GENERATED: operating-notes -->"
 
-WRITE_CAPABLE_TOOLS = {"Bash", "Write", "Edit", "NotebookEdit"}
+FILE_TOOLS = {"Write", "Edit", "NotebookEdit"}
 
 KEY_RE = re.compile(r"[A-Za-z][A-Za-z0-9_]*:")
 COMMENT_OR_BLANK_RE = re.compile(r"[ \t]*(#|$)")
 BLANK_RE = re.compile(r"[ \t]*$")
-TIER_OVERRIDE_RE = re.compile(r"tier=([1-5])")
+MARKER_PROFILE_RE = re.compile(
+    r"<!-- BEGIN GENERATED: operating-notes profile=([a-z]+) -->"
+)
+
+
+class Profile(StrEnum):
+    """What an agent's operating notes and skeleton are keyed by (record 0001).
+
+    findings and local are derived from tools; live is declared in the stamp
+    marker. The values are the names in the marker and the template files.
+    """
+
+    FINDINGS = "findings"
+    LOCAL = "local"
+    LIVE = "live"
 
 
 def split_lines(text: str) -> list[str]:
@@ -48,16 +65,31 @@ def read_text(path: Path) -> str:
     return path.read_bytes().decode("utf-8", "surrogateescape")
 
 
-def category_tier(path: str) -> int | None:
-    """The risk tier of an agent file, from its category directory number."""
-    match = re.search(r"(?:^|/)categories/([0-9]{2})-[^/]*/[^/]*$", path)
-    if not match:
-        return None
-    num = int(match.group(1))
-    for tier, upper in ((1, 6), (2, 13), (3, 17), (4, 21), (5, 24)):
-        if 1 <= num <= upper:
-            return tier
-    return None
+def begin_marker(profile: Profile) -> str:
+    """The BEGIN line of a block stamped for profile."""
+    return f"{BEGIN_MARK}profile={profile} -->"
+
+
+def marker_profile(line: str) -> str | None:
+    """The profile a BEGIN line names, or None when it names none."""
+    match = MARKER_PROFILE_RE.fullmatch(line)
+    return match.group(1) if match else None
+
+
+def derived_profile(tools: list[str]) -> Profile:
+    """findings when tools hold none of Write, Edit or NotebookEdit, else local."""
+    return Profile.LOCAL if FILE_TOOLS.intersection(tools) else Profile.FINDINGS
+
+
+def profile_of(tools: list[str], begin_line: str | None) -> Profile:
+    """A file's profile: live where its BEGIN line declares it, else derived.
+
+    Only live is ever read from the marker. A marker naming findings or local
+    is checked against tools, as the stamped block's drift, not believed.
+    """
+    if begin_line is not None and marker_profile(begin_line) == Profile.LIVE:
+        return Profile.LIVE
+    return derived_profile(tools)
 
 
 def fence_open(stripped: str) -> tuple[str, int] | None:
@@ -130,7 +162,6 @@ def parse_frontmatter(lines: list[str]) -> Frontmatter | None:
 class Allowlist:
     """scripts/lint-allowlist.txt, as the lint and the stamper read it."""
 
-    tier_overrides: dict[str, int] = field(default_factory=dict)
     exemptions: set[tuple[str, str]] = field(default_factory=set)
 
     @classmethod
@@ -143,10 +174,7 @@ class Allowlist:
             if not sep:
                 continue
             name, rule = name.strip(), rule.strip()
-            override = TIER_OVERRIDE_RE.fullmatch(rule)
-            if override:
-                allow.tier_overrides[name] = int(override.group(1))
-            elif name:
+            if name:
                 allow.exemptions.add((name, rule))
         return allow
 
@@ -155,24 +183,11 @@ class Allowlist:
         return (name, rule) in self.exemptions
 
 
-def stamp_tier(name: str, tools: list[str], tier: int, allow: Allowlist) -> int:
-    """The operating-notes tier for a file, per CLAUDE.md "Stamp tier".
-
-    An allowlist override wins; otherwise a file whose tools can't change
-    anything takes the Tier 1 notes; otherwise the category tier.
-    """
-    if name in allow.tier_overrides:
-        return allow.tier_overrides[name]
-    if WRITE_CAPABLE_TOOLS.intersection(tools):
-        return tier
-    return 1
-
-
-def load_templates(template_dir: Path) -> dict[int, list[str]]:
-    """The operating-notes template lines for each tier that has one."""
+def load_templates(template_dir: Path) -> dict[Profile, list[str]]:
+    """The operating-notes template lines for each profile that has one."""
     templates = {}
-    for tier in range(1, 6):
-        path = template_dir / f"operating-notes-tier{tier}.md"
+    for profile in Profile:
+        path = template_dir / f"operating-notes-{profile}.md"
         if path.is_file():
-            templates[tier] = split_lines(read_text(path))
+            templates[profile] = split_lines(read_text(path))
     return templates

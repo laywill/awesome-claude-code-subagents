@@ -1,6 +1,6 @@
 """Shared builders for agent-file tests.
 
-make_agent() returns a file that passes every lint rule for its tier; each
+make_agent() returns a file that passes every lint rule for its profile; each
 test changes one thing and asserts on the rule that fires.
 """
 
@@ -13,74 +13,60 @@ from types import ModuleType
 
 import agent_file
 import agent_lint
+from agent_file import Profile
 
 ROOT = Path(__file__).resolve().parent.parent
 TEMPLATES = agent_file.load_templates(ROOT / "templates")
 
-# One category per tier, as a path prefix for lint_file().
-TIER_DIR = {
-    1: "categories/03-analysis-and-review",
-    2: "categories/08-general-development",
-    3: "categories/14-data-and-database",
-    4: "categories/19-infrastructure-as-code",
-    5: "categories/22-deployment-and-release",
-}
+FINDINGS, LOCAL, LIVE = Profile.FINDINGS, Profile.LOCAL, Profile.LIVE
+
+# Any directory under categories/ will do: nothing is read from its name.
+CATEGORY = "categories/analysis-and-review"
 
 FRONTMATTER = {
-    1: {
+    FINDINGS: {
         "tools": "Read, Grep, Glob",
-        "disallowedTools": "Write, Edit, NotebookEdit, Bash",
         "model": "sonnet",
         "color": "green",
     },
-    2: {
+    LOCAL: {
         "tools": "Read, Write, Edit, Bash, Glob, Grep",
         "model": "sonnet",
         "color": "yellow",
     },
-    3: {
-        "tools": "Read, Write, Edit, Bash, Glob, Grep",
-        "model": "sonnet",
-        "color": "orange",
-    },
-    4: {
+    LIVE: {
         "tools": "Read, Write, Edit, Bash, Glob, Grep",
         "model": "sonnet",
         "color": "red",
         "effort": "high",
         "maxTurns": "40",
     },
-    5: {
-        "tools": "Read, Write, Edit, Bash, Glob, Grep",
-        "model": "sonnet",
-        "color": "purple",
-        "effort": "high",
-        "maxTurns": "25",
-    },
 }
 
 
-def stamp_block(tier: int) -> str:
-    """The operating-notes block for tier, as in templates/."""
-    return "\n".join(TEMPLATES[tier])
+def stamp_block(profile: Profile) -> str:
+    """The operating-notes block for profile, as in templates/."""
+    return "\n".join(TEMPLATES[profile])
 
 
 def make_agent(
-    tier: int = 1,
+    profile: Profile = FINDINGS,
     name: str = "sample-agent",
-    stier: int | None = None,
+    stamp: Profile | None = None,
     **overrides: str | None,
 ) -> str:
-    """A v3 agent file that lints clean for tier.
+    """A v3 agent file that lints clean for profile.
 
-    overrides replace frontmatter values; None removes a key. stier picks the
-    stamped block when it differs from tier.
+    overrides replace frontmatter values; None removes a key. stamp picks the
+    stamped block when it differs from profile. The body holds Expert practice
+    when the profile's tools hold Bash or the profile is live, and Rollback
+    when it is live.
     """
-    stier = stier or tier
+    stamp = stamp or profile
     fields: dict[str, str | None] = {
         "name": name,
         "description": '"Reviews sample code for sample defects."',
-        **FRONTMATTER[tier],
+        **FRONTMATTER[profile],
     }
     fields.update(overrides)
     front = "\n".join(f"{k}: {v}" for k, v in fields.items() if v is not None)
@@ -90,22 +76,21 @@ def make_agent(
         "## How you work\n\n1. Read.\n2. Report.\n   Continued.",
         "## Sample domain\n\nDomain detail.",
     ]
-    if stier != 1:
+    if profile is not FINDINGS:
         sections.append("## Expert practice\n\nPlan before apply.")
-    sections += ["## Output\n\nFindings.", stamp_block(stier)]
-    if stier >= 3:
-        sections.append("## Rollback\n\n```bash\ngit revert HEAD\n```")
+    sections += ["## Output\n\nFindings.", stamp_block(stamp)]
+    if profile is LIVE:
+        sections.append("## Rollback\n\n```bash\nhelm rollback sample 1\n```")
     return f"---\n{front}\n---\n\n" + "\n\n".join(sections) + "\n"
 
 
 def lint(
     text: str,
-    tier: int = 1,
     name: str = "sample-agent",
     allow: agent_file.Allowlist | None = None,
 ) -> list[agent_lint.Finding]:
-    """Lint text as categories/<tier's category>/<name>.md."""
-    path = f"{TIER_DIR[tier]}/{name}.md"
+    """Lint text as categories/<a category>/<name>.md."""
+    path = f"{CATEGORY}/{name}.md"
     return agent_lint.lint_file(path, text, TEMPLATES, allow or agent_file.Allowlist())
 
 

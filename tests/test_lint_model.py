@@ -8,7 +8,7 @@
 from __future__ import annotations
 
 import pytest
-from builders import lint, make_agent, rules
+from builders import LIVE, lint, make_agent, rules
 from lint_model import (
     NOT_A_HEADING,
     Heading,
@@ -66,7 +66,7 @@ def test_parse_doc_without_closed_frontmatter_has_no_body() -> None:
 
 
 def test_stamp_lines_are_marked_and_do_not_move_the_h2() -> None:
-    doc = parse_doc(make_agent(3))
+    doc = parse_doc(make_agent(LIVE))
     stamp = [b for b in doc.body if b.in_stamp]
     assert stamp[0].text.startswith("<!-- BEGIN GENERATED")
     assert stamp[-1].text == "<!-- END GENERATED: operating-notes -->"
@@ -75,7 +75,7 @@ def test_stamp_lines_are_marked_and_do_not_move_the_h2() -> None:
 
 
 def test_index_skeleton() -> None:
-    text = make_agent(3).replace(
+    text = make_agent(LIVE).replace(
         "## Sample domain", "## Sample domain\n\n## scope\n\n## Scope"
     )
     doc = parse_doc(text)

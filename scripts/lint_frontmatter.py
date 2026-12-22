@@ -1,18 +1,18 @@
-"""Frontmatter rules for scripts/agent_lint.py: keys, values and tier rules.
+"""Frontmatter rules for scripts/agent_lint.py: keys, values and profile rules.
 
 Every check reports through an Emit callback, so this module knows nothing of
-findings or files. Overrides in scripts/lint-allowlist.txt never change the
-tier these rules use; they read the category tier.
+findings or files. The profile (scripts/agent_file.py) sets color, effort and
+maxTurns, per the profile table in decision record 0001 (docs/decisions/).
 """
 
 from __future__ import annotations
 
 import re
 
-from agent_file import Allowlist, Frontmatter
+from agent_file import Allowlist, Frontmatter, Profile
 from lint_model import Emit, Severity
 
-C = Severity.RATCHETED
+C, F = Severity.RATCHETED, Severity.FAIL
 
 ALLOWED_KEYS = {
     "name",
@@ -20,7 +20,6 @@ ALLOWED_KEYS = {
     "tools",
     "model",
     "color",
-    "disallowedTools",
     "effort",
     "maxTurns",
 }
@@ -53,14 +52,21 @@ REAL_TOOLS = {
     "Write",
 }
 MODELS = ("haiku", "sonnet", "opus")
-TIER_COLOR = {1: "green", 2: "yellow", 3: "orange", 4: "red", 5: "purple"}
-TIER_MAX_TURNS = {4: "40", 5: "25"}
+PROFILE_COLOR = {
+    Profile.FINDINGS: "green",
+    Profile.LOCAL: "yellow",
+    Profile.LIVE: "red",
+}
+LIVE_MAX_TURNS = 40
 NAME_RE = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
 ALLOWLIST_NOTE = "scripts/lint-allowlist.txt"
+SONNET_RULE = "sonnet-instead-of-opus"
 
 
-def check_frontmatter(fm: Frontmatter, tier: int, allow: Allowlist, emit: Emit) -> None:
-    """Keys, values and per-tier rules for one file in a category of tier."""
+def check_frontmatter(
+    fm: Frontmatter, profile: Profile, allow: Allowlist, emit: Emit
+) -> None:
+    """Keys, values and per-profile rules for one file."""
     check_keys(fm, emit)
     name, model = fm.get("name"), fm.get("model")
     if not NAME_RE.fullmatch(name):
@@ -68,30 +74,40 @@ def check_frontmatter(fm: Frontmatter, tier: int, allow: Allowlist, emit: Emit) 
     check_description(fm, emit)
     if model not in MODELS:
         emit(C, "model-value", f"model '{model}' is not haiku, sonnet or opus")
-
-    tools = fm.tool_set("tools")
-    disallowed = fm.tool_set("disallowedTools")
-    check_tools(tools, disallowed, emit)
+    check_tool_names("tools", fm.tool_set("tools"), emit)
 
     color = fm.get("color")
-    if color != TIER_COLOR[tier]:
+    if color != PROFILE_COLOR[profile]:
         emit(
             C,
-            "color-tier",
-            f"color is '{color or '<absent>'}', tier {tier} requires "
-            f"'{TIER_COLOR[tier]}'",
+            "color-profile",
+            f"color is '{color or '<absent>'}', profile {profile} requires "
+            f"'{PROFILE_COLOR[profile]}'",
         )
-    if tier == 1:
-        check_tier1_bash(allow.allows(name, "tier1-bash"), tools, disallowed, emit)
-    sonnet_exempt = allow.allows(name, "sonnet-instead-of-opus")
-    check_effort(model, fm.get("effort"), tier, sonnet_exempt, emit)
-    check_max_turns(fm.get("maxTurns"), tier, emit)
+    sonnet_exempt = allow.allows(name, SONNET_RULE)
+    if sonnet_exempt and profile is Profile.LIVE:
+        emit(
+            F,
+            "allowlist-misapplied",
+            f"{ALLOWLIST_NOTE} has '{name}: {SONNET_RULE}', which applies only to "
+            "agents that are not live; live sonnet agents set effort: high anyway",
+        )
+    check_effort(model, fm.get("effort"), profile, sonnet_exempt, emit)
+    check_max_turns(fm.get("maxTurns"), profile, emit)
 
 
 def check_keys(fm: Frontmatter, emit: Emit) -> None:
     """Only the keys the catalog uses; misspellings are silently ignored."""
     for key in fm.keys:
         if key in ALLOWED_KEYS:
+            continue
+        if key == "disallowedTools":
+            emit(
+                C,
+                "disallowed-tools",
+                "disallowedTools is not used: tools already excludes every tool it "
+                "doesn't list; delete the line",
+            )
             continue
         if key in FORBIDDEN_KEYS:
             msg = f"'{key}' is forbidden: plugin agents ignore it"
@@ -123,15 +139,6 @@ def check_description(fm: Frontmatter, emit: Emit) -> None:
         emit(C, "description-format", "description spans more than one line")
 
 
-def check_tools(tools: list[str], disallowed: list[str], emit: Emit) -> None:
-    """Real tool names, and none in both lists."""
-    check_tool_names("tools", tools, emit)
-    check_tool_names("disallowedTools", disallowed, emit)
-    for tool in disallowed:
-        if tool in tools:
-            emit(C, "tools-overlap", f"'{tool}' is in both tools and disallowedTools")
-
-
 def check_tool_names(key: str, tools: list[str], emit: Emit) -> None:
     """Every entry is a plain, real tool name."""
     for tool in tools:
@@ -141,24 +148,10 @@ def check_tool_names(key: str, tools: list[str], emit: Emit) -> None:
             emit(C, "tools-format", f"{key} holds an unrecognised tool name: {tool}")
 
 
-def check_tier1_bash(
-    exempt: bool, tools: list[str], disallowed: list[str], emit: Emit
-) -> None:
-    """Tier 1 disallows Bash unless the allowlist says the role needs it."""
-    if "Bash" in tools and not exempt:
-        emit(
-            C,
-            "tier1-bash",
-            f"tier 1 tools hold Bash with no tier1-bash entry in {ALLOWLIST_NOTE}",
-        )
-    elif "Bash" not in tools and "Bash" not in disallowed:
-        emit(C, "tier1-bash", "tier 1 disallowedTools must list Bash")
-
-
 def check_effort(
-    model: str, effort: str, tier: int, sonnet_exempt: bool, emit: Emit
+    model: str, effort: str, profile: Profile, sonnet_exempt: bool, emit: Emit
 ) -> None:
-    """effort: high on Tier 4-5 sonnet, or an allowlisted Tier 1-3 sonnet."""
+    """effort: high on a live sonnet agent, or an allowlisted one that isn't live."""
     if effort and effort != "high":
         emit(
             C,
@@ -168,33 +161,38 @@ def check_effort(
     if effort and model in ("haiku", "opus"):
         emit(C, "effort", f"effort must be absent on {model}")
     if model == "sonnet":
-        check_sonnet_effort(effort, tier, sonnet_exempt, emit)
+        check_sonnet_effort(effort, profile, sonnet_exempt, emit)
 
 
 def check_sonnet_effort(
-    effort: str, tier: int, sonnet_exempt: bool, emit: Emit
+    effort: str, profile: Profile, sonnet_exempt: bool, emit: Emit
 ) -> None:
-    """Required on Tier 4-5; on Tier 1-3 only with an allowlist entry."""
-    if tier >= 4 and effort != "high":
-        emit(C, "effort", f"tier {tier} sonnet agents require effort: high")
-    if tier <= 3 and effort and not sonnet_exempt:
+    """Required on live; elsewhere only with an allowlist entry."""
+    if profile is Profile.LIVE and effort != "high":
+        emit(C, "effort", "live sonnet agents require effort: high")
+    if profile is not Profile.LIVE and effort and not sonnet_exempt:
         emit(
             C,
             "effort",
-            f"tier {tier} sets effort without a sonnet-instead-of-opus entry in "
+            f"profile {profile} sets effort without a {SONNET_RULE} entry in "
             f"{ALLOWLIST_NOTE}",
         )
 
 
-def check_max_turns(max_turns: str, tier: int, emit: Emit) -> None:
-    """40 on Tier 4, 25 on Tier 5, absent below."""
+def check_max_turns(max_turns: str, profile: Profile, emit: Emit) -> None:
+    """Required on live, at most 40; absent otherwise."""
     if max_turns and not re.fullmatch(r"[1-9][0-9]*", max_turns):
         emit(C, "maxturns", f"maxTurns '{max_turns}' is not a positive integer")
-    if tier <= 3 and max_turns:
-        emit(C, "maxturns", f"tier {tier} must not set maxTurns")
-    if tier in TIER_MAX_TURNS and max_turns != TIER_MAX_TURNS[tier]:
+        return
+    if profile is not Profile.LIVE:
+        if max_turns:
+            emit(C, "maxturns", f"profile {profile} must not set maxTurns")
+        return
+    if not max_turns:
+        emit(C, "maxturns", f"live agents require maxTurns, at most {LIVE_MAX_TURNS}")
+    elif int(max_turns) > LIVE_MAX_TURNS:
         emit(
             C,
             "maxturns",
-            f"tier {tier} requires maxTurns: {TIER_MAX_TURNS[tier]}, got '{max_turns}'",
+            f"live agents set maxTurns at most {LIVE_MAX_TURNS}, got '{max_turns}'",
         )
