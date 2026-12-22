@@ -15,8 +15,8 @@ category is only touched by its own uplift.
 The profile is chosen exactly as scripts/agent_lint.py checks it (the two
 share agent_file.profile_of), per decision record 0001 in docs/decisions/:
 
-    1. live with --live, or when the file's existing BEGIN marker already says
-       profile=live, so a plain re-stamp keeps it; else
+    1. live with --live, or when the file's existing BEGIN marker already
+    says profile=live, so a plain re-stamp keeps it; else
     2. findings when `tools` holds none of Write, Edit or NotebookEdit; else
     3. local.
 
