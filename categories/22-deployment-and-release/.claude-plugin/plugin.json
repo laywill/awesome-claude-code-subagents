@@ -9,11 +9,6 @@
   "repository": "https://github.com/laywill/awesome-claude-code-subagents",
   "license": "MIT",
   "agents": [
-    "./blue-green-switcher.md",
-    "./canary-release-controller.md",
-    "./deployer.md",
-    "./deployment-engineer.md",
-    "./feature-flag-manager.md",
-    "./rollback-manager.md"
+    "./deployer.md"
   ]
 }

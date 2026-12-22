@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "description": "Curated collection of 194 specialized Claude Code subagents organized into 24 focused categories with risk-tiered structure",
+    "description": "Curated collection of 25 specialized Claude Code subagents organized into 13 focused categories with risk-tiered structure",
     "version": "3.0.0"
   },
   "name": "laywill-subagents",
@@ -25,25 +25,6 @@
       ],
       "name": "laywill-research-discovery",
       "source": "./categories/01-research-and-discovery",
-      "version": "3.0.0"
-    },
-    {
-      "category": "architecture",
-      "description": "Architecture and design subagents design systems, APIs, databases, and data flows. They create blueprints for scalable, maintainable solutions before implementation begins.",
-      "keywords": [
-        "api-design",
-        "architecture",
-        "data-flows",
-        "database-design",
-        "design-patterns",
-        "graphql",
-        "microservices",
-        "schema-design",
-        "solution-architecture",
-        "system-design"
-      ],
-      "name": "laywill-architecture-design",
-      "source": "./categories/02-architecture-and-design",
       "version": "3.0.0"
     },
     {
@@ -101,85 +82,6 @@
       "version": "3.0.0"
     },
     {
-      "category": "business",
-      "description": "Business and product subagents support business strategy, market analysis, UX research, legal compliance, content marketing, and financial modeling. They bridge technology and business decisions.",
-      "keywords": [
-        "business-analysis",
-        "content-marketing",
-        "customer-success",
-        "financial-modeling",
-        "legal",
-        "market-research",
-        "product-strategy",
-        "quantitative-finance",
-        "risk-management",
-        "sales-engineering",
-        "seo",
-        "ux-research"
-      ],
-      "name": "laywill-business-product",
-      "source": "./categories/06-business-and-product",
-      "version": "3.0.0"
-    },
-    {
-      "category": "development",
-      "description": "Language and framework specialists provide expert knowledge for specific programming languages and frameworks. They handle language-specific idioms, best practices, and optimization techniques.",
-      "keywords": [
-        "angular",
-        "cpp",
-        "csharp",
-        "django",
-        "dotnet",
-        "elixir",
-        "flutter",
-        "fsharp",
-        "golang",
-        "haskell",
-        "java",
-        "javascript",
-        "kotlin",
-        "laravel",
-        "lua",
-        "nextjs",
-        "ocaml",
-        "php",
-        "powershell",
-        "python",
-        "r",
-        "rails",
-        "react",
-        "rust",
-        "spring-boot",
-        "sql",
-        "swift",
-        "typescript",
-        "vue",
-        "wordpress"
-      ],
-      "name": "laywill-language-specialists",
-      "source": "./categories/07-language-and-framework-specialists",
-      "version": "3.0.0"
-    },
-    {
-      "category": "development",
-      "description": "General development subagents handle core development roles including backend, frontend, fullstack, mobile, CLI, game, and UI development. They provide broad development expertise across platforms.",
-      "keywords": [
-        "backend",
-        "cli",
-        "electron",
-        "frontend",
-        "fullstack",
-        "game-development",
-        "mcp",
-        "mobile",
-        "ui-design",
-        "websockets"
-      ],
-      "name": "laywill-general-development",
-      "source": "./categories/08-general-development",
-      "version": "3.0.0"
-    },
-    {
       "category": "quality",
       "description": "Testing and QA subagents create automated tests, chaos experiments, fixtures, and coverage reports. They ensure code quality through comprehensive testing strategies.",
       "keywords": [
@@ -230,75 +132,6 @@
       "version": "3.0.0"
     },
     {
-      "category": "development",
-      "description": "Frontend and UI subagents build responsive components, manage themes, handle internationalization, and refactor styles. They ensure polished, accessible user interfaces.",
-      "keywords": [
-        "component-building",
-        "css",
-        "frontend",
-        "i18n",
-        "internationalization",
-        "responsive-design",
-        "styling",
-        "theme-management",
-        "ui"
-      ],
-      "name": "laywill-frontend-ui",
-      "source": "./categories/12-frontend-and-ui",
-      "version": "3.0.0"
-    },
-    {
-      "category": "tooling",
-      "description": "Developer experience and tooling subagents improve build processes, optimize git workflows, manage team communication, and enhance prompt engineering. They make development faster and smoother.",
-      "keywords": [
-        "build-automation",
-        "developer-experience",
-        "dx-optimization",
-        "git-workflow",
-        "prompt-engineering",
-        "slack-integration",
-        "tooling"
-      ],
-      "name": "laywill-developer-experience",
-      "source": "./categories/13-developer-experience-and-tooling",
-      "version": "3.0.0"
-    },
-    {
-      "category": "data",
-      "description": "Data and database subagents design schemas, optimize queries, manage migrations, generate test data, and validate data integrity. They ensure reliable data layer performance.",
-      "keywords": [
-        "database-design",
-        "database-optimization",
-        "data-engineering",
-        "data-validation",
-        "migrations",
-        "orm",
-        "postgresql",
-        "schema-design",
-        "seed-data"
-      ],
-      "name": "laywill-data-database",
-      "source": "./categories/14-data-and-database",
-      "version": "3.0.0"
-    },
-    {
-      "category": "data",
-      "description": "Data science and AI subagents build machine learning models, analyze data, architect LLM solutions, and handle MLOps. They bring intelligent capabilities to applications.",
-      "keywords": [
-        "ai",
-        "data-analysis",
-        "data-science",
-        "deep-learning",
-        "llm",
-        "machine-learning",
-        "mlops",
-        "nlp"
-      ],
-      "name": "laywill-data-science-ai",
-      "source": "./categories/15-data-science-and-ai",
-      "version": "3.0.0"
-    },
-    {
       "category": "tooling",
       "description": "Dependency and package management subagents manage dependencies, handle upgrades, patch vulnerabilities, resolve lockfiles, publish packages, and manage monorepos.",
       "keywords": [
@@ -311,39 +144,6 @@
       ],
       "name": "laywill-dependency-management",
       "source": "./categories/16-dependency-and-package-management",
-      "version": "3.0.0"
-    },
-    {
-      "category": "infrastructure",
-      "description": "Build and CI/CD subagents design pipelines, write workflows, configure environments, optimize builds, and publish artifacts. They automate and accelerate software delivery.",
-      "keywords": [
-        "artifact-publishing",
-        "build-automation",
-        "build-optimization",
-        "ci-cd",
-        "continuous-integration",
-        "deployment-automation",
-        "pipeline-design",
-        "workflow-automation"
-      ],
-      "name": "laywill-build-ci-cd",
-      "source": "./categories/17-build-and-ci-cd",
-      "version": "3.0.0"
-    },
-    {
-      "category": "infrastructure",
-      "description": "API and service integration subagents generate API clients, integrate third-party services, build SDK wrappers, configure webhooks, and set up message queues.",
-      "keywords": [
-        "api-client-generation",
-        "api-integration",
-        "message-queues",
-        "sdk-development",
-        "service-integration",
-        "third-party-apis",
-        "webhooks"
-      ],
-      "name": "laywill-api-service-integration",
-      "source": "./categories/18-api-and-service-integration",
       "version": "3.0.0"
     },
     {
@@ -385,22 +185,6 @@
       ],
       "name": "laywill-security-secrets",
       "source": "./categories/20-security-and-secrets",
-      "version": "3.0.0"
-    },
-    {
-      "category": "specialized",
-      "description": "Specialized domains subagents handle blockchain, embedded systems, fintech, IoT, Microsoft 365, and payment integration. They bring domain-specific expertise to niche areas.",
-      "keywords": [
-        "blockchain",
-        "embedded-systems",
-        "fintech",
-        "iot",
-        "m365",
-        "payments",
-        "web3"
-      ],
-      "name": "laywill-specialized-domains",
-      "source": "./categories/21-specialized-domains",
       "version": "3.0.0"
     },
     {

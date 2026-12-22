@@ -173,20 +173,10 @@ done < <(agent_files)
 # ---------------------------------------------------------------------------
 section 'Every agent is linked from the root README'
 # ---------------------------------------------------------------------------
-# Category 07 is the documented exception: the root README summarises it with
-# a "View all 34 language specialists" link instead of itemising each agent.
 
 while IFS= read -r file; do
-  case "$file" in
-    categories/07-language-and-framework-specialists/*) continue ;;
-  esac
-
   grep -qF "($file)" README.md || fail "$file is not linked from the root README"
 done < <(agent_files)
-
-if ! grep -qF 'categories/07-language-and-framework-specialists/' README.md; then
-  fail 'the root README no longer links to categories/07-language-and-framework-specialists/'
-fi
 
 # ---------------------------------------------------------------------------
 section 'Root README category links resolve to real paths'

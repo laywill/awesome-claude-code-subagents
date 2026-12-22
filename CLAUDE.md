@@ -18,30 +18,19 @@ There is no build system. The "source" is markdown; correctness means the manife
 
 ## Repository Structure
 
-24 risk-tiered categories under `categories/`:
+13 risk-tiered categories under `categories/` (cut from 24 by decision record 0002, #395; #391 regroups them):
 
 ```text
 01-research-and-discovery/              # 🟢 Tier 1 | Research & exploration
-02-architecture-and-design/             # 🟢 Tier 1 | System design
 03-analysis-and-review/                 # 🟢 Tier 1 | Code analysis & audit
 04-documentation/                       # 🟢 Tier 1 | Docs & guides
 05-planning-and-estimation/             # 🟢 Tier 1 | Project planning
-06-business-and-product/                # 🟢 Tier 1 | Business strategy
-07-language-and-framework-specialists/  # 🟡 Tier 2 | Language experts
-08-general-development/                 # 🟡 Tier 2 | Core development roles
 09-testing-and-qa/                      # 🟡 Tier 2 | Testing & QA
 10-refactoring-and-modernization/       # 🟡 Tier 2 | Code improvement
 11-bug-fixing-and-debugging/            # 🟡 Tier 2 | Debugging & diagnostics
-12-frontend-and-ui/                     # 🟡 Tier 2 | Frontend specialization
-13-developer-experience-and-tooling/    # 🟡 Tier 2 | DX & tools
-14-data-and-database/                   # 🟠 Tier 3 | Data layer
-15-data-science-and-ai/                 # 🟠 Tier 3 | ML & AI
 16-dependency-and-package-management/   # 🟠 Tier 3 | Dependency management
-17-build-and-ci-cd/                     # 🟠 Tier 3 | Build automation
-18-api-and-service-integration/         # 🔴 Tier 4 | API integration
 19-infrastructure-as-code/              # 🔴 Tier 4 | IaC & cloud
 20-security-and-secrets/                # 🔴 Tier 4 | Security hardening
-21-specialized-domains/                 # 🔴 Tier 4 | Niche domains
 22-deployment-and-release/              # ⛔ Tier 5 | Production deployment
 23-production-ops-and-observability/    # ⛔ Tier 5 | Production operations
 24-production-data-ops/                 # ⛔ Tier 5 | Production data
@@ -74,8 +63,6 @@ Adding, renaming, moving, or deleting an agent means updating all four, or the p
 2. `categories/NN-category/.claude-plugin/plugin.json` — add `"./agent-name.md"` to the `agents` array (this list is explicit, not a glob)
 3. `categories/NN-category/README.md` — description under "Available Subagents", plus the "Quick Selection Guide" table row
 4. Root `README.md` — `- [**agent-name**](categories/NN-category/agent-name.md) - Brief description`, alphabetical within the category
-
-Exception to 4: category 07 is summarised in the root README with a "View all 34 language specialists →" link rather than itemised, so a new language specialist adds nothing there — update the count and the inline list instead.
 
 Bump versions when publishing changes: the category's `plugin.json` `version`, and `.claude-plugin/marketplace.json` `metadata.version`. The exception is work on an open release train (see Git Workflow), where the train sets every version once and PRs into it change none.
 
@@ -313,9 +300,9 @@ It reports every failure it finds rather than stopping at the first, and exits n
 | plugin.json lists exactly the category's agent files | step 2 of "Four Places" — compared by name, so a typo'd entry is caught even though the counts still match |
 | All four frontmatter keys present | a missing `name`, `description`, `tools` or `model` |
 | Frontmatter `name` matches the filename | an agent Claude Code cannot resolve |
-| `name` is unique across all 24 categories | one agent silently shadowing another once both plugins are installed |
+| `name` is unique across all categories | one agent silently shadowing another once both plugins are installed |
 | Every agent documented in its category README | step 3 of "Four Places" |
-| Every agent linked from the root README | step 4 of "Four Places" — category 07 is skipped, per the exception above |
+| Every agent linked from the root README | step 4 of "Four Places" |
 | Root README `categories/...` links resolve | a link to a moved or deleted file |
 | marketplace.json covers each category exactly once | a category that ships unreachable |
 | Badge and marketplace counts match the real file count | the advertised subagent total drifting from reality |
@@ -330,14 +317,14 @@ Adding an agent therefore means updating the count in the README badge and in `.
 
 The rules marked as linted under Agent File Format (frontmatter keys, values and tier rules; Body skeleton; Markup; Operating notes; the Retired and Structural lines of Banned content) are checked by `scripts/agent_lint.py`, one file at a time. It parses each file once into `scripts/lint_model.py`'s immutable model, then runs the rules in `scripts/lint_frontmatter.py`, `scripts/lint_body.py` and `scripts/lint_content.py`, which are functions over that model and never re-parse text. `scripts/catalog_lint.py` runs it over the catalog and applies the ratchet, and `validate-catalog.sh` runs that. The stamper reads files through the same model, so the two can't disagree about a heading, a fence or a stamp marker. Most agent files predate v3, so these findings are ratcheted:
 
-- **`scripts/lint-enforced-categories.txt`** lists category directories. In a listed category every content finding fails the build; elsewhere it is a warning. Each category's v3 uplift adds its category as its last step; #328 requires all 24 and removes the ratchet.
+- **`scripts/lint-enforced-categories.txt`** lists category directories. In a listed category every content finding fails the build; elsewhere it is a warning. Each category's v3 uplift adds its category as its last step; #328 requires every category and removes the ratchet.
 - Two exceptions to the ratchet: a stamped block that exists but has drifted or is malformed always fails, and the invented-metric heuristic (`metric-invented`) only ever warns.
 - Warnings print as counts by rule and by category. `./scripts/validate-catalog.sh --verbose` lists every one; `./scripts/validate-catalog.sh 03-analysis-and-review` lists that category's. Arguments change what is printed, never what fails.
 - **`scripts/lint-allowlist.txt`** holds the reviewed per-file exceptions, one per line as `<agent-name>: <rule> # <reason>`: `tier=N` (stamp override), `tier1-bash`, and `sonnet-instead-of-opus`. The reason is mandatory.
 - **`python3 scripts/catalog_lint.py --file <path>`** (repeatable) lints only the named agent files, reading no other agent file, and prints every finding for them in full, warnings included, then a count. The ratchet still decides FAIL or WARN. Unlike the arguments above, it changes what fails, so `validate-catalog.sh` refuses it. `agent-uplifter` uses it, since parallel uplifts are editing the sibling files.
 - **`python3 scripts/stamp_sections.py <file...>`** writes or refreshes a file's stamped block, choosing the stamp tier as the validator does. It needs explicit paths, and a second run changes nothing.
 - **`scripts/lint-enforced-markdown.sh`** runs markdownlint and cspell, blocking, over the listed categories only.
-- **Cutover (#328):** once all 24 categories are listed, delete the ratchet file, `scripts/lint-enforced-markdown.sh` and the `enforced-markdown` job in `validate.yml`; make content findings fail everywhere; and remove `MARKDOWN_MARKDOWNLINT` and `SPELL_CSPELL` from `DISABLE_ERRORS_LINTERS` in `.mega-linter.yml`, so MegaLinter blocks on them directly.
+- **Cutover (#328):** once every category is listed, delete the ratchet file, `scripts/lint-enforced-markdown.sh` and the `enforced-markdown` job in `validate.yml`; make content findings fail everywhere; and remove `MARKDOWN_MARKDOWNLINT` and `SPELL_CSPELL` from `DISABLE_ERRORS_LINTERS` in `.mega-linter.yml`, so MegaLinter blocks on them directly.
 
 The Python scripts use the standard library only. `tests/` covers them with pytest (`python3 -m pytest`, configured in `pyproject.toml`), and CI runs the tests in `validate.yml` before the catalog check. Change a lint rule by changing its test first. Tests that need a real local Ollama server (`compress-descriptions.py`'s contract with its API) are marked `ollama` and deselected by default; run `python3 -m pytest -m ollama` after changing how the script talks to Ollama.
 
