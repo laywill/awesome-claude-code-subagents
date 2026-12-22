@@ -137,6 +137,11 @@ class AgentDoc:
             tuple(b.line_no for b in prose if b.text == END_MARK),
         )
 
+    def begin_line(self) -> str | None:
+        """The text of the first BEGIN marker in prose, or None without one."""
+        begins = self.stamp_markers().begins
+        return self.lines[begins[0] - 1] if begins else None
+
     def h2_line(self, text: str) -> int | None:
         """The line of the first H2 that reads exactly text."""
         return next((b.line_no for b in self.body if b.is_h2 and b.text == text), None)

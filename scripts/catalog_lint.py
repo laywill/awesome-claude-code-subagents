@@ -6,15 +6,17 @@ Called by scripts/validate-catalog.sh, which passes its arguments through:
     python3 scripts/catalog_lint.py [--verbose] [category-dir ...]
     python3 scripts/catalog_lint.py --file <agent-file> [--file ...]
 
-It checks the ratchet and allowlist files, checks the operating-notes
-templates against AGENT_SECURITY_GUIDELINES.md section 7, and runs the
+It checks the ratchet and allowlist files, checks each operating-notes
+template against the block under its profile's heading in
+AGENT_SECURITY_GUIDELINES.md section 7, and runs the
 per-file rules in scripts/agent_lint.py over every agent file. A finding's
 class decides whether it fails:
 
     C   content finding: FAIL in a category listed in
         scripts/lint-enforced-categories.txt, WARN everywhere else
     F   always FAIL: a stamped block that exists but is malformed or has
-        drifted from its template
+        drifted from its template, or an allowlist entry the file's own
+        profile rules out
     W   always WARN: the invented-metric heuristic
 
 Outside the enforced categories the pre-v3 catalog raises thousands of
@@ -48,9 +50,8 @@ from agent_file import (
     ALLOWLIST_FILE,
     ROOT,
     TEMPLATE_DIR,
-    TIER_OVERRIDE_RE,
     Allowlist,
-    category_tier,
+    Profile,
     load_templates,
     read_text,
     split_lines,
@@ -60,8 +61,13 @@ from lint_model import Severity
 
 ENFORCED_FILE = "scripts/lint-enforced-categories.txt"
 GUIDELINES_FILE = "AGENT_SECURITY_GUIDELINES.md"
-ALLOWLIST_RULES = ("tier=N", "tier1-bash", "sonnet-instead-of-opus")
+# Whether the rule fits the agent's profile is the per-file lint's check
+# (lint_frontmatter.py): live is declared inside the file, and reading every
+# file here would break --file's promise to read no sibling.
+ALLOWLIST_RULES = ("sonnet-instead-of-opus",)
 ALLOWLIST_ENTRY_RE = re.compile(r"([a-z0-9-]+):\s+([a-z0-9=-]+)\s+#\s*(.*)")
+PROFILE_HEADING_RE = re.compile(r"### Profile `([a-z]+)`")
+PROFILES = {str(p): p for p in Profile}
 
 
 # -- Checks --------------------------------------------------------------------
@@ -77,7 +83,7 @@ def parse_enforced(text: str) -> list[str]:
     return names
 
 
-def check_allowlist(text: str, agent_tiers: dict[str, int]) -> list[str]:
+def check_allowlist(text: str, agent_names: set[str]) -> list[str]:
     """Failures for malformed, duplicate or misapplied allowlist entries."""
     failures = []
     seen: set[tuple[str, str]] = set()
@@ -95,68 +101,68 @@ def check_allowlist(text: str, agent_tiers: dict[str, int]) -> list[str]:
         if (name, rule) in seen:
             failures.append(f"{where} repeats {name}: {rule}")
         seen.add((name, rule))
-        if name not in agent_tiers:
+        if name not in agent_names:
             failures.append(
                 f"{where} names {name}, which is not an agent in categories/"
             )
-            continue
-        problem = misapplied_rule(name, rule, agent_tiers[name])
-        if problem:
-            failures.append(f"{where}: {problem}")
+        elif rule not in ALLOWLIST_RULES:
+            failures.append(
+                f"{where}: unknown rule '{rule}' ({', '.join(ALLOWLIST_RULES)})"
+            )
     return failures
 
 
-def misapplied_rule(name: str, rule: str, tier: int) -> str:
-    """Why an allowlist rule can't apply to an agent of tier, or ""."""
-    if TIER_OVERRIDE_RE.fullmatch(rule):
-        return ""
-    if rule == "tier1-bash":
-        if tier != 1:
-            return f"tier1-bash applies only to Tier 1 agents; {name} is Tier {tier}"
-        return ""
-    if rule == "sonnet-instead-of-opus":
-        if tier > 3:
-            return (
-                "sonnet-instead-of-opus applies only to Tier 1-3; "
-                f"Tier {tier} sonnet agents set effort: high anyway"
-            )
-        return ""
-    return f"unknown rule '{rule}' ({', '.join(ALLOWLIST_RULES)})"
-
-
-def guideline_blocks(text: str) -> list[list[str]]:
-    """The markdown code blocks in AGENT_SECURITY_GUIDELINES.md section 7."""
-    blocks: list[list[str]] = []
-    in_section = in_block = False
+def section_7(text: str) -> list[str]:
+    """The lines of AGENT_SECURITY_GUIDELINES.md section 7, fences included."""
+    lines, inside, fence = [], False, False
     for line in split_lines(text):
-        if line.startswith("## 7."):
-            in_section = True
-            continue
-        if not in_block and line.startswith("## "):
-            in_section = False
-        if not in_section:
-            continue
-        if line == "```markdown":
-            blocks.append([])
-            in_block = True
-        elif line == "```":
-            in_block = False
-        elif in_block:
-            blocks[-1].append(line)
+        if not fence and line.startswith("## "):
+            inside = line.startswith("## 7.")
+        elif inside:
+            fence ^= line.startswith("```")
+            lines.append(line)
+    return lines
+
+
+def guideline_blocks(text: str) -> dict[Profile, list[str]]:
+    """The first markdown block under each '### Profile `<name>`' heading in §7.
+
+    Read by heading, not by position, so the order of the blocks and any
+    prose between them don't matter.
+    """
+    blocks: dict[Profile, list[str]] = {}
+    current: Profile | None = None
+    block: list[str] | None = None
+    for line in section_7(text):
+        if block is not None and line != "```":
+            block.append(line)
+        elif block is not None:
+            if current is not None:
+                blocks.setdefault(current, block)
+            block = None
+        elif line.startswith("### "):
+            match = PROFILE_HEADING_RE.fullmatch(line)
+            current = PROFILES.get(match.group(1)) if match else None
+        elif line == "```markdown":
+            block = []
     return blocks
 
 
-def check_templates(guidelines: str, templates: dict[int, list[str]]) -> list[str]:
-    """Each template must match its tier's block in the guidelines, section 7."""
+def check_templates(guidelines: str, templates: dict[Profile, list[str]]) -> list[str]:
+    """Each template must match the block under its profile's heading in §7."""
     failures = []
     blocks = guideline_blocks(guidelines)
-    for tier in range(1, 6):
-        template = f"{TEMPLATE_DIR}/operating-notes-tier{tier}.md"
-        if tier not in templates:
+    for profile in Profile:
+        template = f"{TEMPLATE_DIR}/operating-notes-{profile}.md"
+        heading = f"'### Profile `{profile}`'"
+        if profile not in templates:
             failures.append(f"{template} does not exist")
-        elif tier > len(blocks) or blocks[tier - 1] != templates[tier]:
+        elif profile not in blocks:
+            failures.append(f"{GUIDELINES_FILE} §7 has no block under {heading}")
+        elif blocks[profile] != templates[profile]:
             failures.append(
-                f"{template} differs from the tier {tier} block in {GUIDELINES_FILE} §7"
+                f"{template} differs from the block under {heading} in "
+                f"{GUIDELINES_FILE} §7"
             )
     return failures
 
@@ -214,9 +220,7 @@ def load_ratchet(
     Enforced everywhere: a typo in either file would otherwise silently
     enforce nothing, or opt nothing out.
     """
-    agent_tiers = {
-        Path(f).stem: tier for f in files if (tier := category_tier(f)) is not None
-    }
+    agent_names = {Path(f).stem for f in files}
     enforced: set[str] = set()
     enforced_path = root / ENFORCED_FILE
     if not enforced_path.is_file():
@@ -238,7 +242,7 @@ def load_ratchet(
     else:
         allow_text = read_text(allow_path)
         allow = Allowlist.parse(allow_text)
-        for message in check_allowlist(allow_text, agent_tiers):
+        for message in check_allowlist(allow_text, agent_names):
             out.fail(message)
     return enforced, allow
 
@@ -283,7 +287,7 @@ def run(
 
     out.section(f"Operating-notes templates match {GUIDELINES_FILE} §7")
     # §7 is the wording's source of truth; templates/ is what gets stamped.
-    # The N-th markdown code block in §7 is the tier-N block.
+    # Each profile's block sits under its own '### Profile `<name>`' heading.
     templates = load_templates(root / TEMPLATE_DIR)
     for message in check_templates(read_text(root / GUIDELINES_FILE), templates):
         out.fail(message)

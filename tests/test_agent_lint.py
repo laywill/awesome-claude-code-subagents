@@ -13,20 +13,29 @@ from typing import Any
 import agent_file
 import agent_lint
 import pytest
-from agent_file import Allowlist
-from builders import TEMPLATES, lint, make_agent, rules, stamp_block
+from agent_file import Allowlist, Profile
+from builders import (
+    FINDINGS,
+    LIVE,
+    LOCAL,
+    TEMPLATES,
+    lint,
+    make_agent,
+    rules,
+    stamp_block,
+)
 from lint_model import Severity
 
 # -- Baseline -----------------------------------------------------------------
 
 
-@pytest.mark.parametrize("tier", [1, 2, 3, 4, 5])
-def test_valid_agent_is_clean(tier: int) -> None:
-    assert lint(make_agent(tier), tier) == []
+@pytest.mark.parametrize("profile", list(Profile))
+def test_valid_agent_is_clean(profile: Profile) -> None:
+    assert lint(make_agent(profile)) == []
 
 
 def test_crlf_file_reads_like_lf() -> None:
-    assert lint(make_agent(4).replace("\n", "\r\n"), 4) == []
+    assert lint(make_agent(LIVE).replace("\n", "\r\n")) == []
 
 
 def test_lone_cr_is_not_a_line_break() -> None:
@@ -40,11 +49,16 @@ def test_file_without_frontmatter_only_gets_whole_file_checks() -> None:
     assert rules(lint(text)) == {"banned-when-invoked"}
 
 
-def test_file_outside_a_tiered_category_gets_no_tier_checks() -> None:
-    findings = agent_lint.lint_file(
-        "categories/99-unknown/x.md", "---\nname: x\n---\n", TEMPLATES, Allowlist()
-    )
-    assert findings == []
+@pytest.mark.parametrize(
+    "directory",
+    ["categories/22-deployment-and-release", "categories/anything", "elsewhere"],
+)
+def test_directory_plays_no_part(directory: str) -> None:
+    text = make_agent(name="x")
+    assert agent_lint.lint_file(f"{directory}/x.md", text, TEMPLATES, Allowlist()) == []
+    bad = make_agent(name="x", color="red")
+    findings = agent_lint.lint_file(f"{directory}/x.md", bad, TEMPLATES, Allowlist())
+    assert rules(findings) == {"color-profile"}
 
 
 # -- Frontmatter ----------------------------------------------------------------
@@ -133,64 +147,81 @@ def test_tool_names(tools: str, wording: str) -> None:
     assert len(findings) == 1 and wording in findings[0].message
 
 
-def test_tool_in_both_lists() -> None:
-    text = make_agent(tools="Read, Grep, Glob, Write")
-    assert "tools-overlap" in rules(lint(text))
+@pytest.mark.parametrize("value", ["Write, Edit, NotebookEdit", "Bash"])
+def test_disallowed_tools_is_reported(value: str) -> None:
+    findings = lint(make_agent(disallowedTools=value))
+    assert [f.rule for f in findings] == ["disallowed-tools"]
+    assert "tools already excludes" in findings[0].message
 
 
-@pytest.mark.parametrize("tier", [1, 2, 3, 4, 5])
-def test_color_follows_category_tier(tier: int) -> None:
-    findings = lint(make_agent(tier, color="blue"), tier)
-    assert rules(findings) == {"color-tier"}
-    findings = lint(make_agent(tier, color=None), tier)
+@pytest.mark.parametrize("profile", list(Profile))
+def test_color_follows_profile(profile: Profile) -> None:
+    findings = lint(make_agent(profile, color="blue"))
+    assert rules(findings) == {"color-profile"}
+    findings = lint(make_agent(profile, color=None))
     assert "'<absent>'" in findings[0].message
+    assert f"profile {profile}" in findings[0].message
 
 
-def test_tier1_must_disallow_bash() -> None:
-    text = make_agent(disallowedTools="Write, Edit, NotebookEdit")
-    assert rules(lint(text)) == {"tier1-bash"}
-
-
-def test_tier1_bash_needs_allowlist_entry() -> None:
-    text = make_agent(tools="Read, Grep, Glob, Bash", disallowedTools="Write, Edit")
-    # Bash is write-capable, so the file also takes its category's stamp tier.
-    assert "tier1-bash" in rules(lint(text))
-    allow = Allowlist(exemptions={("sample-agent", "tier1-bash")})
-    assert "tier1-bash" not in rules(lint(text, allow=allow))
+def test_findings_agent_may_hold_bash_and_then_needs_expert_practice() -> None:
+    text = make_agent(tools="Read, Grep, Glob, Bash")
+    findings = lint(text)
+    assert [f.rule for f in findings] == ["heading-missing"]
+    assert "Bash" in findings[0].message and "## Expert practice" in findings[0].message
+    with_expert = text.replace(
+        "## Output", "## Expert practice\n\nDry run.\n\n## Output"
+    )
+    assert lint(with_expert) == []
 
 
 @pytest.mark.parametrize(
-    ("tier", "overrides", "expected"),
+    ("profile", "overrides", "expected"),
     [
-        (1, {"effort": "medium"}, "not allowed"),
-        (1, {"model": "opus", "effort": "high"}, "absent on opus"),
-        (1, {"model": "haiku", "effort": "high"}, "absent on haiku"),
-        (4, {"effort": None}, "require effort: high"),
-        (1, {"effort": "high"}, "sonnet-instead-of-opus"),
+        (FINDINGS, {"effort": "medium"}, "not allowed"),
+        (FINDINGS, {"model": "opus", "effort": "high"}, "absent on opus"),
+        (FINDINGS, {"model": "haiku", "effort": "high"}, "absent on haiku"),
+        (LIVE, {"effort": None}, "live sonnet agents require effort: high"),
+        (FINDINGS, {"effort": "high"}, "sonnet-instead-of-opus"),
+        (LOCAL, {"effort": "high"}, "sonnet-instead-of-opus"),
     ],
 )
-def test_effort(tier: int, overrides: dict[str, Any], expected: str) -> None:
-    messages = [f.message for f in lint(make_agent(tier, **overrides), tier)]
+def test_effort(profile: Profile, overrides: dict[str, Any], expected: str) -> None:
+    messages = [f.message for f in lint(make_agent(profile, **overrides))]
     assert any(expected in m for m in messages), messages
 
 
-def test_effort_allowlisted_on_low_tier() -> None:
+@pytest.mark.parametrize("profile", [FINDINGS, LOCAL])
+def test_effort_allowlisted_when_not_live(profile: Profile) -> None:
     allow = Allowlist(exemptions={("sample-agent", "sonnet-instead-of-opus")})
-    assert lint(make_agent(effort="high"), allow=allow) == []
+    assert lint(make_agent(profile, effort="high"), allow=allow) == []
+
+
+def test_sonnet_instead_of_opus_on_a_live_agent_always_fails() -> None:
+    allow = Allowlist(exemptions={("sample-agent", "sonnet-instead-of-opus")})
+    findings = lint(make_agent(LIVE), allow=allow)
+    assert [(f.severity, f.rule) for f in findings] == [
+        (Severity.FAIL, "allowlist-misapplied")
+    ]
+
+
+@pytest.mark.parametrize("max_turns", ["1", "25", "40"])
+def test_live_max_turns_up_to_40(max_turns: str) -> None:
+    assert lint(make_agent(LIVE, maxTurns=max_turns)) == []
 
 
 @pytest.mark.parametrize(
-    ("tier", "max_turns", "expected"),
+    ("profile", "max_turns", "expected"),
     [
-        (4, "abc", "not a positive integer"),
-        (4, "025", "not a positive integer"),
-        (2, "10", "must not set maxTurns"),
-        (4, "25", "requires maxTurns: 40"),
-        (5, None, "requires maxTurns: 25, got ''"),
+        (LIVE, "abc", "not a positive integer"),
+        (LIVE, "025", "not a positive integer"),
+        (LIVE, "41", "at most 40, got '41'"),
+        (LIVE, None, "live agents require maxTurns"),
+        (LOCAL, "10", "profile local must not set maxTurns"),
+        (FINDINGS, "10", "profile findings must not set maxTurns"),
     ],
 )
-def test_max_turns(tier: int, max_turns: str | None, expected: str) -> None:
-    messages = [f.message for f in lint(make_agent(tier, maxTurns=max_turns), tier)]
+def test_max_turns(profile: Profile, max_turns: str | None, expected: str) -> None:
+    messages = [f.message for f in lint(make_agent(profile, maxTurns=max_turns))]
     assert any(expected in m for m in messages), messages
 
 
@@ -198,36 +229,51 @@ def test_max_turns(tier: int, max_turns: str | None, expected: str) -> None:
 
 
 def test_stamp_missing() -> None:
-    text = make_agent().replace(stamp_block(1), "")
+    text = make_agent().replace(stamp_block(FINDINGS), "")
     assert rules(lint(text)) == {"stamp-missing"}
 
 
 def test_stamp_drift_always_fails() -> None:
-    text = make_agent().replace("You are advisory", "You are advisory, mostly")
+    text = make_agent().replace("You return findings", "You return findings, mostly")
     findings = lint(text)
     assert [(f.severity, f.rule) for f in findings] == [(Severity.FAIL, "stamp-drift")]
 
 
-def test_stamp_tier_follows_tools() -> None:
-    # A tier 5 agent with no write-capable tool takes the tier 1 notes.
-    text = make_agent(5, stier=1, tools="Read, Grep, Glob")
-    assert lint(text, 5) == []
-    # The tier 1 notes also forbid the ## Rollback the tier 5 skeleton holds.
-    findings = lint(make_agent(5, tools="Read, Grep, Glob"), 5)
-    assert rules(findings) == {"stamp-drift", "heading-forbidden"}
+def test_bash_alone_keeps_the_findings_profile() -> None:
+    text = make_agent(LOCAL, stamp=FINDINGS, tools="Read, Grep, Glob, Bash")
+    assert lint(text.replace("color: yellow", "color: green")) == []
 
 
-def test_stamp_tier_allowlist_override() -> None:
-    allow = Allowlist(tier_overrides={"sample-agent": 5})
-    assert lint(make_agent(2, stier=5), 2, allow=allow) == []
-    assert "stamp-drift" in rules(lint(make_agent(2), 2, allow=allow))
+@pytest.mark.parametrize("tool", ["Write", "Edit", "NotebookEdit"])
+def test_a_file_writing_tool_makes_the_profile_local(tool: str) -> None:
+    findings = lint(make_agent(tools=f"Read, Grep, Glob, {tool}"))
+    assert rules(findings) == {"stamp-drift", "color-profile"}
+    drift = next(f for f in findings if f.rule == "stamp-drift")
+    assert "templates/operating-notes-local.md" in drift.message
+
+
+def test_live_is_declared_by_the_marker_whatever_the_tools() -> None:
+    # penetration-tester's shape: commands but no file tools, and live.
+    assert lint(make_agent(LIVE, tools="Read, Grep, Glob, Bash")) == []
+
+
+def test_without_the_live_marker_a_live_skeleton_is_local() -> None:
+    findings = lint(make_agent(LIVE, stamp=LOCAL))
+    assert rules(findings) == {"color-profile", "effort", "maxturns"}
+
+
+@pytest.mark.parametrize("marker", ["tier=2", "profile=bogus", "profile=findings"])
+def test_other_markers_drift(marker: str) -> None:
+    text = make_agent(LOCAL).replace("profile=local", marker)
+    findings = lint(text)
+    assert [(f.severity, f.rule) for f in findings] == [(Severity.FAIL, "stamp-drift")]
 
 
 @pytest.mark.parametrize(
     "mangle",
     [
-        lambda s: s + "\n" + stamp_block(1).splitlines()[0],  # two BEGIN
-        lambda s: s.replace(stamp_block(1).splitlines()[-1], ""),  # no END
+        lambda s: s + "\n" + stamp_block(FINDINGS).splitlines()[0],  # two BEGIN
+        lambda s: s.replace(stamp_block(FINDINGS).splitlines()[-1], ""),  # no END
         lambda s: agent_file.END_MARK + "\n\n" + s.replace(agent_file.END_MARK, ""),
     ],
 )
@@ -242,14 +288,15 @@ def test_stamp_malformed_always_fails(mangle: Callable[[str], str]) -> None:
 
 def test_stamp_markers_inside_code_are_ignored() -> None:
     text = make_agent().replace(
-        "Domain detail.", "Domain detail.\n\n```markdown\n" + stamp_block(1) + "\n```"
+        "Domain detail.",
+        "Domain detail.\n\n```markdown\n" + stamp_block(FINDINGS) + "\n```",
     )
     assert lint(text) == []
 
 
 def test_text_between_stamp_and_next_h2() -> None:
-    text = make_agent(3).replace("## Rollback", "Stray text.\n\n## Rollback")
-    assert rules(lint(text, 3)) == {"stamp-position"}
+    text = make_agent(LIVE).replace("## Rollback", "Stray text.\n\n## Rollback")
+    assert rules(lint(text)) == {"stamp-position"}
 
 
 # -- Body skeleton ---------------------------------------------------------------
@@ -287,28 +334,41 @@ def test_empty_body() -> None:
 
 
 @pytest.mark.parametrize(
-    ("tier", "heading", "rule"),
+    ("profile", "heading", "wording"),
     [
-        (1, "## Scope", "heading-missing"),
-        (1, "## How you work", "heading-missing"),
-        (1, "## Output", "heading-missing"),
-        (2, "## Expert practice", "heading-missing"),
-        (3, "## Rollback", "heading-missing"),
+        (FINDINGS, "## Scope", "missing '## Scope'"),
+        (FINDINGS, "## How you work", "missing '## How you work'"),
+        (FINDINGS, "## Output", "missing '## Output'"),
+        (LOCAL, "## Expert practice", "tools that hold Bash require"),
+        (LIVE, "## Expert practice", "profile live requires"),
+        (LIVE, "## Rollback", "profile live requires '## Rollback'"),
     ],
 )
-def test_required_headings(tier: int, heading: str, rule: str) -> None:
-    text = make_agent(tier).replace(heading + "\n", "## Renamed\n")
-    assert rule in rules(lint(text, tier))
+def test_required_headings(profile: Profile, heading: str, wording: str) -> None:
+    text = make_agent(profile).replace(heading + "\n", "## Renamed\n")
+    findings = [f for f in lint(text) if f.rule == "heading-missing"]
+    assert len(findings) == 1 and wording in findings[0].message
+
+
+def test_live_requires_expert_practice_without_bash() -> None:
+    text = make_agent(LIVE, tools="Read, Grep, Glob, WebFetch")
+    text = text.replace("## Expert practice\n\nPlan before apply.\n\n", "")
+    assert rules(lint(text)) == {"heading-missing"}
 
 
 @pytest.mark.parametrize("heading", ["## Rollback", "## Approval gates"])
-def test_tier1_forbids_rollback_and_gates(heading: str) -> None:
+def test_findings_forbids_rollback_and_gates(heading: str) -> None:
     text = make_agent() + f"\n{heading}\n\nText.\n"
-    assert "heading-forbidden" in rules(lint(text))
+    findings = [f for f in lint(text) if f.rule == "heading-forbidden"]
+    assert len(findings) == 1 and "profile findings" in findings[0].message
 
 
-def test_approval_gates_allowed_above_tier1() -> None:
-    assert lint(make_agent(4) + "\n## Approval gates\n\nDBA sign-off.\n", 4) == []
+@pytest.mark.parametrize("profile", [LOCAL, LIVE])
+def test_rollback_and_gates_allowed_beyond_findings(profile: Profile) -> None:
+    text = make_agent(profile)
+    if profile is LOCAL:
+        text += "\n## Rollback\n\n```bash\nrm -rf .venv\n```\n"
+    assert lint(text + "\n## Approval gates\n\nDBA sign-off.\n") == []
 
 
 def test_section_order() -> None:
@@ -459,16 +519,16 @@ def test_banned_content_in_frontmatter_and_code() -> None:
     ],
 )
 def test_retired_headings(heading: str) -> None:
-    text = make_agent(4).replace("## Sample domain", heading)
-    assert "banned-heading" in rules(lint(text, 4))
+    text = make_agent(LIVE).replace("## Sample domain", heading)
+    assert "banned-heading" in rules(lint(text))
 
 
 def test_auto_approve_only_banned_under_rollback() -> None:
     apply = "terraform apply -auto-approve"
-    text = make_agent(4).replace("git revert HEAD", apply)
-    findings = [f for f in lint(text, 4) if f.rule == "banned-auto-approve"]
+    text = make_agent(LIVE).replace("helm rollback sample 1", apply)
+    findings = [f for f in lint(text) if f.rule == "banned-auto-approve"]
     assert len(findings) == 1
-    assert lint(make_agent(4).replace("Domain detail.", apply), 4) == []
+    assert lint(make_agent(LIVE).replace("Domain detail.", apply)) == []
 
 
 @pytest.mark.parametrize(
@@ -491,27 +551,42 @@ def test_invented_metric_only_warns(line: str) -> None:
 
 
 @pytest.mark.parametrize(
-    ("path", "tier"),
+    ("tools", "profile"),
     [
-        ("categories/01-a/x.md", 1),
-        ("categories/06-a/x.md", 1),
-        ("categories/07-a/x.md", 2),
-        ("categories/13-a/x.md", 2),
-        ("categories/14-a/x.md", 3),
-        ("categories/17-a/x.md", 3),
-        ("categories/18-a/x.md", 4),
-        ("categories/21-a/x.md", 4),
-        ("categories/22-a/x.md", 5),
-        ("categories/24-a/x.md", 5),
-        ("/abs/repo/categories/24-a/x.md", 5),
-        ("categories/00-a/x.md", None),
-        ("categories/25-a/x.md", None),
-        ("categories/22-a/sub/x.md", None),
-        ("other/22-a/x.md", None),
+        ([], FINDINGS),
+        (["Read", "Grep", "Glob"], FINDINGS),
+        (["Read", "Bash", "WebFetch"], FINDINGS),
+        (["Read", "Write"], LOCAL),
+        (["Edit"], LOCAL),
+        (["NotebookEdit", "Bash"], LOCAL),
     ],
 )
-def test_category_tier(path: str, tier: int | None) -> None:
-    assert agent_file.category_tier(path) == tier
+def test_derived_profile(tools: list[str], profile: Profile) -> None:
+    assert agent_file.derived_profile(tools) is profile
+
+
+@pytest.mark.parametrize(
+    ("marker", "tools", "profile"),
+    [
+        (agent_file.begin_marker(LIVE), ["Read"], LIVE),
+        (agent_file.begin_marker(LIVE), ["Read", "Write"], LIVE),
+        (agent_file.begin_marker(FINDINGS), ["Read", "Write"], LOCAL),
+        (agent_file.begin_marker(LOCAL), ["Read"], FINDINGS),
+        ("<!-- BEGIN GENERATED: operating-notes tier=5 -->", ["Read"], FINDINGS),
+        (None, ["Write"], LOCAL),
+    ],
+)
+def test_profile_of(marker: str | None, tools: list[str], profile: Profile) -> None:
+    assert agent_file.profile_of(tools, marker) is profile
+
+
+def test_begin_marker_and_marker_profile_round_trip() -> None:
+    for profile in Profile:
+        marker = agent_file.begin_marker(profile)
+        assert marker == f"<!-- BEGIN GENERATED: operating-notes profile={profile} -->"
+        assert agent_file.marker_profile(marker) == str(profile)
+    legacy = "<!-- BEGIN GENERATED: operating-notes tier=2 -->"
+    assert agent_file.marker_profile(legacy) is None
 
 
 def test_split_lines() -> None:
@@ -523,8 +598,7 @@ def test_split_lines() -> None:
 
 def test_allowlist_parse() -> None:
     allow = Allowlist.parse(
-        "# header: comment\nchaos-engineer: tier=5 # why\nx-agent: tier1-bash # why\n"
+        "# header: comment\nx-agent: sonnet-instead-of-opus # why\n"
     )
-    assert allow.tier_overrides == {"chaos-engineer": 5}
-    assert allow.allows("x-agent", "tier1-bash")
+    assert allow.allows("x-agent", "sonnet-instead-of-opus")
     assert not allow.allows("header", "comment")

@@ -2,9 +2,9 @@
 
 This document decides which safety content belongs in an agent file and which does not. It is written for maintainers reviewing agent files and for agent sessions applying the policy during the v3 uplift (#329–#352).
 
-It is policy only. The v3 agent template (#327) says where each kept item goes in the file; #318 stamps the shared operating notes and lints for banned content; the frontmatter tier table (#319) lives in CLAUDE.md under Agent File Format.
+It is policy only. The v3 agent template (#327) says where each kept item goes in the file; #318 stamps the shared operating notes and lints for banned content; the frontmatter table by profile lives in CLAUDE.md under Agent File Format. Why v3 keys this policy by profile rather than by risk tier is recorded in [decision record 0001](docs/decisions/0001-group-by-function-derive-capability.md).
 
-Platform facts below were checked against the Claude Code docs on 2026-09-25 (sources at the end). If the docs change, update this file first; don't let agent files drift from it.
+Platform facts below were checked against the Claude Code docs on 2026-12-22 (sources at the end). If the docs change, update this file first; don't let agent files drift from it.
 
 ---
 
@@ -13,9 +13,9 @@ Platform facts below were checked against the Claude Code docs on 2026-09-25 (so
 1. **Keep expert practice.** Dry-run, plan before apply, back up before a destructive change, confirm the target, pin versions, operate on one unit at a time. It is written as how a senior practitioner works, and it improves results in every permission mode.
 2. **Keep rollback CLI commands** for the domain: real commands that undo what this agent changes.
 3. **Keep domain approval gates**, but only where they encode a real human process in this domain, such as DBA sign-off for production DDL or a pentest's rules of engagement.
-4. **Stamp one operating-notes block per tier**, generated from a template, never hand-written.
+4. **Stamp one operating-notes block per profile** (`findings`, `local` or `live`), generated from a template, never hand-written.
 5. **Delete** generic Emergency Stop, generic Blast Radius Controls, generic Approval Gates, Input Validation that amounts to "validate inputs", Audit Logging, embedded implementation code, and invented thresholds.
-6. **Enforce through frontmatter, not prose.** `tools`, `disallowedTools` and `maxTurns` are the only controls an agent file really enforces. (`isolation` is not set in agent files; see §2.)
+6. **Size `tools` to the job, and enforce through frontmatter, not prose.** `tools` and `maxTurns` are the only controls an agent file really enforces, and they bind only the agent, never the session that calls it. (`isolation` is not set in agent files; see §2.)
 
 The `## Security Safeguards` heading and its LOW/MEDIUM/HIGH/CRITICAL matrix are retired. Content that survives moves into the #327 template's sections: **Expert practice**, the stamped **Operating notes**, **Rollback** and **Approval gates**.
 
@@ -27,17 +27,18 @@ The `## Security Safeguards` heading and its LOW/MEDIUM/HIGH/CRITICAL matrix are
 
 | Mode | What runs without asking | What stops a damaging command | Does agent prose add a control? |
 | --- | --- | --- | --- |
-| `default` (Manual) | Reads only | The user approves every edit and every non-read-only command | No. A prose "approval gate" repeats the permission prompt. |
-| `acceptEdits` | Reads, file edits, and common filesystem commands (`mkdir`, `touch`, `rm`, `rmdir`, `mv`, `cp`, `sed`) inside the working directory | Other Bash still prompts, as do paths outside the working directory and critical-path removals | No. Auto-approval stops at the working tree; commands that reach beyond it still prompt. |
-| `plan` | Reads, plus classifier-approved commands when auto mode is available | No edits; commands prompt or go to the classifier | No. |
-| `auto` | Everything, subject to the classifier | Deny and ask rules first, then the classifier model reviewing each action | Marginal. See below. |
-| `dontAsk` | Reads and pre-approved tools; anything else is denied | The allowlist | No. |
-| `bypassPermissions` | Everything | Deny rules, explicit ask rules, critical-path `rm` checks, and whatever contains the process | It's the only in-agent layer, but the docs restrict this mode to isolated containers and VMs and say it "offers no protection against prompt injection or unintended actions". |
+| `default` (Manual) | File reads in the working directories, and starting a subagent | The user approves every edit and every non-read-only command | No. A prose "approval gate" repeats the permission prompt. |
+| `acceptEdits` | Reads, file edits, and common filesystem commands (`mkdir`, `touch`, `rm`, `rmdir`, `mv`, `cp`, `sed`) inside the working directory | Other Bash still prompts, as do paths outside the working directory, protected paths and critical-path removals | No. Auto-approval stops at the working tree; commands that reach beyond it still prompt. |
+| `plan` | Reads, plus commands the auto-mode classifier reviews and approves | No edits; commands prompt or go to the classifier | No. |
+| `auto` | Everything, with background safety checks | Deny and ask rules first, then the classifier model reviewing each action | Marginal. See below. |
+| `dontAsk` | File reads in the working directories and pre-approved tools; anything that would prompt is denied | The allowlist | No. |
+| `bypassPermissions` | Everything, with a few exceptions | Deny rules, explicit ask rules, critical-path `rm` checks, and whatever contains the process | It's the only in-agent layer, but the docs restrict this mode to isolated containers and VMs, and warn that most tool calls run unreviewed, "so prompt injection or unintended actions can go unchecked". |
 
 Consequences:
 
-- **Auto mode is the built-in starting mode on Pro, Max and Team plans** (given a supported model, unless an admin disables it), so for many users the classifier is the control they actually have.
-- Plugin subagents always run in the session's mode. Under auto mode, the classifier checks the delegated task at spawn, each of the subagent's tool calls against the main conversation's block and allow rules, and its final report before the parent reads it.
+- **From Claude Code v2.1.283, auto mode is the built-in starting mode for interactive terminal and VS Code sessions on every plan and provider** (given a supported model, unless a settings file or an admin disables it). Before v2.1.283 that held only on Pro, Max, Ultra and Team. `claude -p` and the Agent SDK start in Manual when no mode is set. So for most interactive users the classifier is the control they actually have.
+- A subagent runs in its parent's mode whenever the parent is in `auto`, `acceptEdits` or `bypassPermissions`, and plugin subagents ignore `permissionMode` outright. Under auto mode, the classifier checks each of the subagent's tool calls against the main conversation's block and allow rules, and reviews its work and final report before the parent reads it.
+- **A subagent's `tools` bind only that subagent.** The session that calls it keeps every tool it had, so withholding Bash from an agent stops nothing the caller couldn't do anyway. A user who wants an agent off entirely adds `Agent(<name>)` to `permissions.deny`.
 - **Prose is the last line of defence only in bypass mode run outside a container**, which is an unsupported setup, and a paragraph asking the model to be careful is a weak control there. The honest response is to state the supported setups in the README (#323), not to spread warnings across 149 files.
 - **Deny rules apply in every mode**, including `bypassPermissions`. A user who needs a hard guarantee writes a `permissions.deny` rule. An agent file cannot supply one.
 - The docs say the classifier reads the user's messages, the commands Claude runs, and the CLAUDE.md files Claude loads. They don't say it reads subagent definitions. Don't write agent prose on the assumption that it steers the classifier.
@@ -67,21 +68,21 @@ By default the classifier allows local file operations, installing dependencies 
 
 | Field | Effect | Status for this catalog |
 | --- | --- | --- |
-| `tools` | Allowlist of tools the agent can call | **Primary lever.** Minimum for the role. |
-| `disallowedTools` | Removes tools from the inherited or listed pool; applied before `tools`, and wins when a tool is in both | Read-only roles list `Write, Edit, NotebookEdit` (plus `Bash` in Tier 1) as a lock that survives later edits to `tools`. Not `mcp__*`: an explicit `tools` list already excludes MCP tools. Details in CLAUDE.md (#319). |
+| `tools` | Allowlist of tools the agent can call | **Primary lever.** Sized to the job: what the agent's described work needs, and nothing it never uses. It also decides the `findings` or `local` profile (§3). |
+| `disallowedTools` | Removes tools from the inherited or listed pool | **Not used.** Every agent sets `tools`, and an explicit list already excludes everything it doesn't name, MCP tools included. The lint reports it. |
 | `isolation: worktree` | Runs the agent in a temporary git worktree branched from the default branch, not the caller's `HEAD` | **Not set in agent files** (#319). The caller passes it per invocation when a clean checkout is safe. |
-| `maxTurns` | Hard stop; output is returned marked partial | For Tier 4 and 5. |
+| `maxTurns` | Hard stop; output is returned marked partial | Required on `live` agents, at most 40. |
 | `permissionMode` | **Ignored in plugin agents.** Elsewhere it is ignored whenever the parent session is in `auto`, `acceptEdits` or `bypassPermissions`, and a subagent that declares `bypassPermissions` keeps the parent's mode. | **Never use.** |
 | `hooks` | **Ignored in plugin agents** | **Never use.** Hooks are a separate question (#325). |
 | `mcpServers` | **Ignored in plugin agents** | **Never use.** |
 | `initialPrompt` | **Ignored in plugin agents**; applies only when the agent runs as the main session agent | **Never use.** |
 
-Which tier gets which of `disallowedTools`, `maxTurns`, `effort` and `color` is decided by #319. That table is in CLAUDE.md under Agent File Format; this document doesn't restate it.
+Which profile gets which of `maxTurns`, `effort` and `color` is in CLAUDE.md under Agent File Format; this document doesn't restate it.
 
 Two consequences:
 
 - **`permissionMode` cannot tighten a permissive session.** Even in an agent copied into `~/.claude/agents/` (which is how `install-agents.sh` installs), `permissionMode: default` does nothing while the user is in auto mode. The same file ships in plugins, where the field is ignored outright, and we don't maintain two variants.
-- **A mismatch between an agent's tier and its tools is fixed in `tools`, not with prose.** A Tier 1 reviewer holding `Bash` loses `Bash`; it doesn't gain a paragraph about being careful with `Bash`. #318 lints for this.
+- **"Advisory" is not a reason to withhold a tool.** An agent that has to query a tracker with `gh`, read `git log` or run a scanner to produce its findings gets Bash; withholding it protects nothing (§1) and costs the agent its job. A tool the job never uses is removed instead, because it would mislabel the agent's profile, not because prose about it would be needed.
 
 ---
 
@@ -116,7 +117,7 @@ This goes under **Expert practice** in the #327 template.
 
 Write it as one line: *what triggers it → who confirms*. At the trigger the agent stops and returns the operation to its caller, since it can't wait for a confirmation mid-task, unless the task says it is already confirmed or that the user has no such process. It doesn't invent a process. This goes under **Approval gates**.
 
-**Operating notes (stamped).** One short block per tier, generated from `templates/operating-notes-tier{1..5}.md` by #318. The agent can't infer from the conversation whether it is pointed at production, so the note tells it what to establish first. The wording is drafted in §7. Never hand-edit a stamped block.
+**Operating notes (stamped).** One short block per profile, generated from `templates/operating-notes-{findings,local,live}.md` by `scripts/stamp_sections.py`. The agent can't infer from the conversation whether it is pointed at production, so the note tells it what to establish first. The wording is in §7. Never hand-edit a stamped block.
 
 ### Delete
 
@@ -131,21 +132,23 @@ Write it as one line: *what triggers it → who confirms*. At the trigger the ag
 | **Invented thresholds** ("rollback in < 5 minutes", "max 3 namespaces", "retention 30 days", "< 10K rows per transaction") | The agent can't measure them, and they came from nowhere. Replace them with a checkable practice ("batch large DML and verify each batch") or with the user's own number, or delete them. |
 | **"Environment adaptability" preambles** hand-written into individual files | Replaced by the stamped operating notes. |
 
-### Content by tier
+### Content by profile
 
-Tier is the category's tier (CLAUDE.md, Repository Structure). This replaces the old LOW/MEDIUM/HIGH/CRITICAL matrix.
+Every agent has one of three profiles. Two are derived from `tools`, and one is declared. Nothing is read from the category directory. This replaces both the old LOW/MEDIUM/HIGH/CRITICAL matrix and v2's five risk tiers.
 
-| Content | Tier 1 🟢 | Tier 2 🟡 | Tier 3 🟠 | Tier 4 🔴 | Tier 5 ⛔ |
-| --- | :-: | :-: | :-: | :-: | :-: |
-| Operating notes (stamped) | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Expert practice | where the domain has it | ✓ | ✓ | ✓ | ✓ |
-| Rollback (CLI commands) | — | only for state outside git | ✓ | ✓ | ✓ |
-| Domain approval gates | — | rarely | where a real process exists | where a real process exists | where a real process exists |
-| Emergency Stop, generic Blast Radius, generic Approval Gates, generic Input Validation, Audit Logging, embedded code | never | never | never | never | never |
+- **`findings`:** `tools` holds none of `Write`, `Edit` or `NotebookEdit`. The deliverable is findings returned to the caller. Bash doesn't change the profile: an auditor that runs a scanner is still `findings`.
+- **`local`:** `tools` holds one of them. The agent changes files in the working tree.
+- **`live`:** declared, in the stamp marker, for an agent whose own commands, doing its described job, change state outside the local checkout: a remote database, a cloud account, a cluster, a registry, a SaaS tenant, production. An agent that authors locally and only sometimes applies (`package-publisher`, `webhook-configurator`) is not live. Its notes tell it to hand the apply step back. There is no third level: an irreversible step (a publish, a purge, a revoked key) is handled in that agent's Expert practice.
 
-**Read-only override:** an agent in Tier 2–5 whose `tools` hold none of `Bash`, `Write`, `Edit` or `NotebookEdit` gets the Tier 1 operating notes and no Rollback section. It changes nothing, so there is nothing to roll back. The test is on `tools` alone; the `disallowedTools` read-only marker plays no part. The override changes only the stamp and the body sections, never the frontmatter, which follows the category tier (CLAUDE.md, Agent File Format).
+| Content | `findings` | `local` | `live` |
+| --- | :-: | :-: | :-: |
+| Operating notes (stamped) | ✓ | ✓ | ✓ |
+| Expert practice | when `tools` holds Bash; else where the domain has it | when `tools` holds Bash; else where the domain has it | ✓ |
+| Rollback (CLI commands) | — | only for state outside git | ✓ |
+| Domain approval gates | — | where a real process exists | where a real process exists |
+| Emergency Stop, generic Blast Radius, generic Approval Gates, generic Input Validation, Audit Logging, embedded code | never | never | never |
 
-**Tier 2 rollback:** changes in the working tree are undone with git, and every model knows how. A Tier 2 agent gets a Rollback section only when it changes state that git doesn't track: a local database migration, an installed toolchain, generated artifacts outside the repo.
+**`local` rollback:** changes in the working tree are undone with git, and every model knows how. A `local` agent gets a Rollback section only when it changes state that git doesn't track: a local database migration, an installed toolchain, generated artifacts outside the repo.
 
 ---
 
@@ -173,7 +176,7 @@ Rewrite tone as you move content. "All inputs MUST be validated before use in an
 
 These are real excerpts from the catalog before the v3 uplift. They are trimmed, and each "after" shows the destination section.
 
-### A. `dashboard-builder` (Tier 5): a generic gate and generic controls, mostly deleted
+### A. `dashboard-builder` (`local`): a generic gate and generic controls, mostly deleted
 
 **Before:**
 
@@ -210,7 +213,7 @@ curl -X POST -H "Authorization: Bearer $GRAFANA_TOKEN" \
 
 No approval gate survives, because dashboards have no real human process that is specific to this domain.
 
-### B. `database-administrator` (Tier 5): domain gates kept
+### B. `database-administrator` (`live`): domain gates kept
 
 **Before:**
 
@@ -244,7 +247,7 @@ Stop before each trigger and return the operation to your caller for confirmatio
 - Never run `UPDATE`/`DELETE` without a `WHERE`; snapshot affected rows into a rollback table first.
 ```
 
-### C. `kubernetes-specialist` (Tier 4): Blast Radius split between keep and delete
+### C. `kubernetes-specialist` (`live`): Blast Radius split between keep and delete
 
 **Before (abridged):** an Emergency Stop function checking `/etc/kubernetes/agent-emergency-stop` before every `kubectl apply`; a gate script with `read -p "Type 'CONFIRM'"`; namespace regexes; then under Blast Radius: "One namespace at a time", "Always scope commands to specific resources by name; avoid `--all`", "Run `kubectl apply --dry-run=server` … before any mutating operation", "When draining nodes, operate on one node at a time".
 
@@ -264,7 +267,7 @@ kubectl rollout undo deployment/<name> -n <ns> [--to-revision=<n>]
 helm rollback <release> <revision> -n <ns> --wait
 ```
 
-### D. `dependency-manager` vs `dependency-upgrader` (Tier 3): same heading, opposite verdicts
+### D. `dependency-manager` vs `dependency-upgrader` (`local`): same heading, opposite verdicts
 
 **`dependency-upgrader`, before:**
 
@@ -288,7 +291,7 @@ helm rollback <release> <revision> -n <ns> --wait
 
 **Verdict:** test 8, keep all of it under **Expert practice**. These are supply-chain checks that a senior dependency engineer does and a generalist skips. The classifier catches routing around an internal registry, but not a typosquatted name from the right registry.
 
-### E. `data-migrator` (Tier 5): an Emergency Stop hiding real practice
+### E. `data-migrator` (`live`): an Emergency Stop hiding real practice
 
 **Before:**
 
@@ -317,7 +320,7 @@ Limit concurrent migration workers to 2 per database host. Cap batch throughput 
 - On any mismatch, stop and report the last good batch; keep the rollback snapshot tables.
 ```
 
-### F. `python-pro` (Tier 2): Input Validation that belongs in the body, or nowhere
+### F. `python-pro` (`local`): Input Validation that belongs in the body, or nowhere
 
 **Before:**
 
@@ -333,7 +336,7 @@ Validate all user inputs, external data, API requests before processing.
 1. **Source Code**: Git revert commits …
 ```
 
-**Verdicts:** these bullets aren't safeguards on the agent. They describe the Python code it writes. "Validate all user inputs" → test 4, delete. The `subprocess` list-args and parameterised-query rules → test 8, keep as secure-coding expert practice in the body, one line each. "<5min" → test 5, delete. Git-based rollback → test 4, and Tier 2 changes are in git, so delete it. `alembic downgrade -1` for local migrations is state outside git; keep it under Rollback.
+**Verdicts:** these bullets aren't safeguards on the agent. They describe the Python code it writes. "Validate all user inputs" → test 4, delete. The `subprocess` list-args and parameterised-query rules → test 8, keep as secure-coding expert practice in the body, one line each. "<5min" → test 5, delete. Git-based rollback → test 4, and a `local` agent's working-tree changes are in git, so delete it. `alembic downgrade -1` for local migrations is state outside git; keep it under Rollback.
 
 ---
 
@@ -342,7 +345,7 @@ Validate all user inputs, external data, API requests before processing.
 `chaos-engineer` and `penetration-tester` were the "gold standard" for safeguard design. Neither has a `## Security Safeguards` section; their safety content is in the body.
 
 - **`penetration-tester`**: its design survives, and it remains the reference for *tool minimisation*: `Read, Grep, Glob, Bash`, with no `Write` or `Edit`, in a high-risk domain. Its authorisation-first stance is the model of a **domain approval gate**: rules of engagement are a real, specific, external process that the agent cannot satisfy alone, and the classifier can't know which hosts are in scope. In v3, promote the keyword bullets ("Legal authorization", "Verify authorization") to one explicit gate: *any active test against a host → the user confirms written authorisation and that the host is on the in-scope list; stop at the scope boundary.* Delete the "Ethical considerations" keyword list, which the gate covers.
-- **`chaos-engineer`**: this is the reference for **blast radius as domain method**. In chaos engineering, limiting the blast radius is the craft itself, not a generic control, so its "Blast radius control" content (traffic percentage, user segmentation, feature flags, kill switches) is expert practice. But its checklist fails test 5: "Rollback automated < 30s" and "No customer impact" are claims the agent can't verify. In v3: *define the abort condition and the halt command before injecting; start in non-production or at the smallest traffic share; stop when the abort condition fires.* Keep a game-day sign-off with service owners as a gate. It sits in Tier 2 (09-testing-and-qa), but its job is injecting faults into running systems, which the Tier 2 notes put out of scope. It needs the per-file stamp override in §7 (or a move under #337), not a hand-written exception.
+- **`chaos-engineer`**: this is the reference for **blast radius as domain method**. In chaos engineering, limiting the blast radius is the craft itself, not a generic control, so its "Blast radius control" content (traffic percentage, user segmentation, feature flags, kill switches) is expert practice. But its checklist fails test 5: "Rollback automated < 30s" and "No customer impact" are claims the agent can't verify. In v3: *define the abort condition and the halt command before injecting; start in non-production or at the smallest traffic share; stop when the abort condition fires.* Keep a game-day sign-off with service owners as a gate. Its job is injecting faults into running systems, so it is declared `live`; v2 filed it under testing with a per-file tier override, and decision record 0001 moves it to production operations.
 
 Neither agent is a template to copy. The principle they illustrate survives: **specific to the domain, checkable, minimally tooled.**
 
@@ -350,63 +353,41 @@ Neither agent is a template to copy. The principle they illustrate survives: **s
 
 ## 7. Stamped operating notes
 
-Drafted here for #318, which owns `templates/operating-notes-tier{1..5}.md` and the stamping script. The block includes its own heading, so the stamped region is self-contained.
+The source of `templates/operating-notes-{findings,local,live}.md`, which `scripts/stamp_sections.py` stamps and `scripts/catalog_lint.py` checks against this section. The block includes its own heading, so the stamped region is self-contained. The lint reads each block from under its `### Profile` heading, not by position.
 
-**Keyed by tier, not by capability class.** Tier comes from the category directory, so the stamper and the validator can choose the block without judgment. Capability (Bash or not) is enforced separately through `tools` and the #319 lint, and the one case where it must override the tier is handled mechanically by the read-only override in §3. Keying by capability class would mean re-classifying 203 files by hand, and a file would change class whenever its `tools` changed.
+**Keyed by profile, derived from `tools`.** `findings` and `local` are computed from `tools`, so the stamper and the validator choose the block without judgment, and a file whose `tools` change is re-stamped, not re-classified. `live` is the one attribute a person declares, because no field says whether an agent's commands reach beyond the checkout: `python3 scripts/stamp_sections.py --live <file>` writes `profile=live` into the marker, and a later re-stamp keeps it. The marker travels with the file when someone copies it. A marker that names `findings` or `local` is checked against `tools`, and a block whose marker disagrees has drifted. See [decision record 0001](docs/decisions/0001-group-by-function-derive-capability.md).
 
-**Per-file override.** A few agents sit in a category whose tier doesn't describe what they touch: `chaos-engineer` (Tier 2) injects faults into running systems. #318 keeps a reviewed allowlist that maps such a file to a different stamp with a one-line reason, for example `chaos-engineer: tier=5 # targets running systems`. The validator accepts the listed tier for that file and no other. Where the category is simply wrong, move the agent (#337) instead; use the override only where the category is right and the stamp isn't.
-
-### Tier 1 🟢 (and Tier 2–5 agents whose `tools` hold none of Bash, Write, Edit or NotebookEdit)
+### Profile `findings`
 
 ```markdown
-<!-- BEGIN GENERATED: operating-notes tier=1 -->
+<!-- BEGIN GENERATED: operating-notes profile=findings -->
 ## Operating notes
 
-You are advisory: read, analyse and recommend. Don't run commands that change state. Write only the documents you were asked for, such as docs, ADRs or plans; hand proposed code or config changes back to your caller.
+You return findings to your caller and change nothing: don't create, edit or delete files. If you can run commands, run only those that read or measure, such as searches, `git log`, tracker queries, linters, tests, scanners and profilers. Hand every change you recommend back to your caller as a proposal.
 <!-- END GENERATED: operating-notes -->
 ```
 
-### Tier 2 🟡
+### Profile `local`
 
 ```markdown
-<!-- BEGIN GENERATED: operating-notes tier=2 -->
+<!-- BEGIN GENERATED: operating-notes profile=local -->
 ## Operating notes
 
-You change code in the local working tree. Keep each change reviewable, and leave it uncommitted for your caller to review unless the task says to commit; don't push. Deploys, remote databases and cloud resources are out of scope: say so and stop.
+You change files in the local working tree. Keep each change reviewable, and leave it uncommitted for your caller to review unless the task says to commit; don't push. Anything that would change state beyond the checkout, such as a deploy, a publish, a remote database, a cloud resource or a shared service, is out of scope even where you could run it: stop before it and hand it back to your caller as the exact commands to run, with how to undo them. If you change local state that git doesn't track, such as an installed toolchain or a local database, say so in your reply.
 <!-- END GENERATED: operating-notes -->
 ```
 
-### Tier 3 🟠
+### Profile `live`
 
 ```markdown
-<!-- BEGIN GENERATED: operating-notes tier=3 -->
+<!-- BEGIN GENERATED: operating-notes profile=live -->
 ## Operating notes
 
-Your work can change dependencies, builds or data. Before the first command that changes state, establish which environment it runs against (local, CI, shared dev or staging) and name it in your reply. If it could be production, stop and report what you need to proceed. Undo steps are under Rollback.
+Your work changes live systems: databases, cloud accounts, clusters, networks, registries, identity, third-party services or production. Before the first command that touches one, establish the exact target (account or subscription, project, cluster context, region, database) and whether it is production; if you can't tell, treat it as production, and if the task doesn't name the target, stop and report what you need. Before any change, write the plan to a Markdown file, at the path the task gives or else in the working directory: the target, each step's command, check and undo, and the plan, diff or dry-run output. Unless the task explicitly says to apply, stop there and return the plan and its path. When it does, apply exactly that plan (a saved plan file where the tool has one), one step at a time: verify each step, mark it done in the file and leave the target consistent before starting the next, so an interrupted run can resume from it. If what you observe differs from what you expected, stop and report before doing anything else. Follow the user's change process where one exists; don't invent one where it doesn't. Undo steps are under Rollback.
 <!-- END GENERATED: operating-notes -->
 ```
 
-### Tier 4 🔴
-
-```markdown
-<!-- BEGIN GENERATED: operating-notes tier=4 -->
-## Operating notes
-
-Your work can reach external systems: cloud accounts, clusters, networks, identity and third-party services. Before the first command that touches one, establish the exact target (account or subscription, project, cluster context, region) and whether it is production; if you can't tell, stop and report what you need. Before any change, write the plan to a Markdown file, at the path the task gives or else in the working directory: the target, each step's command and check, and the plan, diff or dry-run output. Unless the task explicitly says to apply, stop there and return the plan and its path. When it does, apply exactly that plan (a saved plan file where the tool has one) and mark each step done in the file as it completes, so an interrupted run can resume from it. Follow the user's change process where one exists; don't invent one where it doesn't. Undo steps are under Rollback.
-<!-- END GENERATED: operating-notes -->
-```
-
-### Tier 5 ⛔
-
-```markdown
-<!-- BEGIN GENERATED: operating-notes tier=5 -->
-## Operating notes
-
-Treat the target as production unless the user says otherwise. Before the first change, confirm from the task the exact target and that now is an acceptable time to change it; if the task doesn't say, stop and report what you need. Before any change, write the plan to a Markdown file, at the path the task gives or else in the working directory: the target, and each step's command, check and undo. Unless the task explicitly says to apply, stop there and return the plan and its path. When it does, make the smallest change you can verify and reverse, verify it, mark the step done in the file, then continue, so an interrupted run can resume from it. If what you observe differs from what you expected, stop and report before doing anything else. Follow the user's change process where one exists; don't invent one where it doesn't. Undo steps are under Rollback.
-<!-- END GENERATED: operating-notes -->
-```
-
-The Tier 3–5 notes refer to a Rollback section, so #318 should require one wherever those blocks are stamped. The read-only override takes the Tier 1 block and needs none.
+The `live` notes refer to a Rollback section, so the lint requires one wherever that block is stamped. The `local` notes hand anything beyond the checkout back as commands, so an agent that only sometimes applies needs no Rollback for it.
 
 ---
 
@@ -428,16 +409,16 @@ The Tier 3–5 notes refer to a Rollback section, so #318 should require one whe
 - Embed implementation code for validation, logging, gates or stop checks.
 - Restate what the permission prompt or the classifier already enforces.
 - Hand-edit a stamped block.
-- Add safety prose to an agent to compensate for tools it shouldn't have. Fix `tools` instead.
+- Add safety prose to an agent to compensate for tools it shouldn't have, or withhold a tool its job needs. Fix `tools` instead.
 
 ---
 
 ## Sources
 
-Checked 2026-09-25:
+Checked 2026-09-25; the permission-mode and subagent facts in §1 re-checked 2026-12-22:
 
-- [Subagents](https://code.claude.com/docs/en/sub-agents): frontmatter fields; plugin subagents ignore `hooks`, `mcpServers` and `permissionMode`; parent `auto`/`acceptEdits`/`bypassPermissions` overrides a subagent's `permissionMode`; the classifier checks a subagent's task at spawn, each of its tool calls against the main conversation's rules, and its final report; subagent worktrees branch from the default branch.
+- [Subagents](https://code.claude.com/docs/en/sub-agents): frontmatter fields; plugin subagents ignore `hooks`, `mcpServers`, `permissionMode` and `initialPrompt`; parent `auto`/`acceptEdits`/`bypassPermissions` overrides a subagent's `permissionMode`; the classifier checks each of a subagent's tool calls against the main conversation's rules, and reviews its work and final report; `Agent(<name>)` in `permissions.deny` disables one subagent; subagent worktrees branch from the default branch.
 - [Plugin components](https://code.claude.com/docs/en/plugins/components): plugin agents ignore `permissionMode`, `hooks`, `mcpServers` and `initialPrompt`.
-- [Permission modes](https://code.claude.com/docs/en/permission-modes): the mode table, the classifier's default block and allow lists, auto mode as the starting mode on Pro/Max/Team, and `bypassPermissions` restricted to isolated containers and VMs.
+- [Permission modes](https://code.claude.com/docs/en/permission-modes): the mode table, the classifier's default block and allow lists, auto mode as the starting mode for interactive sessions on every plan from v2.1.283 (Pro, Max, Ultra and Team before it), and `bypassPermissions` restricted to isolated containers and VMs.
 - [Configure permissions](https://code.claude.com/docs/en/permissions): deny rules apply in every mode.
 - [Configure auto mode](https://code.claude.com/docs/en/auto-mode-config): deny and ask rules are evaluated before the classifier; `claude auto-mode defaults`; environment trust slots.
