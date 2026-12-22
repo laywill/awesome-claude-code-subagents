@@ -11,12 +11,8 @@
   "agents": [
     "./accessibility-tester.md",
     "./code-reviewer.md",
-    "./compliance-auditor.md",
-    "./complexity-analyzer.md",
     "./dependency-auditor.md",
     "./license-auditor.md",
-    "./performance-engineer.md",
-    "./qa-expert.md",
     "./security-auditor.md"
   ]
 }

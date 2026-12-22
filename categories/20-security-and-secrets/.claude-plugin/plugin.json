@@ -9,14 +9,6 @@
   "repository": "https://github.com/laywill/awesome-claude-code-subagents",
   "license": "MIT",
   "agents": [
-    "./ad-security-reviewer.md",
-    "./certificate-manager.md",
-    "./cors-policy-manager.md",
-    "./iam-policy-author.md",
-    "./penetration-tester.md",
-    "./powershell-security-hardening.md",
-    "./secret-rotator.md",
-    "./security-engineer.md",
-    "./vault-configurator.md"
+    "./secret-rotator.md"
   ]
 }

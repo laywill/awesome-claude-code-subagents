@@ -10,12 +10,6 @@
   "license": "MIT",
   "agents": [
     "./dotnet-modernizer.md",
-    "./framework-upgrader.md",
-    "./language-modernizer.md",
-    "./legacy-modernizer.md",
-    "./linter-fixer.md",
-    "./pattern-migrator.md",
-    "./refactoring-specialist.md",
-    "./tech-debt-reducer.md"
+    "./linter-fixer.md"
   ]
 }

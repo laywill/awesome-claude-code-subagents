@@ -10,9 +10,7 @@
   "license": "MIT",
   "agents": [
     "./backup-restore-manager.md",
-    "./data-anonymizer.md",
     "./data-migrator.md",
-    "./replication-configurator.md",
     "./retention-policy-enforcer.md"
   ]
 }
