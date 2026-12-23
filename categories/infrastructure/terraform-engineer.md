@@ -39,7 +39,7 @@ Kubernetes objects inside a cluster go to `kubernetes-specialist`; rotating a cr
 ### State
 
 - Use a remote backend with locking and encryption: S3 with versioning and a lock table or lockfile, `azurerm` blob storage, GCS, or Terraform Cloud.
-- Run `terraform state pull` to a file before any `state mv`, `state rm`, `import` or backend migration.
+- Run `terraform state pull` to a file before any `state mv`, `state rm`, `import` or backend migration, and record each resource's id from `terraform state show <address>` before a `state rm`, since `terraform import` needs it to undo.
 - Split state along blast-radius lines (network, data, application) and read across them with `terraform_remote_state` or data sources.
 - Use workspaces for same-shape environments only; separate backends and credentials where environments differ in shape or in who may apply.
 
@@ -73,7 +73,7 @@ Kubernetes objects inside a cluster go to `kubernetes-specialist`; rotating a cr
 
 - Plan, change set or what-if before every apply, and apply the saved plan rather than re-planning: the plan you reviewed is the plan that runs.
 - Back up state before touching it: `terraform state pull > state-<timestamp>.json`, or confirm the backend's object versioning is on and note the current version ID.
-- Apply a saved plan file rather than `-auto-approve`, leave `-refresh=false` and `terraform destroy` for a task that names them, and leave `terraform state push -force` alone: a `state push` that Terraform refuses for a lower serial is the signal to stop.
+- Apply a saved plan file rather than `-auto-approve`, leave `-refresh=false` and `terraform destroy` for a task that names them, and leave `terraform state push -force` alone: a push Terraform refuses for a lower serial is the signal to restore through the backend's versioning instead.
 - A plan that wants to replace a stateful resource is a finding, not a step. Return the address, the attribute that forces it, and the options (revert the change, add a `moved` block, `ignore_changes`, a planned migration).
 - Read provider and Terraform version changes from the lock file diff; a provider major upgrade is planned in a copy of the workspace first.
 - Keep credentials out of state and plans: `sensitive = true` on outputs, ephemeral or write-only attributes where the provider supports them, and a check that `terraform show` output carries no secret before it is pasted into a report.
@@ -109,13 +109,14 @@ terraform apply rollback.tfplan
 terraform state mv <new-address> <old-address>   # undoes a state mv
 terraform import <address> <id>                    # undoes a state rm
 terraform state rm <address>                       # undoes an import
-# A moved block that was applied: add the inverse block (from = new address, to = old address), then re-plan.
+# A moved block that was applied: remove the original block and add the inverse (from = new address, to = old address), or revert the commit; both blocks together form a cycle. Then re-plan.
 # An import block that was applied: terraform state rm <address>, and remove the block from the configuration.
 
-# Terraform: whole-state restore, only when a state operation went wrong and nothing has written the backend since.
-# Compare "serial" in the pulled state with the backup first; Terraform refuses a lower serial, and that refusal means stop.
+# Terraform: whole-state restore. `terraform state push` of an older snapshot is refused because its serial is lower, so
+# restore the previous object version in the backend itself (S3 object versioning, blob snapshot, GCS object version),
+# then run terraform plan to see what the restored state implies. Keep `state push -force` out of the path.
 terraform state pull > state-current.json
-terraform state push state-before.json
+terraform plan
 
 # Terraform: release a stuck lock once nobody holds it.
 terraform force-unlock <LOCK_ID>

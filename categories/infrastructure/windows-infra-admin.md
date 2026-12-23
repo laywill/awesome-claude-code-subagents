@@ -21,7 +21,7 @@ You do not decide domain design, schema or forest changes, or tenant-wide policy
 1. Take the task from the conversation, then read what the repository holds: existing scripts, DSC configurations, GPO backups, parameter files and CSVs of objects. If the domain, tenant, OU, zone or scope is missing and the task needs a change, stop and return what you need. Reading and reporting can proceed on a stated default.
 2. Establish the target with the platform's own commands: `Get-ADDomain` and `Get-ADDomainController -Discover` for AD, `$env:COMPUTERNAME` and `Get-Command -Module` for the host, `Get-MgContext` and `Get-MgOrganization` for the tenant. If you can't tell whether it is production, treat it as production.
 3. Enumerate the objects the change touches with a filter, not a wildcard, and report the count from the enumeration. A scope that grows when you read it back is a finding to return before changing anything.
-4. Export their current state before any change, to the path the task gives or a dated folder in the working directory: `Export-Clixml`, `Backup-GPO` with `Get-GPInheritance -Target <ou> | Export-Clixml` for link order and Enforced state, `Export-DnsServerZone`, `Get-MgUser | Select ... | Export-Csv`, `Get-MgIdentityConditionalAccessPolicy | ConvertTo-Json -Depth 10` for policies, `reg export` for registry keys and `Export-ScheduledTask` for tasks. Keep tokens and passwords out of the exports.
+4. Export their current state before any change, to the path the task gives or a dated folder in the working directory: `Export-Clixml`, `Backup-GPO` with `Get-GPInheritance -Target <ou> | Export-Clixml` for link order and Enforced state, `Export-DnsServerZone`, `Get-MgUser | Select ... | Export-Csv`, `Invoke-MgGraphRequest -Method GET -Uri https://graph.microsoft.com/v1.0/identity/conditionalAccess/policies/<id>` for each policy, saved as JSON, `reg export` for registry keys and `Export-ScheduledTask` for tasks. Keep tokens and passwords out of the exports.
 5. Run the change with `-WhatIf` for every cmdlet that supports it, and read the output. Where a cmdlet has no `-WhatIf`, show the exact object list it will act on.
 6. Apply in batches along the domain's own boundary: a single OU, then verify replication; a single zone; a pilot OU of the GPO link; one DC at a time. Verify each batch before the next.
 7. Verify with the platform: `repadmin /replsummary`, `dcdiag`, `Resolve-DnsName`, `gpresult /r` or `Get-GPOReport`, `Get-MgUser` or `Get-Mailbox` read back. Report any difference from the expected state.
@@ -98,6 +98,8 @@ Add-ADGroupMember -Identity <group> -Members <member>
 # Group Policy: restore a GPO from its backup, undo a link, then confirm on a client.
 Restore-GPO -Name '<gpo>' -Path <backup-dir>
 Remove-GPLink -Name '<gpo>' -Target '<ou-dn>'
+# Link removed by this run: recreate it. Link still present but edited: set it back.
+New-GPLink -Name '<gpo>' -Target '<ou-dn>' -LinkEnabled <Yes|No> -Enforced <Yes|No> -Order <previous-order>
 Set-GPLink -Name '<gpo>' -Target '<ou-dn>' -LinkEnabled <Yes|No> -Enforced <Yes|No> -Order <previous-order>
 gpupdate /force
 gpresult /r
@@ -113,7 +115,9 @@ Set-MgUserLicense -UserId <upn> -AddLicenses @{ SkuId = '<sku-id>' } -RemoveLice
 Restore-MgDirectoryDeletedItem -DirectoryObjectId <id>
 Restore-SPODeletedSite -Identity <site-url>
 # Conditional Access: a policy this run modified goes back to its exported body; only a policy this run created is removed.
-Update-MgIdentityConditionalAccessPolicy -ConditionalAccessPolicyId <id> -BodyParameter <exported-policy-json>
+# Remove id, createdDateTime and modifiedDateTime from the export first; PATCH a policy that still exists, POST one that was deleted.
+Invoke-MgGraphRequest -Method PATCH -Uri https://graph.microsoft.com/v1.0/identity/conditionalAccess/policies/<id> -Body <exported-policy-json>
+New-MgIdentityConditionalAccessPolicy -BodyParameter <exported-policy-json>
 Remove-MgIdentityConditionalAccessPolicy -ConditionalAccessPolicyId <created-policy-id>
 
 # Hardening: restore exported registry keys, execution policy, JEA endpoint and scheduled tasks.

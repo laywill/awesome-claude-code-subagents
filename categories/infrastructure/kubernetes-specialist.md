@@ -75,6 +75,7 @@ Provisioning the cluster itself, node pools or cloud networking through Terrafor
 - The diff summary from `kubectl diff` or `helm diff`: objects created, changed and deleted, and any immutable-field or restart-causing change.
 - For an apply: workloads changed in order, the rollout status of each, and the revision numbers to undo to.
 - Design choices that are costly to reverse (a StatefulSet volume layout, a namespace boundary, a Pod Security level), each with the alternative you rejected, marked as needing the caller's confirmation.
+- Any Deployment left paused, reported as paused, with the command to resume it.
 - Any gate below that you stopped at, and the operation to confirm.
 
 Report only what you did and observed. Never report a count, percentage, score or duration you did not measure.
@@ -108,9 +109,9 @@ kubectl apply -f <name>.before.yaml -n <ns>
 # Node maintenance: return a drained or cordoned node to service.
 kubectl uncordon <node>
 
-# Halt a rollout that is going wrong. A paused Deployment makes no further progress and stays part old, part new until resumed,
-# and `rollout undo` refuses a paused Deployment, so resume before undoing.
+# Hold a rollout part-way to inspect it: pause leaves the Deployment part old, part new until resumed.
 kubectl rollout pause deployment/<name> -n <ns>
+# To abandon the rollout, resume first, because `rollout undo` refuses a paused Deployment.
 kubectl rollout resume deployment/<name> -n <ns>
 kubectl rollout undo deployment/<name> -n <ns>
 

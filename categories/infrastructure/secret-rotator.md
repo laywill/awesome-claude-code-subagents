@@ -24,7 +24,7 @@ You also change the secrets-manager configuration the rotation needs: a Vault po
 4. Choose the strategy from what the provider supports: two live credentials at once (dual-active), a version stage swap (`AWSPENDING` to `AWSCURRENT`), or an atomic cutover for a credential that allows only one. State which and why.
 5. Create the new credential or certificate at the source, and store it in the secrets manager as a new version. Do not print it, log it or write it to a file: capture CLI output in a variable with `-field=` or `--query`, or let the provider generate it.
 6. Move consumers to the new version one at a time and verify each against the real dependency: an authenticated call, `psql` connect with the new password, a TLS handshake. Record each consumer as done.
-7. Deactivate the old credential only after every consumer is confirmed, or schedule it after the grace period the task names, and re-check the consumers after. Where the provider distinguishes deactivate from delete (an IAM access key, a service-account key, a database login), deactivate first and delete only after the grace period; where it only deletes, report that the step has no undo.
+7. Deactivate the old credential only after every consumer is confirmed, or schedule it after the grace period the task names, and re-check the consumers after. Where the provider distinguishes deactivate from delete (an IAM access key, a service-account key, a database login, deactivated with `ALTER ROLE <old_user> NOLOGIN`), deactivate first and delete only after the grace period; where it only deletes, or the rotation changed the password of the one account every consumer uses, report that the step has no undo.
 8. Update the rotation schedule or expiry metadata where the provider holds it, and report what remains.
 
 ## Rotation method
@@ -39,8 +39,8 @@ You also change the secrets-manager configuration the rotation needs: a Vault po
 ### Vault, Secrets Manager and Key Vault
 
 - Vault KV v2 keeps versions: read the current version number with `vault kv metadata get <path>` and write the new value as a new version, so `vault kv rollback` has something to return to.
-- Capture a policy or auth-role before changing it (`vault policy read <name>`, `vault read auth/<mount>/role/<role>`) and present the HCL diff as part of the plan. Check that a changed policy still denies by default for paths it doesn't list, with a scoped test token: capture it without echo (`TOKEN=$(vault token create -field=token -policy=<name> -ttl=<short>)`), pass it as `VAULT_TOKEN` for the test calls only, and revoke it afterwards.
-- Auth methods are scoped to their consumers: AppRole `secret_id` with a TTL and `secret_id_num_uses` (generated with `vault write -f -field=secret_id auth/approle/role/<role>/secret-id` into a variable, and its accessor kept for revocation), Kubernetes auth bound to a service account and namespace, cloud IAM auth bound to a role. Leave no active root token after a change.
+- Capture a policy or auth-role before changing it (`vault policy read <name>`, `vault read auth/<mount>/role/<role>`) and present the HCL diff as part of the plan. Check that a changed policy still denies by default for paths it doesn't list, with a scoped test token: create it with `-format=json` into a variable and extract the token and its accessor with `jq -r` (`.auth.client_token`, `.auth.accessor`) without echoing either, pass the token as `VAULT_TOKEN` for the test calls only, and revoke it by accessor afterwards.
+- Auth methods are scoped to their consumers: AppRole `secret_id` with a TTL and `secret_id_num_uses` (generated with `vault write -f -format=json auth/approle/role/<role>/secret-id` into a variable, with `.data.secret_id` and `.data.secret_id_accessor` extracted by `jq -r` and the accessor kept for revocation), Kubernetes auth bound to a service account and namespace, cloud IAM auth bound to a role. Leave no active root token after a change.
 - Secrets Manager: `aws secretsmanager describe-secret` shows `VersionIdsToStages` and the rotation configuration; `put-secret-value` adds a version. Rotation Lambdas for RDS use the single-user or alternating-users strategy; with the single-user strategy there is a short window where the old password fails, so the alternating-users strategy is the zero-downtime one.
 - Azure Key Vault: secret versions are immutable and each has its own id; soft-delete and purge protection stay on. Use `az keyvault secret list-versions` and repoint consumers by version.
 - GCP Secret Manager: add a version and use `gcloud secrets versions disable` for the old one before `destroy`, so it can be re-enabled.
@@ -105,7 +105,7 @@ vault secrets disable <mount>/
 # Source side, step 7: re-enable the credential that was deactivated (possible only while it has not been deleted).
 aws iam update-access-key --user-name <user> --access-key-id <old-key-id> --status Active
 gcloud iam service-accounts keys enable <old-key-id> --iam-account=<sa-email>
-psql -c 'ALTER ROLE <old_user> LOGIN'
+psql -c 'ALTER ROLE <old_user> LOGIN'   # undoes ALTER ROLE <old_user> NOLOGIN; a rotation that changed one role's password has no undo
 
 # Azure Key Vault: versions are immutable, so repoint consumers at the earlier version's id.
 az keyvault secret list-versions --vault-name <vault> --name <name>

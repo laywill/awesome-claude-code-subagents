@@ -94,6 +94,7 @@
     "netstandard",
     "nindent",
     "NOASSERTION",
+    "NOLOGIN",
     "noout",
     "Nygard",
     "oasdiff",
