@@ -18,7 +18,7 @@ Accepts: agent name, path, or GitHub URL.
 
 ## code-reviewer
 
-**Category**: Quality & Security
+**Plugin**: laywill-review
 **Tools**: Read, Write, Edit, Bash, Glob, Grep
 
 Expert code reviewer specializing in code quality, security vulnerabilities...

@@ -1,0 +1,219 @@
+# Retired agent names, for the hand-off lint (issue #376), read by
+# scripts/catalog_lint.py and applied by scripts/lint_content.py.
+#
+# One entry per line, reason mandatory:
+#
+#   <retired-name>: <replacement> # <reason>
+#
+# <retired-name> is an agent name that no longer exists in categories/.
+# <replacement> is the agent that took its job: a catalog agent, or one of
+# Claude Code's built-ins (Explore, Plan, general-purpose, claude). Write "-"
+# when nothing took it over. A name that was merged into an agent that was
+# itself later removed points at the surviving agent, or "-" when there is
+# none; the reason records the chain.
+#
+# Any occurrence of a retired name in an agent file, outside fenced code and
+# the stamped block, fails the build whatever the ratchet says, and the
+# message names the replacement. The validator fails on a malformed line, a
+# missing reason, a repeated name, a retired name that is still an agent, and
+# a replacement that is neither a catalog agent, a built-in nor "-".
+#
+# Removing, renaming or merging an agent adds its old name here in the same PR.
+# Seeded from decision record 0002 (docs/decisions/), #295, #356, #369, #374
+# and the 2025 restructure (3d0f57e).
+
+ad-security-reviewer: security-auditor # merged into security-auditor by record 0002
+adr-author: - # deleted by record 0002
+agent-installer: - # removed with category 00, superseded by native Claude Code features (#295)
+agent-organizer: - # removed with category 00, superseded by native Claude Code features (#295)
+ai-engineer: - # deleted by record 0002
+alert-configurator: - # deleted by record 0002
+angular-architect: - # deleted by record 0002
+api-client-generator: - # deleted by record 0002
+api-designer: - # deleted by record 0002
+api-documenter: - # deleted by record 0002
+architect-reviewer: code-reviewer # merged into code-reviewer by record 0002
+artifact-publisher: - # deleted by record 0002
+azure-infra-engineer: terraform-engineer # merged into terraform-engineer by record 0002
+backend-developer: - # deleted by record 0002
+blockchain-developer: - # deleted by record 0002
+blue-green-switcher: deployer # merged into deployer by record 0002
+bug-fixer: debugger # merged into debugger by record 0002
+build-engineer: - # deleted by record 0002
+build-optimizer: - # deleted by record 0002
+business-analyst: - # deleted by record 0002
+canary-release-controller: deployer # merged into deployer by record 0002
+certificate-manager: secret-rotator # merged into secret-rotator by record 0002
+chaos-engineer: - # deleted by record 0002
+cli-developer: - # deleted by record 0002
+cloud-architect: - # deleted by record 0002
+cloudformation-builder: terraform-engineer # merged into terraform-engineer by record 0002
+codebase-explorer: Explore # removed in favour of the built-in Explore agent (#356)
+competitive-analyst: research-analyst # merged into research-analyst (#356)
+complexity-analyzer: - # deleted by record 0002
+compliance-auditor: security-auditor # merged into security-auditor by record 0002
+content-marketer: - # deleted by record 0002
+context-manager: - # removed with category 00, superseded by native Claude Code features (#295)
+cors-policy-manager: - # deleted by record 0002
+cpp-pro: - # deleted by record 0002
+csharp-developer: - # merged into dotnet-expert (#374), which record 0002 deleted
+customer-success-manager: - # deleted by record 0002
+customer-support: - # empty placeholder removed in the 2025 restructure (3d0f57e); its nearest successor customer-success-manager was deleted by record 0002
+dashboard-builder: - # deleted by record 0002
+data-analyst: - # deleted by record 0002
+data-anonymizer: retention-policy-enforcer # merged into retention-policy-enforcer by record 0002
+data-engineer: - # deleted by record 0002
+data-flow-designer: - # deleted by record 0002
+data-researcher: research-analyst # merged into research-analyst (#356)
+data-scientist: - # deleted by record 0002
+data-validator: - # deleted by record 0002
+database-administrator: - # deleted by record 0002
+database-optimizer: - # deleted by record 0002
+dependency-manager: dependency-auditor # merged into dependency-auditor by record 0002
+deployment-engineer: - # deleted by record 0002
+devops-engineer: - # deleted by record 0002
+devops-incident-responder: incident-responder # merged into incident-responder by record 0002
+django-developer: - # deleted by record 0002
+docker-composer: - # deleted by record 0002
+documentation-engineer: - # deleted by record 0002
+documentation-expert: - # empty placeholder removed in the 2025 restructure (3d0f57e); its nearest successor documentation-engineer was deleted by record 0002
+dotnet-core-expert: - # merged into dotnet-expert (#374), which record 0002 deleted
+dotnet-expert: - # deleted by record 0002; it had absorbed csharp-developer and dotnet-core-expert (#374)
+dotnet-framework-4.8-expert: dotnet-modernizer # replaced by dotnet-modernizer, re-scoped to migration (#369)
+dx-optimizer: - # deleted by record 0002
+e2e-test-writer: coverage-gap-filler # merged into coverage-gap-filler by record 0002
+effort-estimator: - # deleted by record 0002
+electron-pro: - # deleted by record 0002
+elixir-expert: - # deleted by record 0002
+embedded-systems: - # deleted by record 0002
+environment-configurator: - # deleted by record 0002
+error-coordinator: - # removed with category 00, superseded by native Claude Code features (#295)
+error-detective: log-analyzer # merged into log-analyzer by record 0002
+feasibility-assessor: - # deleted by record 0002
+feature-flag-manager: - # deleted by record 0002
+fintech-engineer: - # deleted by record 0002
+flutter-expert: - # deleted by record 0002
+framework-upgrader: dependency-upgrader # merged into dependency-upgrader by record 0002
+frontend-developer: - # deleted by record 0002
+fsharp-specialist: - # deleted by record 0002
+fullstack-developer: - # deleted by record 0002
+game-developer: - # deleted by record 0002
+git-workflow-manager: - # deleted by record 0002
+golang-pro: - # deleted by record 0002
+graphql-architect: - # deleted by record 0002
+haskell-expert: - # deleted by record 0002
+helm-chart-builder: kubernetes-specialist # merged into kubernetes-specialist by record 0002
+i18n-extractor: - # deleted by record 0002
+iam-policy-author: security-auditor # merged into security-auditor by record 0002
+integration-test-writer: coverage-gap-filler # merged into coverage-gap-filler by record 0002
+iot-engineer: - # deleted by record 0002
+it-ops-orchestrator: - # removed with category 00, superseded by native Claude Code features (#295)
+java-architect: - # deleted by record 0002
+javascript-pro: - # deleted by record 0002
+knowledge-synthesizer: - # removed with category 00, superseded by native Claude Code features (#295)
+kotlin-specialist: - # deleted by record 0002
+language-modernizer: - # deleted by record 0002
+laravel-specialist: - # deleted by record 0002
+legacy-modernizer: - # deleted by record 0002
+legal-advisor: - # deleted by record 0002
+llm-architect: - # deleted by record 0002
+lockfile-resolver: dependency-upgrader # merged into dependency-upgrader by record 0002
+log-pipeline-manager: - # deleted by record 0002
+lua-specialist: - # deleted by record 0002
+m365-admin: windows-infra-admin # merged into windows-infra-admin by record 0002
+machine-learning-engineer: - # deleted by record 0002
+market-researcher: research-analyst # merged into research-analyst (#356)
+mcp-developer: - # deleted by record 0002
+message-queue-configurator: - # deleted by record 0002
+microservices-architect: - # deleted by record 0002
+migration-planner: - # deleted by record 0002
+ml-engineer: - # deleted by record 0002
+mlops-engineer: - # deleted by record 0002
+mobile-app-developer: - # deleted by record 0002
+mobile-developer: - # deleted by record 0002
+monorepo-manager: - # deleted by record 0002
+multi-agent-coordinator: - # removed with category 00, superseded by native Claude Code features (#295)
+network-engineer: - # deleted by record 0002
+nextjs-developer: - # deleted by record 0002
+nlp-engineer: - # deleted by record 0002
+ocaml-specialist: - # deleted by record 0002
+orm-model-builder: - # deleted by record 0002
+package-publisher: - # deleted by record 0002
+pattern-migrator: - # deleted by record 0002
+payment-integration: - # deleted by record 0002
+penetration-tester: - # deleted by record 0002
+performance-engineer: - # deleted by record 0002
+performance-monitor: - # removed with category 00, superseded by native Claude Code features (#295)
+php-pro: - # deleted by record 0002
+pipeline-builder: - # deleted by record 0002
+platform-engineer: - # deleted by record 0002
+postgres-pro: - # deleted by record 0002
+powershell-5.1-expert: - # merged into powershell-expert (#369), which record 0002 deleted
+powershell-7-expert: - # merged into powershell-expert (#369), which record 0002 deleted
+powershell-expert: - # deleted by record 0002; it had absorbed the four PowerShell agents (#369)
+powershell-module-architect: - # merged into powershell-expert (#369), which record 0002 deleted
+powershell-security-hardening: windows-infra-admin # merged into windows-infra-admin by record 0002
+powershell-ui-architect: - # merged into powershell-expert (#369), which record 0002 deleted
+product-manager: - # deleted by record 0002
+prompt-engineer: - # deleted by record 0002
+python-pro: - # deleted by record 0002
+qa-expert: - # deleted by record 0002
+quant-analyst: - # deleted by record 0002
+r-specialist: - # deleted by record 0002
+rails-expert: - # deleted by record 0002
+react-specialist: - # deleted by record 0002
+readme-generator: - # deleted by record 0002
+refactoring-specialist: - # deleted by record 0002
+release-planner: - # deleted by record 0002
+replication-configurator: backup-restore-manager # merged into backup-restore-manager by record 0002
+responsive-adapter: - # deleted by record 0002
+risk-assessor: - # deleted by record 0002
+risk-manager: - # deleted by record 0002
+rollback-manager: deployer # merged into deployer by record 0002
+runbook-writer: - # deleted by record 0002
+rust-engineer: - # deleted by record 0002
+sales-automator: - # empty placeholder removed in the 2025 restructure (3d0f57e); its nearest successor sales-engineer was deleted by record 0002
+sales-engineer: - # deleted by record 0002
+scaling-manager: - # deleted by record 0002
+schema-designer: - # deleted by record 0002
+schema-migrator: - # deleted by record 0002
+scrum-master: project-manager # merged into project-manager by record 0002
+sdk-wrapper-builder: - # deleted by record 0002
+search-specialist: research-analyst # merged into research-analyst (#356)
+security-engineer: - # deleted by record 0002
+seed-data-generator: - # deleted by record 0002
+seo-specialist: - # deleted by record 0002
+sla-monitor: - # deleted by record 0002
+slack-expert: - # deleted by record 0002
+solution-architect: - # deleted by record 0002
+spring-boot-engineer: - # deleted by record 0002
+sql-pro: - # deleted by record 0002
+sre-engineer: - # deleted by record 0002
+stack-trace-interpreter: debugger # merged into debugger by record 0002
+style-refactorer: - # deleted by record 0002
+swift-expert: - # deleted by record 0002
+system-modeler: - # deleted by record 0002
+task-distributor: - # removed with category 00, superseded by native Claude Code features (#295)
+task-planner: project-manager # merged into project-manager by record 0002
+tech-debt-reducer: - # deleted by record 0002
+technical-writer: - # deleted by record 0002
+technology-researcher: research-analyst # merged into research-analyst by record 0002
+test-automator: - # deleted by record 0002
+test-fixture-generator: - # deleted by record 0002
+theme-generator: - # deleted by record 0002
+third-party-integrator: - # deleted by record 0002
+tooling-engineer: - # deleted by record 0002
+trend-analyst: research-analyst # merged into research-analyst (#356)
+typescript-pro: - # deleted by record 0002
+ui-component-builder: - # deleted by record 0002
+ui-designer: - # deleted by record 0002
+unit-test-writer: coverage-gap-filler # merged into coverage-gap-filler by record 0002
+ux-researcher: - # deleted by record 0002
+vault-configurator: secret-rotator # merged into secret-rotator by record 0002
+vue-expert: - # deleted by record 0002
+vulnerability-patcher: dependency-upgrader # merged into dependency-upgrader by record 0002
+webhook-configurator: - # deleted by record 0002
+websocket-engineer: - # deleted by record 0002
+wordpress-master: - # deleted by record 0002
+workflow-author: - # deleted by record 0002
+workflow-orchestrator: - # removed with category 00, superseded by native Claude Code features (#295)
