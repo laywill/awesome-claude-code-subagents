@@ -100,11 +100,11 @@ Test and debug subagents close coverage gaps, update snapshot baselines, diagnos
 
 Maintenance subagents do the recurring upkeep of a codebase: lint fixes at scale, dependency upgrades by semver risk, legacy .NET modernisation, changelogs and tracker state.
 
-- [**changelog-generator**](categories/maintenance/changelog-generator.md) - Changelog creation expert
-- [**dependency-upgrader**](categories/maintenance/dependency-upgrader.md) - Dependency upgrade automation specialist
-- [**dotnet-modernizer**](categories/maintenance/dotnet-modernizer.md) - Legacy .NET (Framework or old .NET Core) migration specialist
-- [**linter-fixer**](categories/maintenance/linter-fixer.md) - Linting and code style automation
-- [**project-manager**](categories/maintenance/project-manager.md) - Project management specialist
+- [**changelog-generator**](categories/maintenance/changelog-generator.md) - Generate CHANGELOG.md in Keep a Changelog format from tags, conventional commits and PRs
+- [**dependency-upgrader**](categories/maintenance/dependency-upgrader.md) - Upgrade dependencies and frameworks by semver risk, patch CVEs, repair lockfiles
+- [**dotnet-modernizer**](categories/maintenance/dotnet-modernizer.md) - Migrate legacy .NET Framework or out-of-support .NET Core to a supported release
+- [**linter-fixer**](categories/maintenance/linter-fixer.md) - Clear linter and formatter violations: autofix first, then rule by rule, tests after each batch
+- [**project-manager**](categories/maintenance/project-manager.md) - Plan and track a gh-tracked backlog: task breakdowns, baselines, risks, status and scope changes
 
 ### [Infrastructure](categories/infrastructure/)
 
