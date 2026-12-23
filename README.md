@@ -18,7 +18,7 @@ A small set of 25 Claude Code subagents, each doing a job Claude Code's built-in
 
 ## Installation
 
-### As Claude Code Plugin (Recommended)
+### As Claude Code Plugin
 
 ```bash
 claude plugin marketplace add laywill/awesome-claude-code-subagents
@@ -37,33 +37,11 @@ claude plugin install laywill-production@laywill-subagents      # Deployments, i
 
 See [Plugins](#-plugins) below for every plugin and its agents. Upgrading from v2? Read [UPGRADING.md](UPGRADING.md) first.
 
-### Manual Installation
+### Vendoring or offline use
 
-1. Clone this repository
-2. Copy desired agent files to:
-   - `~/.claude/agents/` for global access
-   - `.claude/agents/` for project-specific use
-3. Customise based on your project requirements
+Plugins are the only supported install path ([decision record 0003](docs/decisions/0003-retire-install-agents.md)). If you can't use the marketplace, or want to vendor agents into a repository, copy the agent files you need from the [v3.0.0 release or later](https://github.com/laywill/awesome-claude-code-subagents/releases) into `.claude/agents/` (one project) or `~/.claude/agents/` (every project). In the release archive, the agent files are `categories/<plugin>/*.md`; skip each folder's `README.md`.
 
-### Interactive Installer
-
-```bash
-git clone https://github.com/laywill/awesome-claude-code-subagents.git
-cd awesome-claude-code-subagents
-./install-agents.sh
-```
-
-This interactive script lets you browse plugins, select agents, and install/uninstall them with a single command.
-
-### Option 3: Standalone Installer (no clone required)
-
-```bash
-curl -sO https://raw.githubusercontent.com/laywill/awesome-claude-code-subagents/main/install-agents.sh
-chmod +x install-agents.sh
-./install-agents.sh
-```
-
-Downloads agents directly from GitHub without cloning the repository. Requires `curl`.
+A copied file is pinned: it never updates, and it outranks a plugin agent of the same name. To clean up copies left over from v2, follow the section on copied files in [UPGRADING.md](UPGRADING.md).
 
 <br />
 
@@ -71,7 +49,7 @@ Downloads agents directly from GitHub without cloning the repository. Requires `
 
 Run the `/plugins` command to see which plugins you have installed. Agents installed as files live in `~/.claude/agents/` and `.claude/agents/`.
 
-### As Claude Code Plugin (Recommended)
+### As Claude Code Plugin
 
 ```bash
 claude plugin uninstall <plugin-name>@laywill-subagents
@@ -83,21 +61,9 @@ Examples:
 claude plugin uninstall laywill-review@laywill-subagents
 ```
 
-### Manual Uninstallation
+### Agents copied as files
 
-1. Delete no-longer desired agent files from:
-   - `~/.claude/agents/` for agents with global access
-   - `.claude/agents/` for project-specific agents
-
-### Interactive Installer
-
-```bash
-git clone https://github.com/laywill/awesome-claude-code-subagents.git
-cd awesome-claude-code-subagents
-./install-agents.sh
-```
-
-This interactive script lets you browse plugins, select agents, and uninstall them with a single command.
+Delete the agent files you no longer want from `~/.claude/agents/` or a project's `.claude/agents/`.
 
 ## 📚 Plugins
 

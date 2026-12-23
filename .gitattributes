@@ -35,8 +35,8 @@
 *.yml text eol=lf
 
 # Force Powershell scripts to CRLF, so they still work if the repo is accessed
-# on a Windows system. None are checked in yet; this is here for a possible
-# Windows counterpart to install-agents.sh.
+# on a Windows system. None are checked in yet; this is here for any future
+# Windows script.
 *.ps1 text eol=crlf
 *.psm1 text eol=crlf
 *.psd1 text eol=crlf
