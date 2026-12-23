@@ -7,7 +7,7 @@ claude plugin marketplace add laywill/awesome-claude-code-subagents
 claude plugin install laywill-maintenance@laywill-subagents
 ```
 
-Maintenance subagents do the recurring upkeep of a codebase and the project around it: clearing lint violations at scale, upgrading dependencies in batches by semver risk, moving legacy .NET onto a supported release, generating changelogs from commit history, and planning and tracking work from an externally tracked backlog. Changes stay in the local working tree for review and should be verified by tests before merging; anything on a shared service, such as an issue edit, is returned as a command for you to run.
+Maintenance subagents do the recurring upkeep of a codebase and the project around it: clearing lint violations at scale, upgrading dependencies in batches by semver risk, moving legacy .NET onto a supported release, generating changelogs from commit history, and planning and tracking work from an externally tracked backlog. Changes stay in the local working tree for review and should be verified by tests before merging; `project-manager` also updates the issue tracker itself, applying the plan it writes only when you tell it to.
 
 ## When to Use Maintenance Agents
 
@@ -47,7 +47,7 @@ Runs the project's own linters and formatters, applies their autofixes, then fix
 
 ### [**project-manager**](project-manager.md) — Plan and track work from the backlog
 
-Reads a backlog tracked outside the repository through `gh` (issues, projects, milestones, pull requests), keeping the issue contents out of your context, and produces task breakdowns with dependencies and critical path, schedule and budget baselines, a risk register, status reports with variance, and scope-change assessments. Tracker edits come back as `gh` commands for you to run.
+Reads a backlog tracked outside the repository through `gh` (issues, projects, milestones, pull requests), keeping the issue contents out of your context, and produces task breakdowns with dependencies and critical path, schedule and budget baselines, a risk register, status reports with variance, and scope-change assessments. It applies tracker edits itself, one step at a time, only when told to apply, with an undo for each.
 
 **Use when:** Managing a project whose backlog lives in GitHub and you need a plan, a status report, a sprint plan or an assessment of a scope change.
 
@@ -67,4 +67,4 @@ Reads a backlog tracked outside the repository through `gh` (issues, projects, m
 2. **Work incrementally** — Upgrade patch and minor versions before major ones, and break large migrations into PRs that each pass tests on their own.
 3. **Review lockfile diffs** — After any dependency change, review the lockfile diff to understand exactly what changed.
 4. **Review drafts** — Changelogs and plans are drafts; check them for accuracy before publishing.
-5. **Run tracker commands yourself** — `project-manager` reads the tracker but returns edits as `gh` commands; review them, then run them.
+5. **Review the plan before applying** — `project-manager` writes its tracker changes to a plan file first; read it, then tell it to apply.
