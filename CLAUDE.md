@@ -36,7 +36,6 @@ Other top-level pieces:
 - `categories/<plugin>/.claude-plugin/plugin.json` — per-plugin manifest listing every agent file explicitly
 - `.claude/agents/` — repo-maintenance agents used *on* this repo. `agent-uplifter` applies the v3 template to one agent file end to end, stamps it and lints it clean; the per-plugin uplifts run one per file, and the calling session owns everything outside the file (four places, allowlist, ratchet, version bump). For bulk description rewrites without Claude tokens, use `scripts/compress-descriptions.py`.
 - No installer script: plugins are the only supported install path, and `install-agents.sh` was retired in v3 (`docs/decisions/0003-retire-install-agents.md`). Don't reintroduce one; vendoring users copy files from a tagged release
-- `tools/` — Claude Code skills that browse/fetch the catalog, installed to `~/.claude/commands/`
 - `AGENT_SECURITY_GUIDELINES.md` — authoritative keep/delete policy for safety content in agent files (read before writing any)
 
 ## A New Agent Must Beat the Built-ins
@@ -402,6 +401,7 @@ A major release that changes many categories runs on a release branch, not `main
 
 - The train is `release/vX.Y.Z`, branched from `main`. Its first commit sets every category `plugin.json`, every `marketplace.json` plugin entry and `metadata.version` to the release version, so `claude plugin validate . --strict` passes on every PR into it. It also adds `release/**` to the CI triggers.
 - While a train is open, the milestone's issues branch from the train, open PRs with `--base release/vX.Y.Z`, and change no version.
+- `Closes #N` in the description of a PR into the train closes nothing: GitHub acts on closing keywords only for merges into the default branch. (One in a commit message is carried into the squash commit and fires only when the release PR merges into `main`.) After merging, close each issue the PR completes by hand (`gh issue close N --reason completed --comment "Completed by #PR."`).
 - When `main` moves, merge `main` into the train. Never rebase it: that needs a force-push.
 - One draft PR merges the train into `main` at release. Tag `main` after that merge.
 - `release/v3.0.0` is open now: #383 is the release PR, and #324 lists the milestone.
