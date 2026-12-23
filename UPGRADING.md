@@ -164,7 +164,10 @@ These agents kept their name, but their `tools` list is different in v3:
 <!-- BEGIN GENERATED: migration-tools -->
 | Agent | v3 plugin | Tools removed | Tools added |
 | --- | --- | --- | --- |
+| `code-reviewer` | `laywill-review` | Edit, Write | - |
+| `dependency-auditor` | `laywill-review` | - | Bash |
 | `project-manager` | `laywill-maintenance` | WebFetch, WebSearch | Bash |
+| `security-auditor` | `laywill-review` | - | Bash |
 <!-- END GENERATED: migration-tools -->
 
 A permission rule can't be scoped to a subagent, so none of your existing rules depended on an agent's old grants. What changes is how an agent behaves:
