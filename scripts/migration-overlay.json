@@ -1,5 +1,5 @@
 {
-  "_comment": "Hand-reviewed overlay for scripts/gen_migration_map.py, keyed by agent name at the old ref. Every agent removed between the two refs needs an entry. fate: merged (to names the catalog agent that absorbed it) or deleted (to is null, or a Claude Code built-in such as Explore). via: agents it passed through that are gone too. prs: the PRs that removed or merged it. reason: one line, taken from decision record 0002 or the named PR, never invented.",
+  "_comment": "Hand-reviewed overlay for scripts/gen_migration_map.py, keyed by agent name at the old ref. Every agent removed between the two refs needs an entry. fate: merged (to names the catalog agent that absorbed it), renamed (to names the same agent's new name, which must not exist at the old ref) or deleted (to is null, or a Claude Code built-in such as Explore). via: agents it passed through that are gone too. prs: the PRs that removed, renamed or merged it. reason: one line, taken from decision record 0002 or the named PR, never invented.",
   "ad-security-reviewer": {
     "fate": "merged",
     "prs": [
@@ -86,7 +86,7 @@
       400
     ],
     "reason": "Thin body; Bicep what-if before deploy is the same plan-then-apply live job as terraform-engineer.",
-    "to": "terraform-engineer"
+    "to": "iac-engineer"
   },
   "backend-developer": {
     "fate": "deleted",
@@ -190,7 +190,7 @@
       400
     ],
     "reason": "Changeset review flagging Replacement=True on stateful resources is the strongest content; belongs in one IaC plan/apply agent.",
-    "to": "terraform-engineer"
+    "to": "iac-engineer"
   },
   "codebase-explorer": {
     "fate": "deleted",
@@ -1324,6 +1324,14 @@
     ],
     "reason": "Technology comparison is a research question; its ecosystem-health and maturity indicators fold into research-analyst as one section.",
     "to": "research-analyst"
+  },
+  "terraform-engineer": {
+    "fate": "renamed",
+    "prs": [
+      423
+    ],
+    "reason": "Absorbed CloudFormation and Bicep, so it is named for the job rather than one tool (record 0002, points for review 3).",
+    "to": "iac-engineer"
   },
   "test-automator": {
     "fate": "deleted",

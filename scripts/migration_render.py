@@ -31,7 +31,7 @@ PLUGIN_HEADER = (
     "v3 version",
 )
 TOOLS_HEADER = ("Agent", "v3 plugin", "Tools removed", "Tools added")
-NO_TOOL_CHANGES = "No agent kept under its v2 name has a different `tools` list."
+NO_TOOL_CHANGES = "No surviving agent has a different `tools` list."
 
 
 def code(value: str | None) -> str:
@@ -103,7 +103,7 @@ def render_plugins(doc: Mapping[str, Any]) -> str:
 
 
 def render_tools(doc: Mapping[str, Any]) -> str:
-    """Agents kept under their name whose `tools` changed."""
+    """Agents kept, under their name or a new one, whose `tools` changed."""
     rows = [
         (
             code(row["name"]),
@@ -134,7 +134,8 @@ def render_summary(doc: Mapping[str, Any]) -> str:
         + ", ".join(code(name) for name in plugins)
         + ". Of the old agents, "
         f"{status.get('unchanged', 0) + status.get('moved', 0)} survive under "
-        f"their own name, {status.get('merged', 0)} were merged into another "
+        f"their own name, {status.get('renamed', 0)} survive under a new name, "
+        f"{status.get('merged', 0)} were merged into another "
         f"agent and {status.get('deleted', 0)} were deleted. v3 adds "
         f"{counted(status.get('added', 0), 'agent')}."
     )

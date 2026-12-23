@@ -7,7 +7,7 @@ v3 is a breaking release. Most agent names are gone, every plugin name has chang
 v2 shipped one plugin per category and ranked the categories by risk in five tiers. v3 drops the risk tiers and culls the catalog to a small set of agents in a few plugins grouped by function. These counts are generated from the map:
 
 <!-- BEGIN GENERATED: migration-summary -->
-v2.2.0 had 203 agents in 24 plugins. v3 has 25 agents in 5 plugins: `laywill-infrastructure`, `laywill-maintenance`, `laywill-production`, `laywill-review`, `laywill-test-debug`. Of the old agents, 23 survive under their own name, 36 were merged into another agent and 144 were deleted. v3 adds 2 agents.
+v2.2.0 had 203 agents in 24 plugins. v3 has 25 agents in 5 plugins: `laywill-infrastructure`, `laywill-maintenance`, `laywill-production`, `laywill-review`, `laywill-test-debug`. Of the old agents, 22 survive under their own name, 1 survive under a new name, 36 were merged into another agent and 144 were deleted. v3 adds 2 agents.
 <!-- END GENERATED: migration-summary -->
 
 An agent stays in v3 only if it draws a boundary that the main session can't: it keeps a noisy side task out of your context, limits its tools, reviews with fresh eyes, runs on a cheaper model, or works on a live system behind a turn cap. Knowing a language or playing a role doesn't count. Most v2 agents were a persona and a keyword list, so they were deleted. Where two agents did the same job, one was merged into the other.
@@ -46,9 +46,9 @@ If Claude Code reports that a renamed plugin is not cached, run `/reload-plugins
 
 ## If you installed with `install-agents.sh` or copied files
 
-`install-agents.sh` was retired in v3 ([decision record 0003](docs/decisions/0003-retire-install-agents.md), #320); install from the marketplace instead. If you used it, or copied agent files by hand, the copies are still in `~/.claude/agents/` or a project's `.claude/agents/`. Those copies never update, and a file there outranks a plugin agent of the same name. The v2 agents that were merged or deleted stay installed until you remove them. If you keep vendoring rather than move to the marketplace, also replace the surviving copies with the v3 files from the v3.0.0 release (see [Copies of agents that survived](#copies-of-agents-that-survived)). If you are offline, take `docs/migration/v2-to-v3.json` from that release archive and point the commands at your local copy (`$tmp/v2-to-v3.json` in bash, `$map` in PowerShell) instead of downloading it.
+`install-agents.sh` was retired in v3 ([decision record 0003](docs/decisions/0003-retire-install-agents.md), #320); install from the marketplace instead. If you used it, or copied agent files by hand, the copies are still in `~/.claude/agents/` or a project's `.claude/agents/`. Those copies never update, and a file there outranks a plugin agent of the same name. The v2 agents that were merged, renamed or deleted stay installed until you remove them. If you keep vendoring rather than move to the marketplace, also replace the surviving copies with the v3 files from the v3.0.0 release (see [Copies of agents that survived](#copies-of-agents-that-survived)). If you are offline, take `docs/migration/v2-to-v3.json` from that release archive and point the commands at your local copy (`$tmp/v2-to-v3.json` in bash, `$map` in PowerShell) instead of downloading it.
 
-The commands below read the migration map, list every agent file whose name was merged or deleted, and remove those files only after you've reviewed the list. They don't contain a list of agent names; the map is the only source. Run them from the root of each project that has a `.claude/agents/` folder. Any agent you wrote yourself under one of the removed names is listed too, so check the list before you delete anything.
+The commands below read the migration map, list every agent file whose name was merged, renamed or deleted, and remove those files only after you've reviewed the list. They don't contain a list of agent names; the map is the only source. Run them from the root of each project that has a `.claude/agents/` folder. Any agent you wrote yourself under one of the removed names is listed too, so check the list before you delete anything.
 
 ### Bash (Linux, macOS, Git Bash, WSL)
 
@@ -61,7 +61,7 @@ curl -fsSL -o "$tmp/v2-to-v3.json" \
   https://raw.githubusercontent.com/laywill/awesome-claude-code-subagents/main/docs/migration/v2-to-v3.json
 
 # Names that are gone in v3
-jq -r '.agents[] | select(.status == "merged" or .status == "deleted") | .name' \
+jq -r '.agents[] | select(.status == "merged" or .status == "renamed" or .status == "deleted") | .name' \
   "$tmp/v2-to-v3.json" > "$tmp/removed-names.txt"
 
 # List the copies, and check the list
@@ -80,7 +80,7 @@ while IFS= read -r file; do rm -v -- "$file"; done < "$tmp/stale-agents.txt"
 To see what replaced each one, look the name up in the agent table below, or run:
 
 ```bash
-jq -r '.agents[] | select(.status == "merged" or .status == "deleted")
+jq -r '.agents[] | select(.status == "merged" or .status == "renamed" or .status == "deleted")
   | "\(.name) -> \(.successor // "nothing")"' "$tmp/v2-to-v3.json"
 ```
 
@@ -91,7 +91,7 @@ $url = 'https://raw.githubusercontent.com/laywill/awesome-claude-code-subagents/
 $map = (Invoke-WebRequest -Uri $url -UseBasicParsing).Content | ConvertFrom-Json
 
 # Names that are gone in v3
-$removed = $map.agents | Where-Object { $_.status -in 'merged', 'deleted' } |
+$removed = $map.agents | Where-Object { $_.status -in 'merged', 'renamed', 'deleted' } |
   ForEach-Object { $_.name }
 
 # List the copies, and check the list
@@ -110,7 +110,7 @@ $stale | Remove-Item -Confirm
 To see what replaced each one:
 
 ```powershell
-$map.agents | Where-Object { $_.status -in 'merged', 'deleted' } |
+$map.agents | Where-Object { $_.status -in 'merged', 'renamed', 'deleted' } |
   Select-Object name, status, successor
 ```
 
@@ -159,7 +159,7 @@ Search your `CLAUDE.md` files, prompts, slash commands and hooks for agent names
 
 ## Agents whose tools changed
 
-These agents kept their name, but their `tools` list is different in v3:
+These agents survived, under their own name or a new one, but their `tools` list is different in v3:
 
 <!-- BEGIN GENERATED: migration-tools -->
 | Agent | v3 plugin | Tools removed | Tools added |
@@ -221,7 +221,7 @@ Each v2 agent and each new agent, with what happened to it. "merged" means anoth
 | `api-documenter` | deleted | `laywill-documentation` | nothing | #400 | Generic API documentation checklist; writes files the main loop writes equally well. |
 | `architect-reviewer` | merged | `laywill-architecture-design` | `code-reviewer` in `laywill-review` | #400 | Generic pattern checklist; macro-level design review is a scope of the fresh-eyes reviewer, not a separate agent. |
 | `artifact-publisher` | deleted | `laywill-build-ci-cd` | nothing | #400 | Registry, signing and retention knowledge is model-default; the cosign/provenance/lifecycle-rule sequence is a reusable procedure, not an agent job. |
-| `azure-infra-engineer` | merged | `laywill-infrastructure-code` | `terraform-engineer` in `laywill-infrastructure` | #400 | Thin body; Bicep what-if before deploy is the same plan-then-apply live job as terraform-engineer. |
+| `azure-infra-engineer` | merged | `laywill-infrastructure-code` | `iac-engineer` in `laywill-infrastructure` | #400 | Thin body; Bicep what-if before deploy is the same plan-then-apply live job as terraform-engineer. |
 | `backend-developer` | deleted | `laywill-general-development` | nothing | #400 | Generic backend role persona; it is what the main session already does with the same tools. |
 | `backup-restore-manager` | moved | `laywill-production-data-ops` | `backup-restore-manager` in `laywill-production` | - | - |
 | `blockchain-developer` | deleted | `laywill-specialized-domains` | nothing | #400 | Persona lists; chain-ID check, immutability and pre-deploy Slither/proxy review are a solid skill rather than an agent. |
@@ -236,7 +236,7 @@ Each v2 agent and each new agent, with what happened to it. "merged" means anoth
 | `chaos-engineer` | deleted | `laywill-testing-qa` | nothing | #400 | Persona plus generic checklists and invented thresholds; no experiment procedure or tooling a built-in would not already apply. |
 | `cli-developer` | deleted | `laywill-general-development` | nothing | #400 | CLI design checklist with invented startup/memory targets; no non-default method or boundary. |
 | `cloud-architect` | deleted | `laywill-infrastructure-code` | nothing | #400 | Persona with invented targets (99.99%, >30% savings); multi-cloud design checklists are model-default and opus is unjustified. |
-| `cloudformation-builder` | merged | `laywill-infrastructure-code` | `terraform-engineer` in `laywill-infrastructure` | #400 | Changeset review flagging Replacement=True on stateful resources is the strongest content; belongs in one IaC plan/apply agent. |
+| `cloudformation-builder` | merged | `laywill-infrastructure-code` | `iac-engineer` in `laywill-infrastructure` | #400 | Changeset review flagging Replacement=True on stateful resources is the strongest content; belongs in one IaC plan/apply agent. |
 | `code-reviewer` | moved | `laywill-analysis-review` | `code-reviewer` in `laywill-review` | - | - |
 | `codebase-explorer` | deleted | `laywill-research-discovery` | built-in `Explore` | #356 | Duplicated Claude Code's built-in Explore agent; codebase search goes to the built-in. |
 | `competitive-analyst` | merged | `laywill-research-discovery` | `research-analyst` in `laywill-review` | #356 | Folded into research-analyst as a competitive analysis section. |
@@ -395,7 +395,7 @@ Each v2 agent and each new agent, with what happened to it. "merged" means anoth
 | `tech-debt-reducer` | deleted | `laywill-refactoring-modernization` | nothing | #400 | Grep for to-do and fix-me markers and fix them in batches; generic, no domain method or boundary. |
 | `technical-writer` | deleted | `laywill-documentation` | nothing | #400 | Generic writing checklist with invented readability score; duplicates documentation-engineer and the main loop. |
 | `technology-researcher` | merged | `laywill-research-discovery` | `research-analyst` in `laywill-review` | #400 | Technology comparison is a research question; its ecosystem-health and maturity indicators fold into research-analyst as one section. |
-| `terraform-engineer` | moved | `laywill-infrastructure-code` | `terraform-engineer` in `laywill-infrastructure` | - | - |
+| `terraform-engineer` | renamed | `laywill-infrastructure-code` | `iac-engineer` in `laywill-infrastructure` | #423 | Absorbed CloudFormation and Bicep, so it is named for the job rather than one tool (record 0002, points for review 3). |
 | `test-automator` | deleted | `laywill-testing-qa` | nothing | #400 | Generic framework-building checklist with invented targets (coverage >80%, flaky <1%); overlaps qa-expert and the test-writer keeper. |
 | `test-fixture-generator` | deleted | `laywill-testing-qa` | nothing | #400 | Factory/fixture generation needs no agent boundary; FK-ordered, deterministic, PII-free generation is a reusable skill (pair with seed-data-generator). |
 | `theme-generator` | deleted | `laywill-frontend-ui` | nothing | #400 | Token generation with computed WCAG contrast per pair is a reusable procedure; no agent boundary. |

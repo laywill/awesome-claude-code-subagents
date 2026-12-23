@@ -13,45 +13,45 @@ Infrastructure subagents change live infrastructure through Terraform, Kubernete
 
 Use these subagents when you need to:
 
-- **Provision cloud resources** — Define AWS, Azure, or GCP infrastructure as Terraform
-- **Manage Kubernetes** — Apply manifests and cluster configuration changes
-- **Manage Windows infrastructure** — Configure Windows Server and Active Directory
-- **Manage credentials** — Rotate API keys, tokens, and certificates safely
+- **Provision cloud resources** — Change AWS, Azure, or GCP infrastructure with Terraform, CloudFormation or Bicep
+- **Manage Kubernetes** — Apply manifests, Helm releases and cluster configuration changes
+- **Manage Windows infrastructure** — Configure Windows Server, Active Directory and Microsoft 365
+- **Manage credentials** — Rotate API keys, secrets, and certificates safely
 
 ## Available Subagents
 
-### [**kubernetes-specialist**](kubernetes-specialist.md) — Kubernetes manifests and cluster configuration
+### [**iac-engineer**](iac-engineer.md) — Terraform, CloudFormation and Bicep
 
-Authors and manages Kubernetes manifests — Deployments, Services, ConfigMaps, RBAC, NetworkPolicies, HPA, and custom resources. Handles cluster configuration and operator deployment.
+Plans and applies Terraform, CloudFormation/SAM and Bicep changes: modules, remote state, imports, change sets and what-if review. Surfaces every delete and replacement of a stateful resource before anything is applied.
 
-**Use when:** Deploying applications to Kubernetes, configuring cluster policies, or troubleshooting Kubernetes workloads.
+**Use when:** Managing cloud infrastructure with Terraform, CloudFormation or Bicep, from a single resource to multi-module, multi-environment setups.
 
-### [**secret-rotator**](secret-rotator.md) — Rotate credentials safely
+### [**kubernetes-specialist**](kubernetes-specialist.md) — Kubernetes and Helm changes on live clusters
 
-Safely rotates API keys, database passwords, tokens, and other credentials — updating all dependent systems, verifying the new credentials work, and revoking the old ones. Prevents credential rotation outages.
+Changes live clusters through kubectl, Helm and GitOps tooling: manifests, charts and releases, RBAC, NetworkPolicy, HPA, rollouts and node maintenance. Checks the context, then reads a server-side dry-run and diff before every apply.
 
-**Use when:** Rotating credentials as part of regular security hygiene, after a suspected credential exposure, or implementing automated rotation.
+**Use when:** Deploying applications to Kubernetes, writing or upgrading Helm charts and releases, configuring cluster policies, or troubleshooting Kubernetes workloads.
 
-### [**terraform-engineer**](terraform-engineer.md) — Write Terraform modules and configurations
+### [**secret-rotator**](secret-rotator.md) — Rotate credentials and certificates
 
-Authors Terraform modules, provider configurations, state management setups, and workspace strategies. Works across all major cloud providers and third-party Terraform providers.
+Rotates API keys, database passwords, Vault, Secrets Manager and Key Vault secrets, and TLS certificates. Maps every consumer, runs a dual-active window, verifies each consumer, and revokes the old credential only afterwards.
 
-**Use when:** Managing infrastructure with Terraform — from single-resource configurations to complex multi-module, multi-environment setups.
+**Use when:** Rotating credentials or certificates as part of regular hygiene, after a suspected exposure, or setting up automated rotation.
 
-### [**windows-infra-admin**](windows-infra-admin.md) — Windows Server and Active Directory
+### [**windows-infra-admin**](windows-infra-admin.md) — Windows Server, Active Directory and Microsoft 365
 
-Configures Windows Server infrastructure — Active Directory, Group Policy, RSAT management, Windows services, and IIS. Automates administration with PowerShell and DSC.
+Administers Windows Server, Active Directory, DNS, DHCP and Group Policy, Microsoft 365 through Graph and Exchange Online, and PowerShell hardening. Exports affected objects and runs -WhatIf before every change.
 
-**Use when:** Managing Windows Server environments, configuring Active Directory, or automating Windows infrastructure tasks.
+**Use when:** Managing Windows Server environments, changing Active Directory, DNS or Group Policy, administering Microsoft 365, or hardening PowerShell.
 
 ## Quick Selection Guide
 
 | Task | Subagent | Notes |
 | ---- | -------- | ----- |
-| Terraform modules and state | **terraform-engineer** | All providers, modules, workspace strategy |
-| Kubernetes manifests and RBAC | **kubernetes-specialist** | Deployments, Services, NetworkPolicies, HPA |
-| Windows Server / Active Directory | **windows-infra-admin** | PowerShell automation, GPO, AD management |
-| Rotate credentials safely | **secret-rotator** | Zero-downtime rotation with verification |
+| Terraform, CloudFormation, Bicep | **iac-engineer** | Modules, state, change sets, what-if |
+| Kubernetes and Helm | **kubernetes-specialist** | Manifests, charts, RBAC, NetworkPolicy, rollouts |
+| Windows Server, AD, Microsoft 365 | **windows-infra-admin** | PowerShell, GPO, DNS, Graph, hardening |
+| Rotate credentials and certificates | **secret-rotator** | Dual-active rotation with consumer verification |
 
 ## Getting Started
 

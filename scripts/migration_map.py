@@ -9,9 +9,10 @@ Each agent name seen at either ref gets one status:
 
     unchanged  same name, same category directory
     moved      same name, another category directory
+    renamed    gone; the overlay names its new name, an agent new at the new ref
     merged     gone; the overlay names the catalog agent that absorbed it
     deleted    gone; the overlay names a Claude Code built-in, or nothing
-    added      new at the new ref
+    added      new at the new ref, and not the new name of a renamed agent
 
 Git records a merge of two agents as a deletion, so a removed agent with no
 overlay entry is a problem, and so is an overlay entry for an agent that was
@@ -44,13 +45,18 @@ FIELD_RE = re.compile(r"^([A-Za-z][A-Za-z0-9_-]*):\s*(.*)$")
 # Claude Code's own agents, which an overlay may name as a successor.
 BUILTINS = frozenset({"Explore", "Plan", "general-purpose", "claude"})
 
-# What each overlay fate may name as its successor.
-SUCCESSOR_RULES: dict[str, Callable[[str | None, Mapping[str, Any]], bool]] = {
-    "merged": lambda to, agents: to in agents,
-    "deleted": lambda to, _agents: to is None or to in BUILTINS,
+# What each overlay fate may name as its successor, given the agents at the
+# old and new refs. A rename's new name must not exist at the old ref, or the
+# entry describes a merge.
+SuccessorRule = Callable[[str | None, Mapping[str, Any], Mapping[str, Any]], bool]
+SUCCESSOR_RULES: dict[str, SuccessorRule] = {
+    "merged": lambda to, _old, new: to in new,
+    "renamed": lambda to, old, new: to in new and to not in old,
+    "deleted": lambda to, _old, _new: to is None or to in BUILTINS,
 }
 SUCCESSOR_EXPECTED = {
     "merged": "an agent at the new ref",
+    "renamed": "an agent new at the new ref",
     "deleted": "null or a built-in (" + ", ".join(sorted(BUILTINS)) + ")",
 }
 
@@ -244,7 +250,7 @@ def is_pr_list(value: Any) -> bool:
 # FAIL line describes that. `via` is the only optional key; an explicit
 # `"to": null` is required so that a misspelt `to` can't pass as null.
 ENTRY_SCHEMA: dict[str, tuple[Callable[[Any], bool], str]] = {
-    "fate": (lambda v: v in SUCCESSOR_RULES, "merged or deleted"),
+    "fate": (lambda v: v in SUCCESSOR_RULES, "merged, renamed or deleted"),
     "to": (lambda v: v is None or isinstance(v, str), "a string or null"),
     "reason": (lambda v: isinstance(v, str) and bool(v.strip()), "a non-empty string"),
     "prs": (is_pr_list, "a non-empty list of PR numbers"),
@@ -297,10 +303,10 @@ def parse_overlay(raw: Mapping[str, Any]) -> tuple[dict[str, Fate], list[str]]:
     return fates, problems
 
 
-def fate_problems(name: str, fate: Fate, new: Snapshot) -> list[str]:
+def fate_problems(name: str, fate: Fate, old: Snapshot, new: Snapshot) -> list[str]:
     """What is wrong with the successor and chain an entry names."""
     problems = []
-    if not SUCCESSOR_RULES[fate.fate](fate.to, new.agents):
+    if not SUCCESSOR_RULES[fate.fate](fate.to, old.agents, new.agents):
         problems.append(
             f"{name} is {fate.fate} into {fate.to!r}, which is not "
             f"{SUCCESSOR_EXPECTED[fate.fate]}"
@@ -329,10 +335,16 @@ def kept_row(old: Agent | None, new: Agent) -> dict[str, Any]:
     return {"status": status, "new": new.as_json(), **tools_diff(old, new)}
 
 
-def removed_row(fate: Fate, new: Snapshot) -> dict[str, Any]:
-    """The row for an agent gone from the new ref, as its overlay entry says."""
+def removed_row(before: Agent, fate: Fate, new: Snapshot) -> dict[str, Any]:
+    """The row for an agent gone from the new ref, as its overlay entry says.
+
+    A renamed agent is the same agent, so its row also carries the tools
+    diff against its new name.
+    """
     successor = new.agents.get(fate.to) if fate.to else None
+    renamed = fate.fate == "renamed"
     return {
+        **(tools_diff(before, successor) if renamed and successor else {}),
         "status": fate.fate,
         "new": successor.as_json() if successor else None,
         "successor": fate.to,
@@ -360,7 +372,9 @@ def agent_rows(
     """One row per agent name at either ref, and the problems found."""
     rows: list[dict[str, Any]] = []
     problems: list[str] = []
-    for name in sorted(set(old.agents) | set(new.agents)):
+    # A new name is reported on its old name's renamed row, not as added.
+    new_names = {f.to for f in fates.values() if f.fate == "renamed"}
+    for name in sorted(set(old.agents) | (set(new.agents) - new_names)):
         before, after = old.agents.get(name), new.agents.get(name)
         row: dict[str, Any] = {**ROW_DEFAULTS, "name": name}
         row["old"] = before.as_json() if before else None
@@ -368,9 +382,9 @@ def agent_rows(
             row.update(kept_row(before, after))
             if name in fates:
                 problems.append(f"overlay entry {name} applies to no removed agent")
-        elif name in fates:
-            row.update(removed_row(fates[name], new))
-            problems += fate_problems(name, fates[name], new)
+        elif before is not None and name in fates:
+            row.update(removed_row(before, fates[name], new))
+            problems += fate_problems(name, fates[name], old, new)
         else:
             problems.append(f"{name} was removed and the overlay has no entry")
             continue

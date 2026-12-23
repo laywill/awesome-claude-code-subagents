@@ -34,7 +34,7 @@ api-designer: - # deleted by record 0002
 api-documenter: - # deleted by record 0002
 architect-reviewer: code-reviewer # merged into code-reviewer by record 0002
 artifact-publisher: - # deleted by record 0002
-azure-infra-engineer: terraform-engineer # merged into terraform-engineer by record 0002
+azure-infra-engineer: iac-engineer # merged into terraform-engineer by record 0002, which #423 renamed iac-engineer
 backend-developer: - # deleted by record 0002
 blockchain-developer: - # deleted by record 0002
 blue-green-switcher: deployer # merged into deployer by record 0002
@@ -47,7 +47,7 @@ certificate-manager: secret-rotator # merged into secret-rotator by record 0002
 chaos-engineer: - # deleted by record 0002
 cli-developer: - # deleted by record 0002
 cloud-architect: - # deleted by record 0002
-cloudformation-builder: terraform-engineer # merged into terraform-engineer by record 0002
+cloudformation-builder: iac-engineer # merged into terraform-engineer by record 0002, which #423 renamed iac-engineer
 codebase-explorer: Explore # removed in favour of the built-in Explore agent (#356)
 competitive-analyst: research-analyst # merged into research-analyst (#356)
 complexity-analyzer: - # deleted by record 0002
@@ -197,6 +197,7 @@ task-distributor: - # removed with category 00, superseded by native Claude Code
 task-planner: project-manager # merged into project-manager by record 0002
 tech-debt-reducer: - # deleted by record 0002
 technical-writer: - # deleted by record 0002
+terraform-engineer: iac-engineer # renamed by #423 once it absorbed CloudFormation and Bicep (record 0002)
 technology-researcher: research-analyst # merged into research-analyst by record 0002
 test-automator: - # deleted by record 0002
 test-fixture-generator: - # deleted by record 0002

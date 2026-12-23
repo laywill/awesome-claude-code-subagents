@@ -82,7 +82,11 @@ def test_check_retired_accepts_valid_and_rejects_repeats() -> None:
 
 
 def test_retired_file_records_every_name_decision_0002_removes() -> None:
-    """Each deleted or merged row of 0002's triage table, with its keeper."""
+    """Each deleted or merged row of 0002's triage table, with its keeper.
+
+    A keeper later renamed or removed is itself retired, so the expected
+    replacement follows that chain to the surviving name.
+    """
     record = agent_file.read_text(
         ROOT / "docs/decisions/0002-triage-agents-before-uplift.md"
     )
@@ -91,8 +95,16 @@ def test_retired_file_records_every_name_decision_0002_removes() -> None:
     )
     removed = {m[1]: m[3] or "-" for m in row.finditer(record)}
     retired = Roster.parse_retired(agent_file.read_text(ROOT / RETIRED_FILE))
+
+    def surviving(keeper: str) -> str:
+        while keeper in retired:
+            keeper = retired[keeper]
+        return keeper
+
     assert len(removed) == 169
-    assert {name: retired.get(name) for name in removed} == removed
+    assert {name: retired.get(name) for name in removed} == {
+        name: surviving(keeper) for name, keeper in removed.items()
+    }
 
 
 def test_templates_match_guidelines_section_7() -> None:

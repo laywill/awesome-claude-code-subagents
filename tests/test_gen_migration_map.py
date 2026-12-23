@@ -88,6 +88,7 @@ OLD = snap(
         "01-research/absorbed.md": "Read",
         "07-lang/gone.md": "Read, Write",
         "07-lang/explorer.md": "Read",
+        "01-research/oldname.md": "Read, Grep",
     },
     {"review": "p-review", "01-research": "p-research", "07-lang": "p-lang"},
 )
@@ -96,6 +97,7 @@ NEW = snap(
         "review/same.md": "Read",
         "review/moved.md": "Read, Bash",
         "review/fresh.md": "Read",
+        "review/newname.md": "Read, Write",
     },
     {"review": "p-review"},
     {"p-research": "p-review", "p-lang": None},
@@ -105,6 +107,7 @@ OVERLAY: dict[str, Any] = {
     "absorbed": entry("merged", "moved"),
     "gone": entry("deleted", via=["older"]),
     "explorer": entry("deleted", "Explore"),
+    "oldname": entry("renamed", "newname"),
 }
 
 
@@ -133,6 +136,7 @@ def rows_by_name() -> dict[str, dict[str, Any]]:
         ("gone", "deleted"),
         ("explorer", "deleted"),
         ("fresh", "added"),
+        ("oldname", "renamed"),
     ],
 )
 def test_each_agent_gets_its_status(name: str, status: str) -> None:
@@ -146,9 +150,10 @@ def test_summary_counts_statuses() -> None:
         "deleted": 2,
         "merged": 1,
         "moved": 1,
+        "renamed": 1,
         "unchanged": 1,
     }
-    assert (doc["summary"]["agents_old"], doc["summary"]["agents_new"]) == (5, 3)
+    assert (doc["summary"]["agents_old"], doc["summary"]["agents_new"]) == (6, 4)
 
 
 def test_merged_row_carries_the_successor_and_where_it_lives() -> None:
@@ -162,6 +167,16 @@ def test_merged_row_carries_the_successor_and_where_it_lives() -> None:
         "model": "sonnet",
     }
     assert (row["prs"], row["reason"]) == ([9], "Because.")
+
+
+def test_renamed_row_carries_its_new_name_and_tools_diff() -> None:
+    row = rows_by_name()["oldname"]
+    assert (row["successor"], row["new"]["plugin"]) == ("newname", "p-review")
+    assert (row["tools_added"], row["tools_removed"]) == (["Write"], ["Grep"])
+
+
+def test_a_rename_target_gets_no_added_row_of_its_own() -> None:
+    assert "newname" not in rows_by_name()
 
 
 def test_deleted_row_has_no_new_side_but_keeps_its_chain() -> None:
@@ -211,8 +226,16 @@ def test_tools_diff_is_reported_for_agents_kept_under_their_name() -> None:
             "overlay entry ghost names no agent at either ref",
         ),
         (
-            {**OVERLAY, "gone": entry("renamed")},
-            "overlay entry gone: fate must be merged or deleted, not 'renamed'",
+            {**OVERLAY, "gone": entry("lost")},
+            "overlay entry gone: fate must be merged, renamed or deleted, not 'lost'",
+        ),
+        (
+            {**OVERLAY, "oldname": entry("renamed", "nowhere")},
+            "oldname is renamed into 'nowhere', which is not an agent new at the new",
+        ),
+        (
+            {**OVERLAY, "oldname": entry("renamed", "same")},
+            "oldname is renamed into 'same', which is not an agent new at the new",
         ),
         ({**OVERLAY, "gone": entry("deleted", reason=" ")}, "reason must be a non"),
         ({**OVERLAY, "gone": entry("deleted", reason=7)}, "reason must be a non"),
@@ -253,7 +276,7 @@ def test_every_schema_fault_in_an_entry_is_reported() -> None:
         "overlay entry gone has unknown key 'also'",
         "overlay entry gone lacks 'reason'",
         "overlay entry gone lacks 'to'",
-        "overlay entry gone: fate must be merged or deleted, not 'x'",
+        "overlay entry gone: fate must be merged, renamed or deleted, not 'x'",
         "overlay entry gone: prs must be a non-empty list of PR numbers, not '9'",
     ]
 
@@ -432,6 +455,11 @@ def rendered() -> str:
         ),
         "| `explorer` | deleted | `p-lang` | built-in `Explore` | #9 | Because. |",
         "| `gone` | deleted | `p-lang` | nothing | #9 | Because. |",
+        (
+            "| `oldname` | renamed | `p-research` | `newname` in `p-review` "
+            "| #9 | Because. |"
+        ),
+        "| `oldname` | `p-review` | Grep | Write |",
         "| `moved` | moved | `p-research` | `moved` in `p-review` | - | - |",
         "| `fresh` | added | - | `fresh` in `p-review` | - | - |",
         "| `p-lang` | `07-lang` | 1.0.0 | removed | - | - | - |",
@@ -571,7 +599,8 @@ def test_a_broken_region_marker_fails_and_writes_nothing(
 def test_summary_region_states_the_counts() -> None:
     text = rendered()
     assert (
-        "v2 had 5 agents in 3 plugins. v3 has 3 agents in 1 plugin: `p-review`. "
-        "Of the old agents, 2 survive under their own name, 1 were merged into "
-        "another agent and 2 were deleted. v3 adds 1 agent."
+        "v2 had 6 agents in 3 plugins. v3 has 4 agents in 1 plugin: `p-review`. "
+        "Of the old agents, 2 survive under their own name, 1 survive under a "
+        "new name, 1 were merged into another agent and 2 were deleted. v3 adds "
+        "1 agent."
     ) in text
