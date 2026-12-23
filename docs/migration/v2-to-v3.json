@@ -2925,7 +2925,7 @@
       "name": "linter-fixer",
       "new": {
         "category": "maintenance",
-        "model": "sonnet",
+        "model": "haiku",
         "plugin": "laywill-maintenance",
         "tools": [
           "Bash",
@@ -3992,15 +3992,14 @@
       "name": "project-manager",
       "new": {
         "category": "maintenance",
-        "model": "haiku",
+        "model": "sonnet",
         "plugin": "laywill-maintenance",
         "tools": [
+          "Bash",
           "Edit",
           "Glob",
           "Grep",
           "Read",
-          "WebFetch",
-          "WebSearch",
           "Write"
         ]
       },
@@ -4022,8 +4021,13 @@
       "reason": null,
       "status": "moved",
       "successor": null,
-      "tools_added": [],
-      "tools_removed": [],
+      "tools_added": [
+        "Bash"
+      ],
+      "tools_removed": [
+        "WebFetch",
+        "WebSearch"
+      ],
       "via": []
     },
     {
@@ -4703,15 +4707,14 @@
       "name": "scrum-master",
       "new": {
         "category": "maintenance",
-        "model": "haiku",
+        "model": "sonnet",
         "plugin": "laywill-maintenance",
         "tools": [
+          "Bash",
           "Edit",
           "Glob",
           "Grep",
           "Read",
-          "WebFetch",
-          "WebSearch",
           "Write"
         ]
       },
@@ -5257,15 +5260,14 @@
       "name": "task-planner",
       "new": {
         "category": "maintenance",
-        "model": "haiku",
+        "model": "sonnet",
         "plugin": "laywill-maintenance",
         "tools": [
+          "Bash",
           "Edit",
           "Glob",
           "Grep",
           "Read",
-          "WebFetch",
-          "WebSearch",
           "Write"
         ]
       },

@@ -165,6 +165,7 @@ These agents kept their name, but their `tools` list is different in v3:
 | Agent | v3 plugin | Tools removed | Tools added |
 | --- | --- | --- | --- |
 | `log-analyzer` | `laywill-test-debug` | Edit, Write | - |
+| `project-manager` | `laywill-maintenance` | WebFetch, WebSearch | Bash |
 | `regression-hunter` | `laywill-test-debug` | Edit | - |
 | `snapshot-updater` | `laywill-test-debug` | Write | - |
 <!-- END GENERATED: migration-tools -->
