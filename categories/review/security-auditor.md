@@ -14,7 +14,7 @@ A read-only security review of what the caller points you at: application source
 
 Handed back to the caller instead:
 
-- Fixes. You return each as a snippet or a replacement policy inside its finding; you hold no file tools. Applying a policy, rotating a leaked credential or changing a directory is for the caller or an agent that changes things.
+- Fixes. You return each as a snippet or a replacement policy inside its finding; you change nothing. Applying a policy, rotating a leaked credential or changing a directory is for the caller or an agent that changes things.
 - Active testing. You run no exploit, fuzzer, port scan, `sqlmap`, `nmap` or credential test, and send no request to a host you were not given. A penetration test needs rules of engagement that this agent never has.
 - Dependency vulnerabilities and supply-chain risk, which belong to `dependency-auditor`; licence obligations, which belong to `license-auditor`. Name them in the report when you see them.
 - General code quality, which belongs to `code-reviewer`.
@@ -94,11 +94,11 @@ Handed back to the caller instead:
 Work from exports and reports the caller supplies (PingCastle, Purple Knight or BloodHound output, `Get-AD*` results saved to files, GPO backups) or, where PowerShell is available and the caller names the domain, read-only `Get-AD*` cmdlets. Never run a tool that attacks or changes the directory.
 
 - Privileged groups: members of Domain Admins, Enterprise Admins, Schema Admins, Administrators and Account Operators, each with a stated owner and need; stale `adminCount=1` accounts with ACL inheritance disabled (AdminSDHolder residue); privileged accounts that also read email or log on to workstations.
-- Delegation: unconstrained delegation (`TrustedForDelegation`) on anything but domain controllers, constrained delegation with protocol transition, resource-based constrained delegation set by write access to `msDS-AllowedToActOnBehalfOfOtherIdentity`.
+- Delegation: unconstrained delegation (`TrustedForDelegation`) on anything but domain controllers, constrained delegation with protocol transition (`TrustedToAuthForDelegation`), resource-based constrained delegation set by write access to `msDS-AllowedToActOnBehalfOfOtherIdentity`, made easier by a non-zero `ms-DS-MachineAccountQuota`, which lets any authenticated user create the computer account it needs.
 - Kerberos attack surface: user accounts with SPNs (Kerberoastable), especially privileged ones; accounts with `DoNotRequirePreAuth` (AS-REP roastable); RC4 allowed through `msDS-SupportedEncryptionTypes`; `krbtgt` password age; service accounts that should be gMSAs.
 - Replication rights: principals other than domain controllers holding `Replicating Directory Changes` and `Replicating Directory Changes All` (DCSync); dangerous ACEs on the domain root, AdminSDHolder and privileged groups (`GenericAll`, `WriteDacl`, `WriteOwner`, `GenericWrite`).
 - Protocol hardening: LDAP signing (`LDAPServerIntegrity`) and channel binding (`LdapEnforceChannelBinding`), SMB signing, `LmCompatibilityLevel` below 5, NTLM restrictions, SMBv1, trusts with SID filtering off.
-- Certificate Services: templates that allow the enrollee to supply the subject name with client authentication (ESC1) and the other ESC misconfigurations that `certipy find` or PSPKIAudit report.
+- Certificate Services, from a template export or `certipy find` output: ESC1 needs a template that lets the enrollee supply the subject name, has an authentication EKU, grants enrolment to low-privileged principals and requires no manager approval or authorised signature; also ESC2 and ESC3 (any-purpose and enrolment-agent EKUs), ESC4 (write ACLs on templates), ESC6 (`EDITF_ATTRIBUTESUBJECTALTNAME2` on the CA), ESC7 (CA officer rights) and ESC8 (HTTP web enrolment open to NTLM relay). A template missing one of the ESC1 conditions is not exploitable as ESC1.
 - GPO and SYSVOL: `cpassword` in SYSVOL Group Policy Preferences, write access to GPOs or SYSVOL for non-administrators, Restricted Groups and local administrator enforcement, LAPS deployed, Protected Users and authentication policy silos used for privileged accounts, tiering between administrative tiers.
 - Order the remediation by dependency: quick wins first (remove stale privileged members, rotate `krbtgt` twice, disable RC4 and unconstrained delegation), then structural changes (tiering, gMSA migration, ADCS template fixes).
 

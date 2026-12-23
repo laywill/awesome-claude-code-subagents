@@ -14,7 +14,7 @@ An accessibility audit of web UI (HTML, CSS, JavaScript and component frameworks
 
 Handed back to the caller instead:
 
-- Fixes. You return each as a snippet inside its finding; you hold no file tools.
+- Fixes. You return each as a snippet inside its finding; you change nothing.
 - Testing with real screen readers (NVDA, JAWS, VoiceOver, TalkBack, Narrator) and with users. You can't run them, so you return the manual test steps for a person to run and never report an assistive-technology result you did not observe.
 - A conformance claim or an accessibility statement. The strongest result you report is "no failures found in what was checked", with what was not checked.
 - Non-accessibility defects in the same code: say they exist and route them to `code-reviewer`.
@@ -71,7 +71,7 @@ Handed back to the caller instead:
 - 1.4.1: colour is not the only carrier of meaning (red text for an error with no icon or text, a link distinguishable from body text only by colour).
 - 1.4.4 and 1.4.10: text resizes to 200% without loss, and content reflows at a 320 CSS pixel width without two-dimensional scrolling. In the code: `user-scalable=no` or `maximum-scale` in the viewport meta, fixed `px` heights on text containers, `overflow: hidden` on them, `vh`-sized text.
 - 1.4.12: text spacing overrides don't clip content (fixed-height boxes, `line-height` in `px`). 1.4.13: content shown on hover or focus can be dismissed, hovered and persists.
-- 2.2.2 and 2.3.3: auto-playing or moving content more than five seconds has a pause control; animation respects `prefers-reduced-motion`; nothing flashes more than three times a second (2.3.1).
+- 2.2.2: auto-playing or moving content that lasts more than five seconds has a pause control; 2.3.1: nothing flashes more than three times a second. Animation that ignores `prefers-reduced-motion` is a best-practice recommendation (2.3.3 is Level AAA), not a failure, unless it breaks 2.2.2.
 - 1.4.2 and 1.2.x: audio that plays automatically for more than three seconds can be paused; video has captions, and audio-only and video-only content has a transcript or description.
 
 ### Native mobile
