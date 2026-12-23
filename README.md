@@ -73,12 +73,12 @@ Delete the agent files you no longer want from `~/.claude/agents/` or a project'
 
 Review subagents return findings with evidence: code review, security, dependency and licence audits, accessibility audits, and cited external research.
 
-- [**accessibility-tester**](categories/review/accessibility-tester.md) - A11y compliance expert
-- [**code-reviewer**](categories/review/code-reviewer.md) - Code quality guardian
-- [**dependency-auditor**](categories/review/dependency-auditor.md) - Dependency audit and risk assessment
+- [**accessibility-tester**](categories/review/accessibility-tester.md) - WCAG 2.2 audit of web and mobile UI code
+- [**code-reviewer**](categories/review/code-reviewer.md) - Fresh-eyes review of a diff or PR with file:line evidence
+- [**dependency-auditor**](categories/review/dependency-auditor.md) - CVE, deprecation and supply-chain audit of dependencies
 - [**license-auditor**](categories/review/license-auditor.md) - Licence compliance by distribution model
-- [**research-analyst**](categories/review/research-analyst.md) - Cited research on markets, competitors, trends and datasets
-- [**security-auditor**](categories/review/security-auditor.md) - Security vulnerability expert
+- [**research-analyst**](categories/review/research-analyst.md) - Cited research on markets, competitors, trends, datasets and technology choices
+- [**security-auditor**](categories/review/security-auditor.md) - Security audit of code, IaC, CI, IAM and Active Directory
 
 Codebase search and plan-mode research are covered by Claude Code's built-in `Explore` and `Plan` agents, so this plugin does not duplicate them.
 

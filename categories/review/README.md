@@ -25,19 +25,19 @@ Searching and mapping a codebase is not on this list. Claude Code's built-in `Ex
 
 ### [**accessibility-tester**](accessibility-tester.md) — Audit UI code for WCAG compliance
 
-Reviews UI components, HTML, and CSS for accessibility violations and WCAG 2.1/2.2 compliance. Identifies missing ARIA attributes, colour contrast failures, keyboard navigation issues, and screen reader compatibility problems.
+Audits web and native mobile UI code against WCAG 2.2 AA. Runs axe, pa11y or Lighthouse where installed, then reads the code for what scanners can't decide: ARIA misuse, keyboard and focus handling, contrast computed from the CSS, forms, dialogs and live regions. Each failure is tied to a success criterion and a `file:line`, and checks that need a screen reader are returned as manual test steps.
 
 **Use when:** Before shipping UI changes, during accessibility audits, or when you need to understand your a11y posture.
 
 ### [**code-reviewer**](code-reviewer.md) — Review PRs and diffs for quality
 
-Provides comprehensive code review feedback covering correctness, style, maintainability, naming conventions, design patterns, and potential bugs. Mimics a senior engineer's PR review.
+Reviews a diff, PR or set of files from a fresh context, reading around the change and tracing its callers. Covers correctness and failure modes, missing or hollow tests, API and compatibility breaks, performance with a stated mechanism, and, for changes that cross module boundaries, design: dependency direction, data ownership and reversibility. It proposes fixes but edits nothing.
 
-**Use when:** You want a thorough code review before merging a PR, or need feedback on a code change without a human reviewer available.
+**Use when:** You want a thorough review before merging a PR, or feedback on a change without a human reviewer available.
 
 ### [**dependency-auditor**](dependency-auditor.md) — Audit dependencies for security and supply-chain risk
 
-Scans project dependencies for known CVEs, deprecated packages, and supply-chain risks. Produces a prioritised list of issues with remediation recommendations.
+Runs the ecosystem's vulnerability scanner against the lockfiles, then checks whether each advisory is reachable and exploited, which packages are deprecated, yanked or abandoned, and where supply-chain risk sits: typosquatting, dependency confusion, lockfile integrity, install scripts. Also reports unused and duplicate packages, and returns an ordered upgrade plan for `dependency-upgrader` or the caller.
 
 **Use when:** Before a release, after a `npm audit` / `pip-audit` alert, or as part of regular security hygiene.
 
@@ -49,13 +49,13 @@ Works out what the project's distribution model (SaaS, shipped binary, container
 
 ### [**research-analyst**](research-analyst.md) — Conduct structured research
 
-Conducts systematic research, from targeted fact-finding to deep investigations: plans the search, goes to primary sources, triangulates findings, and produces reports with citations and recommendations.
+Conducts systematic research, from targeted fact-finding to deep investigations: plans the search, goes to primary sources, triangulates findings, and produces reports with citations and recommendations. Also evaluates candidate technologies and frameworks against your requirements in a weighted matrix with a sensitivity check.
 
 **Use when:** You need a deep investigation into a specific topic with well-organised findings and clear recommendations.
 
 ### [**security-auditor**](security-auditor.md) — Identify security vulnerabilities
 
-Reviews code for security vulnerabilities including OWASP Top 10, injection attacks, authentication issues, secrets in code, and insecure cryptography. Produces findings with severity ratings and remediation guidance.
+Traces attacker-controlled input to its sinks and reviews authentication and authorisation per endpoint, then secrets, infrastructure as code, CI workflows, IAM and RBAC policies for escalation paths, and Active Directory exports. Runs semgrep, gitleaks and checkov where installed and, when a framework is named, maps controls to evidence. Findings carry severity, confidence and a fix; it runs no active tests.
 
 **Use when:** Before shipping security-sensitive features, during security reviews, or as part of a shift-left security practice.
 
@@ -63,16 +63,17 @@ Reviews code for security vulnerabilities including OWASP Top 10, injection atta
 
 | Task | Subagent | Notes |
 | ---- | -------- | ----- |
-| Pre-merge code review | **code-reviewer** | Covers correctness, style, patterns, and maintainability |
-| Find security vulnerabilities | **security-auditor** | OWASP Top 10, injection, auth issues |
-| Check package CVEs | **dependency-auditor** | Supply-chain risk, deprecated deps |
+| Pre-merge code review | **code-reviewer** | Correctness, tests, compatibility, performance, design |
+| Find security vulnerabilities | **security-auditor** | Injection, authz, secrets, IaC, CI, IAM, Active Directory |
+| Check package CVEs | **dependency-auditor** | Reachable advisories, deprecated deps, supply-chain risk |
 | Check licence compliance | **license-auditor** | Obligations by distribution model, NOTICE, copyleft, SBOM |
-| Audit WCAG/a11y compliance | **accessibility-tester** | WCAG 2.1/2.2, ARIA, colour contrast |
+| Audit WCAG/a11y compliance | **accessibility-tester** | WCAG 2.2 AA, ARIA, keyboard, colour contrast |
 | Understand a new codebase before integrating or refactoring | built-in **Explore** | Ships with Claude Code; not part of this plugin |
 | Map competitors and market positioning | **research-analyst** | Competitor set including substitutes, feature and pricing benchmarks |
 | Find suitable datasets for a data project | **research-analyst** | Provenance, licence and fitness-for-use; it does not run the analysis itself |
 | Understand market size and opportunity | **research-analyst** | TAM/SAM/SOM sized top-down and bottom-up, segmentation |
 | Find specific facts, documents or sources | **research-analyst** | Targeted search with sources cited; for code search use built-in Explore |
+| Choose between frameworks, libraries or tools | **research-analyst** | Weighted matrix against your requirements, sensitivity check, cited evidence |
 | Track emerging technologies or market shifts | **research-analyst** | Separates signals from trends; scenarios with leading indicators |
 
 ## Getting Started
