@@ -1,0 +1,1472 @@
+{
+  "_comment": "Hand-reviewed overlay for scripts/gen_migration_map.py, keyed by agent name at the old ref. Every agent removed between the two refs needs an entry. fate: merged (to names the catalog agent that absorbed it) or deleted (to is null, or a Claude Code built-in such as Explore). via: agents it passed through that are gone too. prs: the PRs that removed or merged it. reason: one line, taken from decision record 0002 or the named PR, never invented.",
+  "ad-security-reviewer": {
+    "fate": "merged",
+    "prs": [
+      400
+    ],
+    "reason": "Short read-only audit list (DCSync, Kerberoasting, delegation); belongs as an AD section in the single security auditor.",
+    "to": "security-auditor"
+  },
+  "adr-author": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Writing an ADR in the caller's repo needs the caller's context, not isolation; Nygard/MADR template and lifecycle make a good skill.",
+    "to": null
+  },
+  "ai-engineer": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Opus persona with keyword lists; no method; overlaps ml-engineer and llm-architect.",
+    "to": null
+  },
+  "alert-configurator": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Burn-rate and alert-fatigue guidance is SRE-workbook default; alert audit then promtool/amtool validation fits a skill.",
+    "to": null
+  },
+  "angular-architect": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Persona plus Angular keyword lists and invented targets (<3s load, >85% coverage); main session writes Angular without it.",
+    "to": null
+  },
+  "api-client-generator": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Codegen tool list is model knowledge; validate spec, generate to temp dir, diff, type-check is a reusable procedure.",
+    "to": null
+  },
+  "api-designer": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Keyword list of REST/GraphQL topics the model already knows; generic safeguards; no checkable criteria or boundary need.",
+    "to": null
+  },
+  "api-documenter": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Generic API documentation checklist; writes files the main loop writes equally well.",
+    "to": null
+  },
+  "architect-reviewer": {
+    "fate": "merged",
+    "prs": [
+      400
+    ],
+    "reason": "Generic pattern checklist; macro-level design review is a scope of the fresh-eyes reviewer, not a separate agent.",
+    "to": "code-reviewer"
+  },
+  "artifact-publisher": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Registry, signing and retention knowledge is model-default; the cosign/provenance/lifecycle-rule sequence is a reusable procedure, not an agent job.",
+    "to": null
+  },
+  "azure-infra-engineer": {
+    "fate": "merged",
+    "prs": [
+      400
+    ],
+    "reason": "Thin body; Bicep what-if before deploy is the same plan-then-apply live job as terraform-engineer.",
+    "to": "terraform-engineer"
+  },
+  "backend-developer": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Generic backend role persona; it is what the main session already does with the same tools.",
+    "to": null
+  },
+  "blockchain-developer": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Persona lists; chain-ID check, immutability and pre-deploy Slither/proxy review are a solid skill rather than an agent.",
+    "to": null
+  },
+  "blue-green-switcher": {
+    "fate": "merged",
+    "prs": [
+      400
+    ],
+    "reason": "Slot switch with drain, smoke test and instant revert is one strategy of the production deploy job.",
+    "to": "deployer"
+  },
+  "bug-fixer": {
+    "fate": "merged",
+    "prs": [
+      400
+    ],
+    "reason": "Its reproduce-first, failing-regression-test-before-fix method is the best body for the debugger keeper; same job.",
+    "to": "debugger"
+  },
+  "build-engineer": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Keyword lists and invented targets (cache hit >90%); no method; overlaps build-optimizer in 17.",
+    "to": null
+  },
+  "build-optimizer": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Generic caching and parallelism advice; the measure-baseline-then-change-one-thing loop suits a skill, and the work needs no boundary.",
+    "to": null
+  },
+  "business-analyst": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Generic BA checklist; requirements elicitation needs stakeholders a subagent cannot reach.",
+    "to": null
+  },
+  "canary-release-controller": {
+    "fate": "merged",
+    "prs": [
+      400
+    ],
+    "reason": "Metrics-gated canary steps (Flagger/Argo analysis) are the best deploy content; fold into deployer and keep the gate procedure.",
+    "to": "deployer"
+  },
+  "certificate-manager": {
+    "fate": "merged",
+    "prs": [
+      400
+    ],
+    "reason": "Certificate renewal is the same issue-deploy-verify-revoke rotation job; ACME and cert-manager specifics fold into secret-rotator.",
+    "to": "secret-rotator"
+  },
+  "chaos-engineer": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Persona plus generic checklists and invented thresholds; no experiment procedure or tooling a built-in would not already apply.",
+    "to": null
+  },
+  "cli-developer": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "CLI design checklist with invented startup/memory targets; no non-default method or boundary.",
+    "to": null
+  },
+  "cloud-architect": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Persona with invented targets (99.99%, >30% savings); multi-cloud design checklists are model-default and opus is unjustified.",
+    "to": null
+  },
+  "cloudformation-builder": {
+    "fate": "merged",
+    "prs": [
+      400
+    ],
+    "reason": "Changeset review flagging Replacement=True on stateful resources is the strongest content; belongs in one IaC plan/apply agent.",
+    "to": "terraform-engineer"
+  },
+  "codebase-explorer": {
+    "fate": "deleted",
+    "prs": [
+      356
+    ],
+    "reason": "Duplicated Claude Code's built-in Explore agent; codebase search goes to the built-in.",
+    "to": "Explore"
+  },
+  "competitive-analyst": {
+    "fate": "merged",
+    "prs": [
+      356
+    ],
+    "reason": "Folded into research-analyst as a competitive analysis section.",
+    "to": "research-analyst"
+  },
+  "complexity-analyzer": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Claims to compute cyclomatic, Halstead and LCOM with only Read/Grep/Glob, so numbers would be invented; threshold table is reusable.",
+    "to": null
+  },
+  "compliance-auditor": {
+    "fate": "merged",
+    "prs": [
+      400
+    ],
+    "reason": "Generic framework list (GDPR, SOC 2, ISO); control-mapping against code and config is one section of a security audit.",
+    "to": "security-auditor"
+  },
+  "content-marketer": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Marketing persona with invented engagement targets; nothing a frontier model lacks.",
+    "to": null
+  },
+  "cors-policy-manager": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Header audit across origin, CDN and gateway with curl, CSP report-only first, is a good skill; no agent boundary needed.",
+    "to": null
+  },
+  "cpp-pro": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Lists of C++20 features and sanitizers a frontier model already applies; code writing in the caller's place, no boundary.",
+    "to": null
+  },
+  "csharp-developer": {
+    "fate": "deleted",
+    "prs": [
+      374,
+      400
+    ],
+    "reason": "Merged into dotnet-expert (#374), which record 0002 then deleted (#400): real non-default .NET Framework knowledge (C# 7.3 limits, packages.config, binding redirects) but it is code writing with no boundary; load as a skill.",
+    "to": null,
+    "via": [
+      "dotnet-expert"
+    ]
+  },
+  "customer-success-manager": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "CRM and churn persona with invented NPS targets; no repository work or boundary reason.",
+    "to": null
+  },
+  "dashboard-builder": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Golden-signals dashboard authoring is model knowledge; no live risk or boundary worth an agent.",
+    "to": null
+  },
+  "data-analyst": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "BI keyword lists; no analysis procedure or boundary.",
+    "to": null
+  },
+  "data-anonymizer": {
+    "fate": "merged",
+    "prs": [
+      400
+    ],
+    "reason": "Destructive PII transformation with data-owner gate and clone-first is the same privacy data-ops job as retention enforcement.",
+    "to": "retention-policy-enforcer"
+  },
+  "data-engineer": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Technology name dump with invented SLAs; no pipeline method or boundary.",
+    "to": null
+  },
+  "data-flow-designer": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Thirty-line keyword dump on pipelines and lineage; main loop with the same tools does this equally well.",
+    "to": null
+  },
+  "data-researcher": {
+    "fate": "merged",
+    "prs": [
+      356
+    ],
+    "reason": "Dataset finding and vetting folded into research-analyst as a dataset sourcing section.",
+    "to": "research-analyst"
+  },
+  "data-scientist": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Statistics and ML keyword lists; model defaults, no checkable method.",
+    "to": null
+  },
+  "data-validator": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Zod/Pydantic/CHECK constraint guidance is model-default; writing validators belongs in the main loop.",
+    "to": null
+  },
+  "database-administrator": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "DBA persona with invented RTO/RPO; tuning duplicates category 14, backups duplicate backup-restore-manager.",
+    "to": null
+  },
+  "database-optimizer": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Generic tuning keywords with invented targets and retired gate content; overlaps postgres-pro, sql-pro and database-administrator.",
+    "to": null
+  },
+  "dependency-manager": {
+    "fate": "merged",
+    "prs": [
+      400
+    ],
+    "reason": "Generic audit-and-update lists; the audit half belongs to dependency-auditor, the update half to dependency-upgrader.",
+    "to": "dependency-auditor"
+  },
+  "deployment-engineer": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "CI/CD pipeline persona with invented DORA targets on haiku; duplicates pipeline work and deployer.",
+    "to": null
+  },
+  "devops-engineer": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Role persona spanning IaC, CI, k8s and culture; duplicates terraform-engineer, kubernetes-specialist and pipeline work.",
+    "to": null
+  },
+  "devops-incident-responder": {
+    "fate": "merged",
+    "prs": [
+      400
+    ],
+    "reason": "Same live incident job; its containment-first, least-invasive-first remediation ladder should move into incident-responder.",
+    "to": "incident-responder"
+  },
+  "django-developer": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Django feature keyword lists and generic checklist; nothing beyond model defaults and no reason to leave the main session.",
+    "to": null
+  },
+  "docker-composer": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Dockerfile best practices and hadolint are model-default; container authoring needs no boundary.",
+    "to": null
+  },
+  "documentation-engineer": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Docs-site keyword list with invented targets; no method or boundary reason.",
+    "to": null
+  },
+  "dotnet-core-expert": {
+    "fate": "deleted",
+    "prs": [
+      374,
+      400
+    ],
+    "reason": "Merged into dotnet-expert (#374), which record 0002 then deleted (#400): real non-default .NET Framework knowledge (C# 7.3 limits, packages.config, binding redirects) but it is code writing with no boundary; load as a skill.",
+    "to": null,
+    "via": [
+      "dotnet-expert"
+    ]
+  },
+  "dotnet-framework-4.8-expert": {
+    "fate": "merged",
+    "prs": [
+      369,
+      374,
+      400
+    ],
+    "reason": "Replaced by dotnet-modernizer, scoped to migrating .NET Framework to modern .NET (#369); Framework maintenance moved to dotnet-expert (#374), which record 0002 deleted (#400), so only the migration half has a successor.",
+    "to": "dotnet-modernizer",
+    "via": [
+      "dotnet-expert"
+    ]
+  },
+  "dx-optimizer": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Generic DX keyword lists with invented targets (HMR <100ms); no checkable method.",
+    "to": null
+  },
+  "e2e-test-writer": {
+    "fate": "merged",
+    "prs": [
+      400
+    ],
+    "reason": "Same write-tests-then-run job; keep its run-three-times flakiness check and Playwright/Cypress specifics as a section of the merged test writer.",
+    "to": "coverage-gap-filler"
+  },
+  "effort-estimator": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Overlaps Plan; three-point/PERT estimation and anti-pattern list are a reusable procedure, not an agent boundary.",
+    "to": null
+  },
+  "electron-pro": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "contextIsolation/nodeIntegration checklist is standard Electron guidance in model defaults; code writer, no boundary.",
+    "to": null
+  },
+  "elixir-expert": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "OTP/Phoenix keyword inventory with no checkable method; writes code the main session should write.",
+    "to": null
+  },
+  "embedded-systems": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Capability lists are model knowledge; verify device ID and image checksum and back up firmware before flashing is a skill.",
+    "to": null
+  },
+  "environment-configurator": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Editing .env.example and pipeline variable references is routine file editing any general-purpose agent does unprompted.",
+    "to": null
+  },
+  "error-detective": {
+    "fate": "merged",
+    "prs": [
+      400
+    ],
+    "reason": "Generic keyword lists on cross-service error correlation; log-analyzer covers the same job with a real method.",
+    "to": "log-analyzer"
+  },
+  "feasibility-assessor": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Generic go/no-go checklist with no method beyond what Plan or research-analyst already apply; nothing checkable.",
+    "to": null
+  },
+  "feature-flag-manager": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Stale-flag audit (grep keys, zero evaluations, remove code before archiving) is a reusable procedure; platform toggling needs no agent.",
+    "to": null
+  },
+  "fintech-engineer": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Invented 100% accuracy targets; decimal money types, IBAN/ABA checksums and idempotency keys suit a domain skill.",
+    "to": null
+  },
+  "flutter-expert": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Flutter keyword lists and invented 60fps/80% targets; duplicates mobile roles and adds no boundary.",
+    "to": null
+  },
+  "framework-upgrader": {
+    "fate": "merged",
+    "prs": [
+      400
+    ],
+    "reason": "Read-migration-guide-then-step upgrade is the same loop as dependency-upgrader's major-version path; no framework-specific knowledge.",
+    "to": "dependency-upgrader"
+  },
+  "frontend-developer": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Pure role persona with no domain method; duplicates React/Vue/Angular agents and 12-frontend-and-ui.",
+    "to": null
+  },
+  "fsharp-specialist": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Generic functional-programming vocabulary (DUs, railway errors) the model knows; code-writing persona with no boundary.",
+    "to": null
+  },
+  "fullstack-developer": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Describes the main session's own job across layers; no method or boundary.",
+    "to": null
+  },
+  "game-developer": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Broad game-dev topic list with invented metrics (crash <0.1%); no procedure or boundary.",
+    "to": null
+  },
+  "git-workflow-manager": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Branching-strategy keyword lists; the model knows Git Flow and trunk-based development.",
+    "to": null
+  },
+  "golang-pro": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Restates Effective Go idioms and pprof/race-detector basics already in model defaults; no boundary reason.",
+    "to": null
+  },
+  "graphql-architect": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Persona plus federation keywords and invented thresholds; writes code in the caller's context so gains nothing from isolation.",
+    "to": null
+  },
+  "haskell-expert": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Type-system and monad keyword lists with no procedure; code writing in the main session's place.",
+    "to": null
+  },
+  "helm-chart-builder": {
+    "fate": "merged",
+    "prs": [
+      400
+    ],
+    "reason": "helm lint, template, diff before upgrade is cluster change discipline; fold into the single Kubernetes live-ops agent.",
+    "to": "kubernetes-specialist"
+  },
+  "i18n-extractor": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Bulk string extraction with key-naming and plural rules is a solid procedure but a skill, not a separate context.",
+    "to": null
+  },
+  "iam-policy-author": {
+    "fate": "merged",
+    "prs": [
+      400
+    ],
+    "reason": "Escalation-path detection (iam:PassRole combos) and policy simulator checks are audit method; authoring itself is IaC work.",
+    "to": "security-auditor"
+  },
+  "integration-test-writer": {
+    "fate": "merged",
+    "prs": [
+      400
+    ],
+    "reason": "Generic integration test advice duplicating the test-writer keeper; testcontainers/WireMock notes fold in as one section.",
+    "to": "coverage-gap-filler"
+  },
+  "iot-engineer": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Generic IoT architecture lists with invented targets; no method or boundary.",
+    "to": null
+  },
+  "java-architect": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Enterprise Java/Spring buzzword list overlapping spring-boot-engineer; no method, no boundary.",
+    "to": null
+  },
+  "javascript-pro": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "ES2023/Node feature inventory the model already knows; generic code-writer persona.",
+    "to": null
+  },
+  "kotlin-specialist": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Coroutines/KMP/Compose keyword lists with invented coverage targets; no boundary.",
+    "to": null
+  },
+  "language-modernizer": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Lists var-to-const, f-strings, records; idioms any frontier model applies unprompted, no boundary needed.",
+    "to": null
+  },
+  "laravel-specialist": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Laravel ecosystem keyword list plus retired rollback-service prose; no non-default method.",
+    "to": null
+  },
+  "legacy-modernizer": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Persona and keyword lists (strangler fig, facade) with invented thresholds; no checkable method.",
+    "to": null
+  },
+  "legal-advisor": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Generic legal topics with drafting role a model should not own; code-relevant licence work lives in license-auditor.",
+    "to": null
+  },
+  "llm-architect": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "LLM serving/RAG keyword lists with invented latency targets; no method.",
+    "to": null
+  },
+  "lockfile-resolver": {
+    "fate": "merged",
+    "prs": [
+      400
+    ],
+    "reason": "Regenerate-not-hand-merge and second-install idempotency check are a section of the upgrader, not a separate agent.",
+    "to": "dependency-upgrader"
+  },
+  "log-pipeline-manager": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Fluent Bit, ELK and Loki config knowledge is model-default; single-service-first rollout is generic.",
+    "to": null
+  },
+  "lua-specialist": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Roblox/LOVE/Defold topic lists without concrete procedure; code writing with no boundary.",
+    "to": null
+  },
+  "m365-admin": {
+    "fate": "merged",
+    "prs": [
+      400
+    ],
+    "reason": "Thin M365 checklist; capture-state-then-change Graph/EXO admin is the same Microsoft live-admin job as windows-infra-admin.",
+    "to": "windows-infra-admin"
+  },
+  "machine-learning-engineer": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Serving keyword lists; duplicate of ml-engineer, which is also generic.",
+    "to": null
+  },
+  "market-researcher": {
+    "fate": "merged",
+    "prs": [
+      356
+    ],
+    "reason": "Folded into research-analyst as a market sizing and segmentation section.",
+    "to": "research-analyst"
+  },
+  "mcp-developer": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Generic MCP/JSON-RPC topic list without current spec detail; main session builds MCP servers.",
+    "to": null
+  },
+  "message-queue-configurator": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Broker feature catalogue (Kafka, RabbitMQ, SQS) is generic; nothing a general-purpose agent with Bash would not already apply.",
+    "to": null
+  },
+  "microservices-architect": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Generic cloud-native checklist with invented resource ranges; design work the main loop or Plan already does.",
+    "to": null
+  },
+  "migration-planner": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Phased-plan checklist is what Plan already produces; retired JSON progress output.",
+    "to": null
+  },
+  "ml-engineer": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "ML lifecycle keyword lists with invented targets; no method or boundary.",
+    "to": null
+  },
+  "mlops-engineer": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Generic platform lists plus embedded code and retired emergency-stop/blast-radius content; no method.",
+    "to": null
+  },
+  "mobile-app-developer": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Mobile topic list with invented targets; duplicates mobile-developer, flutter-expert and swift-expert.",
+    "to": null
+  },
+  "mobile-developer": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "React Native keyword list with invented battery/FPS numbers; duplicates mobile-app-developer.",
+    "to": null
+  },
+  "monorepo-manager": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Workspace config reference (turbo/nx/pnpm) is knowledge, not method; no boundary.",
+    "to": null
+  },
+  "network-engineer": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Generic topology and protocol lists with invented SLAs; cloud network changes belong to the IaC agent.",
+    "to": null
+  },
+  "nextjs-developer": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "App Router keyword list and invented Web Vitals scores; main session handles Next.js work.",
+    "to": null
+  },
+  "nlp-engineer": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "NLP task keyword lists with invented F1 targets; no method.",
+    "to": null
+  },
+  "ocaml-specialist": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "OCaml/dune topic lists with duplicated sections and no checkable method; no boundary.",
+    "to": null
+  },
+  "orm-model-builder": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "ORM syntax per framework is model knowledge; no boundary needed for generating models.",
+    "to": null
+  },
+  "package-publisher": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Its merge target artifact-publisher is deleted; publishing to a registry is a release step the caller runs with the project's own tooling.",
+    "to": null
+  },
+  "pattern-migrator": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Catalogue-all-instances, order by dependency, migrate in batches is a good reusable codemod procedure, not an agent.",
+    "to": null
+  },
+  "payment-integration": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Duplicates fintech-engineer and third-party-integrator; test-key vs live-key check is a one-line rule.",
+    "to": null
+  },
+  "penetration-tester": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Body is bullet lists of attack categories with no method; active exploitation needs rules of engagement the file never defines.",
+    "to": null
+  },
+  "performance-engineer": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Generic profiling and load-test keywords with invented parameter ranges; no method a model lacks.",
+    "to": null
+  },
+  "php-pro": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "PHP 8.3 feature list and PHPStan/PSR checklist the model applies unprompted; overlaps laravel-specialist.",
+    "to": null
+  },
+  "pipeline-builder": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Platform syntax lists for GitHub Actions, GitLab and Jenkins restate model knowledge; writing YAML needs no context isolation or tool limit.",
+    "to": null
+  },
+  "platform-engineer": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "IDP and Backstage persona with invented adoption metrics; no checkable method, opus unjustified.",
+    "to": null
+  },
+  "postgres-pro": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Postgres feature list with invented targets; overlaps database-administrator and sql-pro; no method.",
+    "to": null
+  },
+  "powershell-5.1-expert": {
+    "fate": "deleted",
+    "prs": [
+      369,
+      400
+    ],
+    "reason": "Merged into powershell-expert (#369), which record 0002 then deleted (#400): real Desktop-vs-Core edition and encoding knowledge, but it writes code in the caller's place; better loaded as a skill.",
+    "to": null,
+    "via": [
+      "powershell-expert"
+    ]
+  },
+  "powershell-7-expert": {
+    "fate": "deleted",
+    "prs": [
+      369,
+      400
+    ],
+    "reason": "Merged into powershell-expert (#369), which record 0002 then deleted (#400): real Desktop-vs-Core edition and encoding knowledge, but it writes code in the caller's place; better loaded as a skill.",
+    "to": null,
+    "via": [
+      "powershell-expert"
+    ]
+  },
+  "powershell-module-architect": {
+    "fate": "deleted",
+    "prs": [
+      369,
+      400
+    ],
+    "reason": "Merged into powershell-expert (#369), which record 0002 then deleted (#400): real Desktop-vs-Core edition and encoding knowledge, but it writes code in the caller's place; better loaded as a skill.",
+    "to": null,
+    "via": [
+      "powershell-expert"
+    ]
+  },
+  "powershell-security-hardening": {
+    "fate": "merged",
+    "prs": [
+      400
+    ],
+    "reason": "JEA, logging and WinRM hardening are Windows host changes with the same backup-first discipline as windows-infra-admin.",
+    "to": "windows-infra-admin"
+  },
+  "powershell-ui-architect": {
+    "fate": "deleted",
+    "prs": [
+      369,
+      400
+    ],
+    "reason": "Merged into powershell-expert (#369), which record 0002 then deleted (#400): real Desktop-vs-Core edition and encoding knowledge, but it writes code in the caller's place; better loaded as a skill.",
+    "to": null,
+    "via": [
+      "powershell-expert"
+    ]
+  },
+  "product-manager": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Persona with invented satisfaction metrics; product strategy needs no tool limit or isolation.",
+    "to": null
+  },
+  "prompt-engineer": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Generic prompt-pattern lists with invented accuracy targets; no evaluation procedure.",
+    "to": null
+  },
+  "python-pro": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Generic Python tech-stack list with invented 90% coverage target; nothing beyond defaults.",
+    "to": null
+  },
+  "qa-expert": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "QA strategy checklist with invented coverage targets; overlaps category 09 test agents and Plan.",
+    "to": null
+  },
+  "quant-analyst": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Keyword list of pricing and backtesting topics the model knows; generic safeguards; no method beyond defaults.",
+    "to": null
+  },
+  "r-specialist": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Tidyverse/Shiny topic lists; no procedure or boundary beyond the main session.",
+    "to": null
+  },
+  "rails-expert": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Rails keyword list with inconsistent versions (8.1 vs 7.x) and invented 95% coverage; no boundary.",
+    "to": null
+  },
+  "react-specialist": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Bulleted React vocabulary with invented scores; duplicates frontend roles and 12-frontend-and-ui.",
+    "to": null
+  },
+  "readme-generator": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "README section template and discovery list are a procedure, not an agent; needs no context isolation.",
+    "to": null
+  },
+  "refactoring-specialist": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Fowler catalogue names and generic safety advice; the model already knows them and needs no separate context.",
+    "to": null
+  },
+  "release-planner": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Plan-shaped output; staged rollout and per-stage go/no-go criteria could be a release-planning skill.",
+    "to": null
+  },
+  "replication-configurator": {
+    "fate": "merged",
+    "prs": [
+      400
+    ],
+    "reason": "Replication and failover topology changes are HA/DR operations; one replica at a time with lag checks folds into the DR agent.",
+    "to": "backup-restore-manager"
+  },
+  "responsive-adapter": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Mobile-first, clamp(), container queries and 44px targets are model defaults; no boundary.",
+    "to": null
+  },
+  "risk-assessor": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Likelihood/impact register duplicates feasibility work and Plan; a scoring grid the model applies unprompted.",
+    "to": null
+  },
+  "risk-manager": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Enterprise risk framework keywords (Basel, COSO) with no procedure; no boundary reason.",
+    "to": null
+  },
+  "rollback-manager": {
+    "fate": "merged",
+    "prs": [
+      400
+    ],
+    "reason": "Rollback is the inverse of deploy; layer order traffic, app, DB, config and pinning last-good belong in deployer.",
+    "to": "deployer"
+  },
+  "runbook-writer": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Runbook structure (diagnose before remediate, expected output, escalation) is a reusable template best as a skill.",
+    "to": null
+  },
+  "rust-engineer": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Ownership/clippy/Miri checklist already default for a frontier model; code-writing persona.",
+    "to": null
+  },
+  "sales-engineer": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Pre-sales persona with invented conversion rates; nothing tied to a codebase.",
+    "to": null
+  },
+  "scaling-manager": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "HPA/ASG/VMSS settings are model knowledge with invented limits; capacity work needs no dedicated agent.",
+    "to": null
+  },
+  "schema-designer": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Normalisation and indexing keywords any model knows; overlaps data-layer agents; no boundary reason.",
+    "to": null
+  },
+  "schema-migrator": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Migration safety review (CONCURRENTLY, NOT VALID then VALIDATE, expand/contract, lock duration) is a strong skill; authoring needs no isolation.",
+    "to": null
+  },
+  "scrum-master": {
+    "fate": "merged",
+    "prs": [
+      400
+    ],
+    "reason": "Ceremony facilitation persona; nothing it can do from a repository with these tools.",
+    "to": "project-manager"
+  },
+  "sdk-wrapper-builder": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Adapter-plus-in-memory-double pattern is textbook; interface-first wrapper procedure fits a skill, no agent boundary needed.",
+    "to": null
+  },
+  "search-specialist": {
+    "fate": "merged",
+    "prs": [
+      356
+    ],
+    "reason": "Search method folded into research-analyst as a search strategy section; code search is left to the built-in Explore.",
+    "to": "research-analyst"
+  },
+  "security-engineer": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "DevSecOps persona with invented targets; duplicates security-auditor and secret-rotator; opus unjustified for generic content.",
+    "to": null
+  },
+  "seed-data-generator": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Topological FK insert order, idempotent upsert and production guard make a good skill; merge with test-fixture-generator content.",
+    "to": null
+  },
+  "seo-specialist": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Generic SEO audit list; technical checks overlap accessibility/frontend work and need no agent boundary.",
+    "to": null
+  },
+  "sla-monitor": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Overlaps alert-configurator; error-budget and multi-window burn-rate calculation with report template suits a skill.",
+    "to": null
+  },
+  "slack-expert": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Slack API knowledge the model has; best practices fit a skill or docs lookup; overlaps third-party-integrator.",
+    "to": null
+  },
+  "solution-architect": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Single-paragraph architecture keyword list; duplicates Plan for end-to-end design.",
+    "to": null
+  },
+  "spring-boot-engineer": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Spring Boot keyword list duplicating java-architect; no method or boundary.",
+    "to": null
+  },
+  "sql-pro": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Generic SQL tuning topics with invented limits; overlaps 14 database-optimizer and postgres-pro.",
+    "to": null
+  },
+  "sre-engineer": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "SRE persona restating SLO, incident and chaos content held elsewhere; mostly embedded gate and audit code.",
+    "to": null
+  },
+  "stack-trace-interpreter": {
+    "fate": "merged",
+    "prs": [
+      400
+    ],
+    "reason": "Reading a trace and mapping frames to source is step one of debugging; the model does it unprompted.",
+    "to": "debugger"
+  },
+  "style-refactorer": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "CSS methodology summaries and dead-CSS advice; generic and needs no isolation.",
+    "to": null
+  },
+  "swift-expert": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Swift/SwiftUI feature inventory; duplicates mobile roles, no boundary.",
+    "to": null
+  },
+  "system-modeler": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Diagram types listed (C4, sequence, state) that the model produces unprompted in Mermaid; no boundary need.",
+    "to": null
+  },
+  "task-planner": {
+    "fate": "merged",
+    "prs": [
+      400
+    ],
+    "reason": "Epic decomposition with dependency ordering is exactly the built-in Plan agent's job.",
+    "to": "project-manager"
+  },
+  "tech-debt-reducer": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Grep for to-do and fix-me markers and fix them in batches; generic, no domain method or boundary.",
+    "to": null
+  },
+  "technical-writer": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Generic writing checklist with invented readability score; duplicates documentation-engineer and the main loop.",
+    "to": null
+  },
+  "technology-researcher": {
+    "fate": "merged",
+    "prs": [
+      400
+    ],
+    "reason": "Technology comparison is a research question; its ecosystem-health and maturity indicators fold into research-analyst as one section.",
+    "to": "research-analyst"
+  },
+  "test-automator": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Generic framework-building checklist with invented targets (coverage >80%, flaky <1%); overlaps qa-expert and the test-writer keeper.",
+    "to": null
+  },
+  "test-fixture-generator": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Factory/fixture generation needs no agent boundary; FK-ordered, deterministic, PII-free generation is a reusable skill (pair with seed-data-generator).",
+    "to": null
+  },
+  "theme-generator": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Token generation with computed WCAG contrast per pair is a reusable procedure; no agent boundary.",
+    "to": null
+  },
+  "third-party-integrator": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Sandbox-first, env-var credentials and retries are defaults; overlaps sdk-wrapper-builder and webhook-configurator.",
+    "to": null
+  },
+  "tooling-engineer": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Generic CLI/tooling persona; duplicates cli-developer and has no method.",
+    "to": null
+  },
+  "trend-analyst": {
+    "fate": "merged",
+    "prs": [
+      356
+    ],
+    "reason": "Folded into research-analyst as a trend and foresight analysis section.",
+    "to": "research-analyst"
+  },
+  "typescript-pro": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Advanced-type keyword list the model knows; code writing in the main session's place.",
+    "to": null
+  },
+  "ui-component-builder": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "APG pattern, keyboard and axe checklist is useful as a skill; component building belongs in the main loop; review side covered by accessibility-tester.",
+    "to": null
+  },
+  "ui-designer": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Design-process bullet lists with no checkable output; overlaps 12-frontend-and-ui agents.",
+    "to": null
+  },
+  "unit-test-writer": {
+    "fate": "merged",
+    "prs": [
+      400
+    ],
+    "reason": "Writing unit tests is what the coverage keeper does; mocking and edge-case lists are model defaults.",
+    "to": "coverage-gap-filler"
+  },
+  "ux-researcher": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "User research needs participants a subagent cannot reach; checklist is model default knowledge.",
+    "to": null
+  },
+  "vault-configurator": {
+    "fate": "merged",
+    "prs": [
+      400
+    ],
+    "reason": "Secrets-manager engine and policy setup overlaps secret-rotator; scoped test token validation is the useful part.",
+    "to": "secret-rotator"
+  },
+  "vue-expert": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Vue 3/Nuxt keyword list with invented targets; no method beyond defaults.",
+    "to": null
+  },
+  "vulnerability-patcher": {
+    "fate": "merged",
+    "prs": [
+      400
+    ],
+    "reason": "Minimum-fixed-version CVE patching with audit rescan is a mode of the upgrader; keep its transitive-override ladder.",
+    "to": "dependency-upgrader"
+  },
+  "webhook-configurator": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Raw-body HMAC, constant-time compare and delivery-ID dedupe are a concrete checklist better shipped as a skill than an agent.",
+    "to": null
+  },
+  "websocket-engineer": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Thin WebSocket topic list with no method; main session handles it.",
+    "to": null
+  },
+  "wordpress-master": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "WordPress topic list with invented targets (99.99% uptime); nonce and prepare rules are model defaults.",
+    "to": null
+  },
+  "workflow-author": {
+    "fate": "deleted",
+    "prs": [
+      400
+    ],
+    "reason": "Reusable workflow authoring is ordinary editing; SHA pinning, least-privilege permissions and actionlint checks make a good skill checklist.",
+    "to": null
+  }
+}

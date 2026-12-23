@@ -1,15 +1,18 @@
 """Body rules: the stamp, the opening paragraph, headings, markup and skeleton.
 
 Every rule is a function over the parsed AgentDoc (scripts/lint_model.py)
-and reports through an Emit callback. The rules key on the stamp tier, not
-the category tier. Positions are file line numbers throughout.
+and reports through an Emit callback. The skeleton rules key on the file's
+profile (scripts/agent_file.py), and on whether its tools hold Bash. Positions
+are file line numbers throughout.
 """
 
 from __future__ import annotations
 
 import re
 from collections.abc import Iterable, Iterator
+from enum import Enum
 
+from agent_file import Profile
 from lint_model import (
     FIXED_BY_NORM,
     FIXED_HEADINGS,
@@ -29,16 +32,39 @@ from lint_model import (
 
 C, F = Severity.RATCHETED, Severity.FAIL
 
-ALL_TIERS = frozenset(range(1, 6))
-# (row, stamp tiers that require it, stamp tiers that forbid it)
-SECTION_RULES: tuple[tuple[Row, frozenset[int], frozenset[int]], ...] = (
-    (Row.SCOPE, ALL_TIERS, frozenset()),
-    (Row.HOW, ALL_TIERS, frozenset()),
-    (Row.OUTPUT, ALL_TIERS, frozenset()),
-    (Row.EXPERT, frozenset({2, 3, 4, 5}), frozenset()),
-    (Row.ROLLBACK, frozenset({3, 4, 5}), frozenset({1})),
-    (Row.GATES, frozenset(), frozenset({1})),
-)
+
+class Need(Enum):
+    """Whether a skeleton row must, may or must not appear."""
+
+    ALWAYS = "always"  # every file
+    REQUIRED = "required"  # this profile
+    IF_BASH = "if-bash"  # when tools hold Bash
+    OPTIONAL = "optional"
+    FORBIDDEN = "forbidden"
+
+
+# The skeleton table in decision record 0001 (docs/decisions/), section 5.
+# Rows missing here are not checked by profile.
+SECTION_RULES: dict[Row, dict[Profile, Need]] = {
+    Row.SCOPE: dict.fromkeys(Profile, Need.ALWAYS),
+    Row.HOW: dict.fromkeys(Profile, Need.ALWAYS),
+    Row.OUTPUT: dict.fromkeys(Profile, Need.ALWAYS),
+    Row.EXPERT: {
+        Profile.FINDINGS: Need.IF_BASH,
+        Profile.LOCAL: Need.IF_BASH,
+        Profile.LIVE: Need.REQUIRED,
+    },
+    Row.ROLLBACK: {
+        Profile.FINDINGS: Need.FORBIDDEN,
+        Profile.LOCAL: Need.OPTIONAL,
+        Profile.LIVE: Need.REQUIRED,
+    },
+    Row.GATES: {
+        Profile.FINDINGS: Need.FORBIDDEN,
+        Profile.LOCAL: Need.OPTIONAL,
+        Profile.LIVE: Need.OPTIONAL,
+    },
+}
 
 LIST_ITEM_RE = re.compile(r"[ \t]*([-*+]|[0-9]+[.)])([ \t]|$)")
 NUMBERED_ITEM_RE = re.compile(r"[0-9]+\. ")
@@ -50,15 +76,19 @@ HEADING_TEXT_RE = re.compile(r" [^ \t]")
 
 
 def check_body(
-    doc: AgentDoc, stier: int, template: list[str] | None, emit: Emit
+    doc: AgentDoc,
+    profile: Profile,
+    has_bash: bool,
+    template: list[str] | None,
+    emit: Emit,
 ) -> None:
-    """Every body rule, for stamp tier stier and its template."""
-    stamp_at = check_stamp(doc, stier, template, emit)
+    """Every body rule, for profile and its template."""
+    stamp_at = check_stamp(doc, profile, template, emit)
     skeleton = index_skeleton(doc, stamp_at)
     check_opening(doc, emit)
     check_lines(doc, skeleton, emit)
     check_how_you_work(doc, skeleton, emit)
-    check_sections(skeleton, stier, emit)
+    check_sections(skeleton, profile, has_bash, emit)
     check_order(skeleton, emit)
     check_domain_placement(skeleton, emit)
 
@@ -67,7 +97,7 @@ def check_body(
 
 
 def check_stamp(
-    doc: AgentDoc, stier: int, template: list[str] | None, emit: Emit
+    doc: AgentDoc, profile: Profile, template: list[str] | None, emit: Emit
 ) -> int | None:
     """Check the stamped block; return its BEGIN line when well-formed."""
     markers = doc.stamp_markers()
@@ -93,8 +123,8 @@ def check_stamp(
             F,
             "stamp-drift",
             f"line {start}: operating-notes block doesn't match "
-            f"templates/operating-notes-tier{stier}.md (stamp tier {stier}); run "
-            "scripts/stamp_sections.py",
+            f"templates/operating-notes-{profile}.md (profile {profile}); run "
+            "scripts/stamp_sections.py, with --live for a live agent",
         )
     _check_after_stamp(doc, end, emit)
     return start
@@ -227,23 +257,24 @@ def _section_content(rest: Iterable[BodyLine]) -> Iterator[BodyLine]:
 # -- Skeleton ----------------------------------------------------------------
 
 
-def check_sections(skeleton: Skeleton, stier: int, emit: Emit) -> None:
-    """Required, conditional and forbidden sections, by stamp tier."""
+def check_sections(
+    skeleton: Skeleton, profile: Profile, has_bash: bool, emit: Emit
+) -> None:
+    """Required, conditional and forbidden sections, by profile and Bash."""
     pos = skeleton.positions
-    for row, required, forbidden in SECTION_RULES:
-        name = ROW_NAMES[row]
-        if stier in required and row not in pos:
-            emit(
-                C,
-                "heading-missing",
-                (
-                    f"missing '{name}'"
-                    if required == ALL_TIERS
-                    else f"stamp tier {stier} requires '{name}'"
-                ),
-            )
-        if stier in forbidden and row in pos:
-            emit(C, "heading-forbidden", f"stamp tier {stier} must not have '{name}'")
+    for row, needs in SECTION_RULES.items():
+        need, name = needs[profile], ROW_NAMES[row]
+        if need is Need.FORBIDDEN and row in pos:
+            emit(C, "heading-forbidden", f"profile {profile} must not have '{name}'")
+        if row in pos:
+            continue
+        missing = {
+            Need.ALWAYS: f"missing '{name}'",
+            Need.REQUIRED: f"profile {profile} requires '{name}'",
+            Need.IF_BASH: f"tools that hold Bash require '{name}'" if has_bash else "",
+        }.get(need, "")
+        if missing:
+            emit(C, "heading-missing", missing)
 
 
 def check_order(skeleton: Skeleton, emit: Emit) -> None:

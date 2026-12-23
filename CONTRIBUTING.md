@@ -29,30 +29,14 @@ When you add a new agent, you MUST update these files:
    - Maintain alphabetical order
    - Format: `- [**agent-name**](path/to/agent.md) - Brief description`
 
-2. **Category README.md** (e.g., `categories/02-language-specialists/README.md`)
+2. **Category README.md** (e.g., `categories/review/README.md`)
    - Add detailed agent description in the "Available Subagents" section
    - Update the "Quick Selection Guide" table
    - If applicable, add to "Common Technology Stacks" section
 
-3. **Your Agent File** (e.g., `categories/02-language-specialists/your-agent.md`)
+3. **Your Agent File** (e.g., `categories/review/your-agent.md`)
    - Follow [`templates/agent-template.md`](templates/agent-template.md)
    - Include all required sections (see Subagent Requirements above)
-
-### Adding a Tool
-
-Tools are Claude Code skills that enhance the catalog experience (discovery, browsing, management).
-
-1. **Create a folder** in `tools/` with your tool name
-2. **Include required files**:
-   - `README.md` - Installation and usage documentation
-   - Command files (`.md`) - One per command, with YAML frontmatter
-   - Helper scripts (`.sh`, `.py`) - Shared utilities if needed
-3. **Follow skill best practices**:
-   - Use descriptive `name` and `description` in frontmatter
-   - Include trigger phrases in descriptions
-   - Handle errors gracefully with user-friendly messages
-4. **Update the main README.md** - Add your tool to the 🧰 Tools section
-5. **Test locally** before submitting
 
 ### Code of Conduct
 

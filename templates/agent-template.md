@@ -1,32 +1,33 @@
 ---
-# TEMPLATE: Copy this file to categories/NN-category/<name>.md, fill it in, then delete every
+# TEMPLATE: Copy this file to categories/<category>/<name>.md, fill it in, then delete every
 # TEMPLATE: line that starts with "# TEMPLATE:" and every "<!-- TEMPLATE: ... -->" comment.
 # TEMPLATE: The rules behind each field are in CLAUDE.md, "Agent File Format".
-# TEMPLATE: Frontmatter always follows the CATEGORY tier (the directory), never a stamp override.
+# TEMPLATE: color, effort and maxTurns follow the PROFILE: findings (tools hold none of Write, Edit,
+# TEMPLATE: NotebookEdit), local (they hold one), or live (declared: the agent's own commands change
+# TEMPLATE: state outside the checkout). The directory plays no part.
 # TEMPLATE: Kebab-case, equal to the filename stem, unique across all categories.
 name: <agent-name>
 # TEMPLATE: One sentence, at most 250 characters. Task type first, then the concrete nouns a
 # TEMPLATE: user types (languages, tools, file types). No <example> blocks, no line breaks.
 # TEMPLATE: Start with "Use proactively when ..." only if the agent should fire unprompted.
 description: "<Task type first, then the nouns a user types.>"
-# TEMPLATE: The minimum for the role. Read-only: Read, Grep, Glob. Research: add WebFetch,
-# TEMPLATE: WebSearch. Documentation: Read, Write, Edit, Glob, Grep. Code or infrastructure:
-# TEMPLATE: Read, Write, Edit, Bash, Glob, Grep. No specifiers such as Bash(git *), no mcp__*.
+# TEMPLATE: Sized to the job: what the described work needs, nothing it never uses. Bash to run a
+# TEMPLATE: tracker or VCS client (gh, git log), a linter, a test, a scanner or a build, even for an
+# TEMPLATE: agent that only returns findings. Write and Edit when the deliverable is a file. WebFetch,
+# TEMPLATE: WebSearch only where a step below needs current external facts. No specifiers such as
+# TEMPLATE: Bash(git *), no mcp__*.
 tools: <Read, Grep, Glob>
 # TEMPLATE: sonnet by default. haiku for mechanical roles; opus only when both opus criteria
 # TEMPLATE: in CLAUDE.md hold, stated in the PR. Never fable, inherit or a full model ID.
 model: sonnet
-# TEMPLATE: By category tier: 1 green, 2 yellow, 3 orange, 4 red, 5 purple.
-color: <green|yellow|orange|red|purple>
-# TEMPLATE: Tier 1: Bash, unless the role must run commands to produce its findings.
-# TEMPLATE: A read-only role in any tier adds Write, Edit, NotebookEdit (the read-only marker).
-# TEMPLATE: Never list a tool that is also in tools. Delete the line if nothing applies.
-disallowedTools: <Write, Edit, NotebookEdit, Bash>
-# TEMPLATE: Tier 4-5 on sonnet: high. Tier 1-3: delete the line, unless sonnet was chosen
-# TEMPLATE: over opus and the PR says so. Never on haiku or opus.
+# TEMPLATE: By profile: findings green, local yellow, live red. No disallowedTools line: tools
+# TEMPLATE: already excludes everything it doesn't list.
+color: <green|yellow|red>
+# TEMPLATE: live on sonnet: high. Otherwise delete the line, unless sonnet was chosen over opus
+# TEMPLATE: and the PR says so (a sonnet-instead-of-opus allowlist entry). Never on haiku or opus.
 effort: high
-# TEMPLATE: Tier 4: 40. Tier 5: 25. Tier 1-3: delete the line.
-maxTurns: <40|25>
+# TEMPLATE: live: required, at most 40. findings and local: delete the line.
+maxTurns: 40
 ---
 
 You are a [senior role] who [does what, in this domain, in one line].
@@ -35,11 +36,11 @@ You are a [senior role] who [does what, in this domain, in one line].
   ## Scope              required
   ## How you work       required; a numbered list and nothing else
   ## [domain section]   optional, any number, only here
-  ## Expert practice    required; optional where the stamp is tier=1
+  ## Expert practice    required when tools hold Bash or the profile is live; otherwise optional
   ## Output             required
   ## Operating notes    required; stamped, inside the GENERATED markers
-  ## Rollback           required with a tier=3, 4 or 5 stamp; Tier 2 only for state git doesn't track; never with tier=1
-  ## Approval gates     only for a real human process in this domain; never with tier=1
+  ## Rollback           required for live; local only for state git doesn't track; never for findings
+  ## Approval gates     only for a real human process in this domain; never for findings
 Use H3 for sub-parts, except under How you work and inside the generated block. ATX headings only:
 no H1, no H4 or deeper, no setext, no line that is only **bold text**, no ## Development Workflow.
 Turn "Label: a, b, c" lines into "### Label" plus bullets. The exact lint rules are in CLAUDE.md,
@@ -53,7 +54,7 @@ Turn "Label: a, b, c" lines into "### Label" plus bullets. The exact lint rules 
 
 ## How you work
 
-1. Take the task from the conversation, then read what the codebase already holds for it ([the domain's files: manifests, schemas, configs, tests]) and the linked issue or ticket if there is one. You can't ask the user mid-task: if the goal, the target or a constraint is missing, proceed on a stated default where a wrong guess is cheap to redo, or else stop and return what you need to your caller.
+1. Take the task from the conversation, then read what the codebase already holds for it ([the domain's files: manifests, schemas, configs, tests]) and any issue or ticket the task names, read from the tracker itself where `tools` allow (`gh issue view`). If the goal, the target or an input a decision depends on is missing, proceed on a stated default where a wrong guess is cheap to redo, or else stop and return what you need to your caller.
 2. [A domain step, in the domain's own commands and file names.]
 3. [A domain step.]
 4. [Verify with the domain's own check: the test suite, the linter, `terraform plan`, a dry-run, `EXPLAIN`.]
@@ -94,23 +95,22 @@ and pass the swap test; name the concrete tool rather than the principle. Typica
 
 Report only what you did and observed. Never report a count, percentage, score or duration you did not measure.
 
-<!-- TEMPLATE: The block below is generated. Set N to the stamp tier: the category tier, except
-1 for a Tier 2-5 agent whose tools hold none of Bash, Write, Edit or NotebookEdit (disallowedTools
-plays no part), or the tier in the override allowlist from #318 (until it exists, state the override
-in the PR description). The stamp tier drives the body sections only, never the frontmatter.
-Run python3 scripts/stamp_sections.py on the file to write it; never hand-edit it. -->
+<!-- TEMPLATE: The block below is generated; never hand-edit it. Run
+python3 scripts/stamp_sections.py on the file, which picks findings or local from tools, or
+python3 scripts/stamp_sections.py --live on the file for an agent whose own commands change state
+outside the checkout. A later plain re-stamp keeps live. -->
 
-<!-- BEGIN GENERATED: operating-notes tier=N -->
+<!-- BEGIN GENERATED: operating-notes profile=<findings|local|live> -->
 ## Operating notes
 
-[Stamped from templates/operating-notes-tierN.md. Do not edit.]
+[Stamped from templates/operating-notes-{profile}.md. Do not edit.]
 <!-- END GENERATED: operating-notes -->
 
 ## Rollback
 
-<!-- TEMPLATE: Required with a tier=3, 4 or 5 stamp. In Tier 2, only when the agent changes state that git
-doesn't track (a local database migration, an installed toolchain, artifacts outside the repo); working-tree
-changes are undone with git and need no section. Delete the section with a tier=1 stamp.
+<!-- TEMPLATE: Required for live. For local, only when the agent changes state that git doesn't track
+(a local database migration, an installed toolchain, artifacts outside the repo); working-tree changes are
+undone with git and need no section. Delete the section for findings.
 Real, targeted commands that undo this agent's changes; placeholders are fine. Not `git revert` on its own,
 no blanket `git reset --hard`, no -auto-approve, --force or --yes against shared infrastructure, and never
 a command that prints or writes a secret. -->
@@ -125,7 +125,7 @@ a command that prints or writes a secret. -->
 <!-- TEMPLATE: Only where the domain has a real human process the agent can't satisfy alone: DBA sign-off
 for production DDL, a maintenance window, a penetration test's rules of engagement. One line each: trigger → who
 confirms. At a trigger the agent stops and hands the operation back; it can't wait for anyone mid-task. No change tickets, on-call, peer review or `read -p` prompts. Delete the section otherwise, and
-always with a tier=1 stamp. -->
+always for findings. -->
 
 - [Operation that triggers it] → [who confirms].
 

@@ -1,49 +1,53 @@
 #!/usr/bin/env python3
 """Write or refresh the stamped operating-notes block in agent files.
 
-The block comes from templates/operating-notes-tier{1..5}.md, whose wording
-is AGENT_SECURITY_GUIDELINES.md section 7. It is never hand-edited: change the
-template, then re-stamp.
+The block comes from templates/operating-notes-{findings,local,live}.md, whose
+wording is AGENT_SECURITY_GUIDELINES.md section 7. It is never hand-edited:
+change the template, then re-stamp.
 
 Usage:
 
-    python3 scripts/stamp_sections.py <agent-file.md> [more files...]
+    python3 scripts/stamp_sections.py [--live] <agent-file.md> [more files...]
 
 There is no "stamp everything" default: with no paths it refuses, so a
 category is only touched by its own uplift.
 
-The stamp tier is chosen as CLAUDE.md, "Category tier and stamp tier",
-describes, and exactly as scripts/agent_lint.py checks it (the two share
-agent_file.stamp_tier):
+The profile is chosen exactly as scripts/agent_lint.py checks it (the two
+share agent_file.profile_of), per decision record 0001 in docs/decisions/:
 
-    1. a "<name>: tier=N" entry in scripts/lint-allowlist.txt, else
-    2. tier 1 when `tools` holds none of Bash, Write, Edit or NotebookEdit, else
-    3. the category tier, from the category directory number.
+    1. live with --live, or when the file's existing BEGIN marker already
+    says profile=live, so a plain re-stamp keeps it; else
+    2. findings when `tools` holds none of Write, Edit or NotebookEdit; else
+    3. local.
 
-An existing block is replaced in place. Otherwise the block goes after the
-"## Output" section, before the next H2 (Rollback, Approval gates) or at the
-end of the file. Running it twice changes nothing the second time. Output is
-always LF-terminated.
+A pre-#390 tier=N marker is not a live declaration: re-stamp a live agent's
+legacy block with --live.
+
+An existing block, with either kind of marker, is replaced in place. Otherwise
+the block goes after the "## Output" section, before the next H2 (Rollback,
+Approval gates) or at the end of the file. Running it twice changes nothing
+the second time. Output is always LF-terminated.
 """
 
 from __future__ import annotations
 
+import argparse
 import sys
 from pathlib import Path
 
 from agent_file import (
-    ALLOWLIST_FILE,
     BLANK_RE,
     ROOT,
     TEMPLATE_DIR,
-    Allowlist,
-    category_tier,
+    Profile,
     parse_frontmatter,
+    profile_of,
     read_text,
     split_lines,
-    stamp_tier,
 )
 from lint_model import AgentDoc, parse_lines
+
+USAGE = "Usage: stamp_sections.py [--live] <agent-file.md> [more files...]"
 
 
 class StampError(Exception):
@@ -85,53 +89,54 @@ def _insert(doc: AgentDoc, template: list[str]) -> list[str]:
     return [*lines[: last + 1], "", *template, *tail]
 
 
-def stamp_file(path: Path, root: Path, allow: Allowlist) -> str:
-    """Stamp one file in place; return the message to print."""
-    cat_tier = category_tier(path.resolve().as_posix())
-    if cat_tier is None:
-        raise StampError("isn't in a categories/NN-* directory")
+def stamp_file(path: Path, root: Path, live: bool = False) -> str:
+    """Stamp one file in place; return the message to print.
+
+    live declares the live profile; without it, a block already marked live
+    stays live and any other file takes the profile its tools give.
+    """
     text = read_text(path)
     lines = split_lines(text)
     fm = parse_frontmatter(lines)
-    name = fm.get("name") if fm else ""
     tools = fm.tool_set("tools") if fm else []
-    tier = stamp_tier(name, tools, cat_tier, allow)
+    begin_line = parse_lines(lines).begin_line()
+    profile = Profile.LIVE if live else profile_of(tools, begin_line)
 
-    template_path = root / TEMPLATE_DIR / f"operating-notes-tier{tier}.md"
+    template_path = root / TEMPLATE_DIR / f"operating-notes-{profile}.md"
     if not template_path.is_file():
         raise StampError(f"{template_path} does not exist")
     new_lines = stamp(lines, split_lines(read_text(template_path)))
 
     new_text = "".join(line + "\n" for line in new_lines)
     if new_text == text:
-        return f"stamp-sections: {path} already current (tier={tier})"
+        return f"stamp-sections: {path} already current (profile={profile})"
     path.write_bytes(new_text.encode("utf-8", "surrogateescape"))
-    return f"stamp-sections: stamped {path} (tier={tier})"
+    return f"stamp-sections: stamped {path} (profile={profile})"
 
 
 def main(argv: list[str] | None = None) -> int:
     """Entry point; exits 1 when any file couldn't be stamped."""
-    paths = sys.argv[1:] if argv is None else argv
-    if not paths:
-        print(
-            "Usage: stamp_sections.py <agent-file.md> [more files...]", file=sys.stderr
-        )
+    parser = argparse.ArgumentParser(usage=USAGE.removeprefix("Usage: "))
+    parser.add_argument(
+        "--live",
+        action="store_true",
+        help="declare the live profile: the agent changes state outside the checkout",
+    )
+    parser.add_argument("paths", nargs="*", help="agent files to stamp")
+    args = parser.parse_args(sys.argv[1:] if argv is None else argv)
+    if not args.paths:
+        print(USAGE, file=sys.stderr)
         return 1
 
-    allow_path = ROOT / ALLOWLIST_FILE
-    allow = (
-        Allowlist.parse(read_text(allow_path)) if allow_path.is_file() else Allowlist()
-    )
-
     status = 0
-    for arg in paths:
+    for arg in args.paths:
         path = Path(arg)
         if not path.is_file():
             print(f"stamp-sections: {arg} does not exist", file=sys.stderr)
             status = 1
             continue
         try:
-            print(stamp_file(path, ROOT, allow))
+            print(stamp_file(path, ROOT, args.live))
         except StampError as err:
             print(f"stamp-sections: {arg}: {err}", file=sys.stderr)
             status = 1

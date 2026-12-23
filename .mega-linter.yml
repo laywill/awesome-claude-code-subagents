@@ -18,6 +18,9 @@ FILEIO_REPORTER: false
 DISABLE_LINTERS:
   - JSON_PRETTIER  # Disable beautifying JSON with Prettier
   - YAML_PRETTIER  # Disable beautifying YAML with Prettier
+  # It pads tables to aligned columns; markdownlint's MD060 enforces the
+  # compact style the repo writes, and no table satisfies both (#404).
+  - MARKDOWN_MARKDOWN_TABLE_FORMATTER
 
 # Python is linted by scripts/lint-python.sh, from the python-lint job in
 # .github/workflows/validate.yml: every file on every run, with the tool
@@ -77,10 +80,6 @@ FILTER_REGEX_EXCLUDE: (\.git/|\.claude/|\.venv|\.pytest_cache|\.vscode|__pycache
 # 401. Run offline: SHA pins are verified with gh api when written (CLAUDE.md)
 # and Dependabot keeps them current.
 ACTION_ZIZMOR_ARGUMENTS: "--offline"
-
-# tools/subagent-catalog/config.sh is sourced, not executed, so it has no
-# executable bit by design.
-BASH_EXEC_FILTER_REGEX_EXCLUDE: (tools/subagent-catalog/config\.sh)
 
 # Checkov Configuration
 REPOSITORY_CHECKOV_ARGUMENTS: "--skip-check CKV2_GHA_1"

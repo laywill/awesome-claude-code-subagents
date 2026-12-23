@@ -11,6 +11,7 @@ on:
   pull_request:
     branches:
       - main
+      - "release/**"
 
 concurrency:
   group: ${{ github.ref }}-${{ github.workflow }}
@@ -50,6 +51,10 @@ jobs:
               github.event_name == 'push' &&
               github.ref == 'refs/heads/main'
             }}
+          # Diff a PR against its own base branch. MegaLinter defaults to
+          # origin/HEAD (main), so a PR into release/** would be linted for
+          # every file the train has changed, not just its own (#405).
+          DEFAULT_BRANCH: ${{ github.base_ref || 'main' }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Archive MegaLinter reports
