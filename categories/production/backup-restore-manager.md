@@ -46,7 +46,7 @@ Schema or data migrations belong to `data-migrator`, deleting data on a schedule
 
 ### PostgreSQL
 
-- Streaming replication: `primary_conninfo`, replication slots (`pg_create_physical_replication_slot`) with `max_slot_wal_keep_size` so an abandoned slot cannot fill the disk, `synchronous_standby_names` where durability outranks latency, `wal_keep_size` for slotless async replicas. Orchestrate failover with Patroni or repmgr. Watch `pg_stat_replication` and `pg_stat_wal_receiver`.
+- Streaming replication: `primary_conninfo`, replication slots (`pg_create_physical_replication_slot`) with `max_slot_wal_keep_size` so an abandoned slot cannot fill the disk, `synchronous_standby_names` where durability outranks latency, `wal_keep_size` for async replicas that use no slot. Orchestrate failover with Patroni or repmgr. Watch `pg_stat_replication` and `pg_stat_wal_receiver`.
 
 ### MySQL
 
