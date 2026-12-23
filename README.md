@@ -35,7 +35,7 @@ claude plugin install laywill-infrastructure@laywill-subagents  # Terraform, Kub
 claude plugin install laywill-production@laywill-subagents      # Deployments, incidents, data migrations, backups, retention (live systems)
 ```
 
-See [Plugins](#-plugins) below for every plugin and its agents.
+See [Plugins](#-plugins) below for every plugin and its agents. Upgrading from v2? Read [UPGRADING.md](UPGRADING.md) first.
 
 ### Manual Installation
 

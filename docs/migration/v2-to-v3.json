@@ -1,0 +1,6258 @@
+{
+  "agents": [
+    {
+      "name": "accessibility-tester",
+      "new": {
+        "category": "review",
+        "model": "haiku",
+        "plugin": "laywill-review",
+        "tools": [
+          "Bash",
+          "Glob",
+          "Grep",
+          "Read"
+        ]
+      },
+      "old": {
+        "category": "03-analysis-and-review",
+        "model": "haiku",
+        "plugin": "laywill-analysis-review",
+        "tools": [
+          "Bash",
+          "Glob",
+          "Grep",
+          "Read"
+        ]
+      },
+      "prs": [],
+      "reason": null,
+      "status": "moved",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "ad-security-reviewer",
+      "new": {
+        "category": "review",
+        "model": "opus",
+        "plugin": "laywill-review",
+        "tools": [
+          "Glob",
+          "Grep",
+          "Read"
+        ]
+      },
+      "old": {
+        "category": "20-security-and-secrets",
+        "model": "opus",
+        "plugin": "laywill-security-secrets",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Short read-only audit list (DCSync, Kerberoasting, delegation); belongs as an AD section in the single security auditor.",
+      "status": "merged",
+      "successor": "security-auditor",
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "adr-author",
+      "new": null,
+      "old": {
+        "category": "04-documentation",
+        "model": "haiku",
+        "plugin": "laywill-documentation",
+        "tools": [
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Writing an ADR in the caller's repo needs the caller's context, not isolation; Nygard/MADR template and lifecycle make a good skill.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "ai-engineer",
+      "new": null,
+      "old": {
+        "category": "15-data-science-and-ai",
+        "model": "opus",
+        "plugin": "laywill-data-science-ai",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Opus persona with keyword lists; no method; overlaps ml-engineer and llm-architect.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "alert-configurator",
+      "new": null,
+      "old": {
+        "category": "23-production-ops-and-observability",
+        "model": "sonnet",
+        "plugin": "laywill-production-ops",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Burn-rate and alert-fatigue guidance is SRE-workbook default; alert audit then promtool/amtool validation fits a skill.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "angular-architect",
+      "new": null,
+      "old": {
+        "category": "07-language-and-framework-specialists",
+        "model": "sonnet",
+        "plugin": "laywill-language-specialists",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Persona plus Angular keyword lists and invented targets (<3s load, >85% coverage); main session writes Angular without it.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "api-client-generator",
+      "new": null,
+      "old": {
+        "category": "18-api-and-service-integration",
+        "model": "sonnet",
+        "plugin": "laywill-api-service-integration",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Codegen tool list is model knowledge; validate spec, generate to temp dir, diff, type-check is a reusable procedure.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "api-designer",
+      "new": null,
+      "old": {
+        "category": "02-architecture-and-design",
+        "model": "sonnet",
+        "plugin": "laywill-architecture-design",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Keyword list of REST/GraphQL topics the model already knows; generic safeguards; no checkable criteria or boundary need.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "api-documenter",
+      "new": null,
+      "old": {
+        "category": "04-documentation",
+        "model": "haiku",
+        "plugin": "laywill-documentation",
+        "tools": [
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "WebFetch",
+          "WebSearch",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Generic API documentation checklist; writes files the main loop writes equally well.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "architect-reviewer",
+      "new": {
+        "category": "review",
+        "model": "opus",
+        "plugin": "laywill-review",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "old": {
+        "category": "02-architecture-and-design",
+        "model": "opus",
+        "plugin": "laywill-architecture-design",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Generic pattern checklist; macro-level design review is a scope of the fresh-eyes reviewer, not a separate agent.",
+      "status": "merged",
+      "successor": "code-reviewer",
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "artifact-publisher",
+      "new": null,
+      "old": {
+        "category": "17-build-and-ci-cd",
+        "model": "sonnet",
+        "plugin": "laywill-build-ci-cd",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Registry, signing and retention knowledge is model-default; the cosign/provenance/lifecycle-rule sequence is a reusable procedure, not an agent job.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "azure-infra-engineer",
+      "new": {
+        "category": "infrastructure",
+        "model": "sonnet",
+        "plugin": "laywill-infrastructure",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "old": {
+        "category": "19-infrastructure-as-code",
+        "model": "sonnet",
+        "plugin": "laywill-infrastructure-code",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Thin body; Bicep what-if before deploy is the same plan-then-apply live job as terraform-engineer.",
+      "status": "merged",
+      "successor": "terraform-engineer",
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "backend-developer",
+      "new": null,
+      "old": {
+        "category": "08-general-development",
+        "model": "sonnet",
+        "plugin": "laywill-general-development",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Generic backend role persona; it is what the main session already does with the same tools.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "backup-restore-manager",
+      "new": {
+        "category": "production",
+        "model": "sonnet",
+        "plugin": "laywill-production",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "old": {
+        "category": "24-production-data-ops",
+        "model": "sonnet",
+        "plugin": "laywill-production-data-ops",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [],
+      "reason": null,
+      "status": "moved",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "blockchain-developer",
+      "new": null,
+      "old": {
+        "category": "21-specialized-domains",
+        "model": "sonnet",
+        "plugin": "laywill-specialized-domains",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Persona lists; chain-ID check, immutability and pre-deploy Slither/proxy review are a solid skill rather than an agent.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "blue-green-switcher",
+      "new": {
+        "category": "production",
+        "model": "sonnet",
+        "plugin": "laywill-production",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "old": {
+        "category": "22-deployment-and-release",
+        "model": "sonnet",
+        "plugin": "laywill-deployment-release",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Slot switch with drain, smoke test and instant revert is one strategy of the production deploy job.",
+      "status": "merged",
+      "successor": "deployer",
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "bug-fixer",
+      "new": {
+        "category": "test-and-debug",
+        "model": "sonnet",
+        "plugin": "laywill-test-debug",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "old": {
+        "category": "11-bug-fixing-and-debugging",
+        "model": "sonnet",
+        "plugin": "laywill-bug-fixing-debugging",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Its reproduce-first, failing-regression-test-before-fix method is the best body for the debugger keeper; same job.",
+      "status": "merged",
+      "successor": "debugger",
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "build-engineer",
+      "new": null,
+      "old": {
+        "category": "13-developer-experience-and-tooling",
+        "model": "haiku",
+        "plugin": "laywill-developer-experience",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Keyword lists and invented targets (cache hit >90%); no method; overlaps build-optimizer in 17.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "build-optimizer",
+      "new": null,
+      "old": {
+        "category": "17-build-and-ci-cd",
+        "model": "sonnet",
+        "plugin": "laywill-build-ci-cd",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Generic caching and parallelism advice; the measure-baseline-then-change-one-thing loop suits a skill, and the work needs no boundary.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "business-analyst",
+      "new": null,
+      "old": {
+        "category": "06-business-and-product",
+        "model": "sonnet",
+        "plugin": "laywill-business-product",
+        "tools": [
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "WebFetch",
+          "WebSearch",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Generic BA checklist; requirements elicitation needs stakeholders a subagent cannot reach.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "canary-release-controller",
+      "new": {
+        "category": "production",
+        "model": "sonnet",
+        "plugin": "laywill-production",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "old": {
+        "category": "22-deployment-and-release",
+        "model": "sonnet",
+        "plugin": "laywill-deployment-release",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Metrics-gated canary steps (Flagger/Argo analysis) are the best deploy content; fold into deployer and keep the gate procedure.",
+      "status": "merged",
+      "successor": "deployer",
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "certificate-manager",
+      "new": {
+        "category": "infrastructure",
+        "model": "sonnet",
+        "plugin": "laywill-infrastructure",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "old": {
+        "category": "20-security-and-secrets",
+        "model": "sonnet",
+        "plugin": "laywill-security-secrets",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Certificate renewal is the same issue-deploy-verify-revoke rotation job; ACME and cert-manager specifics fold into secret-rotator.",
+      "status": "merged",
+      "successor": "secret-rotator",
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "changelog-generator",
+      "new": {
+        "category": "maintenance",
+        "model": "haiku",
+        "plugin": "laywill-maintenance",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "old": {
+        "category": "04-documentation",
+        "model": "haiku",
+        "plugin": "laywill-documentation",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [],
+      "reason": null,
+      "status": "moved",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "chaos-engineer",
+      "new": null,
+      "old": {
+        "category": "09-testing-and-qa",
+        "model": "sonnet",
+        "plugin": "laywill-testing-qa",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Persona plus generic checklists and invented thresholds; no experiment procedure or tooling a built-in would not already apply.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "cli-developer",
+      "new": null,
+      "old": {
+        "category": "08-general-development",
+        "model": "sonnet",
+        "plugin": "laywill-general-development",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "CLI design checklist with invented startup/memory targets; no non-default method or boundary.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "cloud-architect",
+      "new": null,
+      "old": {
+        "category": "19-infrastructure-as-code",
+        "model": "opus",
+        "plugin": "laywill-infrastructure-code",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Persona with invented targets (99.99%, >30% savings); multi-cloud design checklists are model-default and opus is unjustified.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "cloudformation-builder",
+      "new": {
+        "category": "infrastructure",
+        "model": "sonnet",
+        "plugin": "laywill-infrastructure",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "old": {
+        "category": "19-infrastructure-as-code",
+        "model": "sonnet",
+        "plugin": "laywill-infrastructure-code",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Changeset review flagging Replacement=True on stateful resources is the strongest content; belongs in one IaC plan/apply agent.",
+      "status": "merged",
+      "successor": "terraform-engineer",
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "code-reviewer",
+      "new": {
+        "category": "review",
+        "model": "opus",
+        "plugin": "laywill-review",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "old": {
+        "category": "03-analysis-and-review",
+        "model": "opus",
+        "plugin": "laywill-analysis-review",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [],
+      "reason": null,
+      "status": "moved",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "codebase-explorer",
+      "new": null,
+      "old": {
+        "category": "01-research-and-discovery",
+        "model": "sonnet",
+        "plugin": "laywill-research-discovery",
+        "tools": [
+          "Glob",
+          "Grep",
+          "Read"
+        ]
+      },
+      "prs": [
+        356
+      ],
+      "reason": "Duplicated Claude Code's built-in Explore agent; codebase search goes to the built-in.",
+      "status": "deleted",
+      "successor": "Explore",
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "competitive-analyst",
+      "new": {
+        "category": "review",
+        "model": "sonnet",
+        "plugin": "laywill-review",
+        "tools": [
+          "Glob",
+          "Grep",
+          "Read",
+          "WebFetch",
+          "WebSearch"
+        ]
+      },
+      "old": {
+        "category": "01-research-and-discovery",
+        "model": "haiku",
+        "plugin": "laywill-research-discovery",
+        "tools": [
+          "Glob",
+          "Grep",
+          "Read",
+          "WebFetch",
+          "WebSearch"
+        ]
+      },
+      "prs": [
+        356
+      ],
+      "reason": "Folded into research-analyst as a competitive analysis section.",
+      "status": "merged",
+      "successor": "research-analyst",
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "complexity-analyzer",
+      "new": null,
+      "old": {
+        "category": "03-analysis-and-review",
+        "model": "sonnet",
+        "plugin": "laywill-analysis-review",
+        "tools": [
+          "Glob",
+          "Grep",
+          "Read"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Claims to compute cyclomatic, Halstead and LCOM with only Read/Grep/Glob, so numbers would be invented; threshold table is reusable.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "compliance-auditor",
+      "new": {
+        "category": "review",
+        "model": "opus",
+        "plugin": "laywill-review",
+        "tools": [
+          "Glob",
+          "Grep",
+          "Read"
+        ]
+      },
+      "old": {
+        "category": "03-analysis-and-review",
+        "model": "opus",
+        "plugin": "laywill-analysis-review",
+        "tools": [
+          "Glob",
+          "Grep",
+          "Read"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Generic framework list (GDPR, SOC 2, ISO); control-mapping against code and config is one section of a security audit.",
+      "status": "merged",
+      "successor": "security-auditor",
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "content-marketer",
+      "new": null,
+      "old": {
+        "category": "06-business-and-product",
+        "model": "haiku",
+        "plugin": "laywill-business-product",
+        "tools": [
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "WebFetch",
+          "WebSearch",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Marketing persona with invented engagement targets; nothing a frontier model lacks.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "cors-policy-manager",
+      "new": null,
+      "old": {
+        "category": "20-security-and-secrets",
+        "model": "sonnet",
+        "plugin": "laywill-security-secrets",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Header audit across origin, CDN and gateway with curl, CSP report-only first, is a good skill; no agent boundary needed.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "coverage-gap-filler",
+      "new": {
+        "category": "test-and-debug",
+        "model": "sonnet",
+        "plugin": "laywill-test-debug",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "old": {
+        "category": "09-testing-and-qa",
+        "model": "sonnet",
+        "plugin": "laywill-testing-qa",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [],
+      "reason": null,
+      "status": "moved",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "cpp-pro",
+      "new": null,
+      "old": {
+        "category": "07-language-and-framework-specialists",
+        "model": "sonnet",
+        "plugin": "laywill-language-specialists",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Lists of C++20 features and sanitizers a frontier model already applies; code writing in the caller's place, no boundary.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "csharp-developer",
+      "new": null,
+      "old": {
+        "category": "07-language-and-framework-specialists",
+        "model": "sonnet",
+        "plugin": "laywill-language-specialists",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        374,
+        400
+      ],
+      "reason": "Merged into dotnet-expert (#374), which record 0002 then deleted (#400): real non-default .NET Framework knowledge (C# 7.3 limits, packages.config, binding redirects) but it is code writing with no boundary; load as a skill.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": [
+        "dotnet-expert"
+      ]
+    },
+    {
+      "name": "customer-success-manager",
+      "new": null,
+      "old": {
+        "category": "06-business-and-product",
+        "model": "sonnet",
+        "plugin": "laywill-business-product",
+        "tools": [
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "WebFetch",
+          "WebSearch",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "CRM and churn persona with invented NPS targets; no repository work or boundary reason.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "dashboard-builder",
+      "new": null,
+      "old": {
+        "category": "23-production-ops-and-observability",
+        "model": "sonnet",
+        "plugin": "laywill-production-ops",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Golden-signals dashboard authoring is model knowledge; no live risk or boundary worth an agent.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "data-analyst",
+      "new": null,
+      "old": {
+        "category": "15-data-science-and-ai",
+        "model": "haiku",
+        "plugin": "laywill-data-science-ai",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "BI keyword lists; no analysis procedure or boundary.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "data-anonymizer",
+      "new": {
+        "category": "production",
+        "model": "sonnet",
+        "plugin": "laywill-production",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "old": {
+        "category": "24-production-data-ops",
+        "model": "sonnet",
+        "plugin": "laywill-production-data-ops",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Destructive PII transformation with data-owner gate and clone-first is the same privacy data-ops job as retention enforcement.",
+      "status": "merged",
+      "successor": "retention-policy-enforcer",
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "data-engineer",
+      "new": null,
+      "old": {
+        "category": "14-data-and-database",
+        "model": "sonnet",
+        "plugin": "laywill-data-database",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Technology name dump with invented SLAs; no pipeline method or boundary.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "data-flow-designer",
+      "new": null,
+      "old": {
+        "category": "02-architecture-and-design",
+        "model": "sonnet",
+        "plugin": "laywill-architecture-design",
+        "tools": [
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Thirty-line keyword dump on pipelines and lineage; main loop with the same tools does this equally well.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "data-migrator",
+      "new": {
+        "category": "production",
+        "model": "sonnet",
+        "plugin": "laywill-production",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "old": {
+        "category": "24-production-data-ops",
+        "model": "sonnet",
+        "plugin": "laywill-production-data-ops",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [],
+      "reason": null,
+      "status": "moved",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "data-researcher",
+      "new": {
+        "category": "review",
+        "model": "sonnet",
+        "plugin": "laywill-review",
+        "tools": [
+          "Glob",
+          "Grep",
+          "Read",
+          "WebFetch",
+          "WebSearch"
+        ]
+      },
+      "old": {
+        "category": "01-research-and-discovery",
+        "model": "haiku",
+        "plugin": "laywill-research-discovery",
+        "tools": [
+          "Glob",
+          "Grep",
+          "Read",
+          "WebFetch",
+          "WebSearch"
+        ]
+      },
+      "prs": [
+        356
+      ],
+      "reason": "Dataset finding and vetting folded into research-analyst as a dataset sourcing section.",
+      "status": "merged",
+      "successor": "research-analyst",
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "data-scientist",
+      "new": null,
+      "old": {
+        "category": "15-data-science-and-ai",
+        "model": "sonnet",
+        "plugin": "laywill-data-science-ai",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Statistics and ML keyword lists; model defaults, no checkable method.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "data-validator",
+      "new": null,
+      "old": {
+        "category": "14-data-and-database",
+        "model": "sonnet",
+        "plugin": "laywill-data-database",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Zod/Pydantic/CHECK constraint guidance is model-default; writing validators belongs in the main loop.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "database-administrator",
+      "new": null,
+      "old": {
+        "category": "23-production-ops-and-observability",
+        "model": "sonnet",
+        "plugin": "laywill-production-ops",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "DBA persona with invented RTO/RPO; tuning duplicates category 14, backups duplicate backup-restore-manager.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "database-optimizer",
+      "new": null,
+      "old": {
+        "category": "14-data-and-database",
+        "model": "sonnet",
+        "plugin": "laywill-data-database",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Generic tuning keywords with invented targets and retired gate content; overlaps postgres-pro, sql-pro and database-administrator.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "debugger",
+      "new": {
+        "category": "test-and-debug",
+        "model": "sonnet",
+        "plugin": "laywill-test-debug",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "old": {
+        "category": "11-bug-fixing-and-debugging",
+        "model": "sonnet",
+        "plugin": "laywill-bug-fixing-debugging",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [],
+      "reason": null,
+      "status": "moved",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "dependency-auditor",
+      "new": {
+        "category": "review",
+        "model": "sonnet",
+        "plugin": "laywill-review",
+        "tools": [
+          "Glob",
+          "Grep",
+          "Read",
+          "WebFetch",
+          "WebSearch"
+        ]
+      },
+      "old": {
+        "category": "03-analysis-and-review",
+        "model": "sonnet",
+        "plugin": "laywill-analysis-review",
+        "tools": [
+          "Glob",
+          "Grep",
+          "Read",
+          "WebFetch",
+          "WebSearch"
+        ]
+      },
+      "prs": [],
+      "reason": null,
+      "status": "moved",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "dependency-manager",
+      "new": {
+        "category": "review",
+        "model": "sonnet",
+        "plugin": "laywill-review",
+        "tools": [
+          "Glob",
+          "Grep",
+          "Read",
+          "WebFetch",
+          "WebSearch"
+        ]
+      },
+      "old": {
+        "category": "16-dependency-and-package-management",
+        "model": "haiku",
+        "plugin": "laywill-dependency-management",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Generic audit-and-update lists; the audit half belongs to dependency-auditor, the update half to dependency-upgrader.",
+      "status": "merged",
+      "successor": "dependency-auditor",
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "dependency-upgrader",
+      "new": {
+        "category": "maintenance",
+        "model": "sonnet",
+        "plugin": "laywill-maintenance",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "old": {
+        "category": "16-dependency-and-package-management",
+        "model": "sonnet",
+        "plugin": "laywill-dependency-management",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [],
+      "reason": null,
+      "status": "moved",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "deployer",
+      "new": {
+        "category": "production",
+        "model": "sonnet",
+        "plugin": "laywill-production",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "old": {
+        "category": "22-deployment-and-release",
+        "model": "sonnet",
+        "plugin": "laywill-deployment-release",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [],
+      "reason": null,
+      "status": "moved",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "deployment-engineer",
+      "new": null,
+      "old": {
+        "category": "22-deployment-and-release",
+        "model": "haiku",
+        "plugin": "laywill-deployment-release",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "CI/CD pipeline persona with invented DORA targets on haiku; duplicates pipeline work and deployer.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "devops-engineer",
+      "new": null,
+      "old": {
+        "category": "19-infrastructure-as-code",
+        "model": "sonnet",
+        "plugin": "laywill-infrastructure-code",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Role persona spanning IaC, CI, k8s and culture; duplicates terraform-engineer, kubernetes-specialist and pipeline work.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "devops-incident-responder",
+      "new": {
+        "category": "production",
+        "model": "sonnet",
+        "plugin": "laywill-production",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "old": {
+        "category": "23-production-ops-and-observability",
+        "model": "sonnet",
+        "plugin": "laywill-production-ops",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Same live incident job; its containment-first, least-invasive-first remediation ladder should move into incident-responder.",
+      "status": "merged",
+      "successor": "incident-responder",
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "django-developer",
+      "new": null,
+      "old": {
+        "category": "07-language-and-framework-specialists",
+        "model": "sonnet",
+        "plugin": "laywill-language-specialists",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Django feature keyword lists and generic checklist; nothing beyond model defaults and no reason to leave the main session.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "docker-composer",
+      "new": null,
+      "old": {
+        "category": "19-infrastructure-as-code",
+        "model": "sonnet",
+        "plugin": "laywill-infrastructure-code",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Dockerfile best practices and hadolint are model-default; container authoring needs no boundary.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "documentation-engineer",
+      "new": null,
+      "old": {
+        "category": "04-documentation",
+        "model": "haiku",
+        "plugin": "laywill-documentation",
+        "tools": [
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "WebFetch",
+          "WebSearch",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Docs-site keyword list with invented targets; no method or boundary reason.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "dotnet-core-expert",
+      "new": null,
+      "old": {
+        "category": "07-language-and-framework-specialists",
+        "model": "sonnet",
+        "plugin": "laywill-language-specialists",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        374,
+        400
+      ],
+      "reason": "Merged into dotnet-expert (#374), which record 0002 then deleted (#400): real non-default .NET Framework knowledge (C# 7.3 limits, packages.config, binding redirects) but it is code writing with no boundary; load as a skill.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": [
+        "dotnet-expert"
+      ]
+    },
+    {
+      "name": "dotnet-framework-4.8-expert",
+      "new": {
+        "category": "maintenance",
+        "model": "sonnet",
+        "plugin": "laywill-maintenance",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "old": {
+        "category": "07-language-and-framework-specialists",
+        "model": "sonnet",
+        "plugin": "laywill-language-specialists",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        369,
+        374,
+        400
+      ],
+      "reason": "Replaced by dotnet-modernizer, scoped to migrating .NET Framework to modern .NET (#369); Framework maintenance moved to dotnet-expert (#374), which record 0002 deleted (#400), so only the migration half has a successor.",
+      "status": "merged",
+      "successor": "dotnet-modernizer",
+      "tools_added": [],
+      "tools_removed": [],
+      "via": [
+        "dotnet-expert"
+      ]
+    },
+    {
+      "name": "dotnet-modernizer",
+      "new": {
+        "category": "maintenance",
+        "model": "sonnet",
+        "plugin": "laywill-maintenance",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "old": null,
+      "prs": [],
+      "reason": null,
+      "status": "added",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "dx-optimizer",
+      "new": null,
+      "old": {
+        "category": "13-developer-experience-and-tooling",
+        "model": "sonnet",
+        "plugin": "laywill-developer-experience",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Generic DX keyword lists with invented targets (HMR <100ms); no checkable method.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "e2e-test-writer",
+      "new": {
+        "category": "test-and-debug",
+        "model": "sonnet",
+        "plugin": "laywill-test-debug",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "old": {
+        "category": "09-testing-and-qa",
+        "model": "sonnet",
+        "plugin": "laywill-testing-qa",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Same write-tests-then-run job; keep its run-three-times flakiness check and Playwright/Cypress specifics as a section of the merged test writer.",
+      "status": "merged",
+      "successor": "coverage-gap-filler",
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "effort-estimator",
+      "new": null,
+      "old": {
+        "category": "05-planning-and-estimation",
+        "model": "haiku",
+        "plugin": "laywill-planning-estimation",
+        "tools": [
+          "Glob",
+          "Grep",
+          "Read"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Overlaps Plan; three-point/PERT estimation and anti-pattern list are a reusable procedure, not an agent boundary.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "electron-pro",
+      "new": null,
+      "old": {
+        "category": "08-general-development",
+        "model": "sonnet",
+        "plugin": "laywill-general-development",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "contextIsolation/nodeIntegration checklist is standard Electron guidance in model defaults; code writer, no boundary.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "elixir-expert",
+      "new": null,
+      "old": {
+        "category": "07-language-and-framework-specialists",
+        "model": "sonnet",
+        "plugin": "laywill-language-specialists",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "OTP/Phoenix keyword inventory with no checkable method; writes code the main session should write.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "embedded-systems",
+      "new": null,
+      "old": {
+        "category": "21-specialized-domains",
+        "model": "sonnet",
+        "plugin": "laywill-specialized-domains",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Capability lists are model knowledge; verify device ID and image checksum and back up firmware before flashing is a skill.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "environment-configurator",
+      "new": null,
+      "old": {
+        "category": "17-build-and-ci-cd",
+        "model": "sonnet",
+        "plugin": "laywill-build-ci-cd",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Editing .env.example and pipeline variable references is routine file editing any general-purpose agent does unprompted.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "error-detective",
+      "new": {
+        "category": "test-and-debug",
+        "model": "sonnet",
+        "plugin": "laywill-test-debug",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "old": {
+        "category": "11-bug-fixing-and-debugging",
+        "model": "sonnet",
+        "plugin": "laywill-bug-fixing-debugging",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Generic keyword lists on cross-service error correlation; log-analyzer covers the same job with a real method.",
+      "status": "merged",
+      "successor": "log-analyzer",
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "feasibility-assessor",
+      "new": null,
+      "old": {
+        "category": "01-research-and-discovery",
+        "model": "sonnet",
+        "plugin": "laywill-research-discovery",
+        "tools": [
+          "Glob",
+          "Grep",
+          "Read",
+          "WebFetch",
+          "WebSearch"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Generic go/no-go checklist with no method beyond what Plan or research-analyst already apply; nothing checkable.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "feature-flag-manager",
+      "new": null,
+      "old": {
+        "category": "22-deployment-and-release",
+        "model": "sonnet",
+        "plugin": "laywill-deployment-release",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Stale-flag audit (grep keys, zero evaluations, remove code before archiving) is a reusable procedure; platform toggling needs no agent.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "fintech-engineer",
+      "new": null,
+      "old": {
+        "category": "21-specialized-domains",
+        "model": "opus",
+        "plugin": "laywill-specialized-domains",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Invented 100% accuracy targets; decimal money types, IBAN/ABA checksums and idempotency keys suit a domain skill.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "flutter-expert",
+      "new": null,
+      "old": {
+        "category": "07-language-and-framework-specialists",
+        "model": "sonnet",
+        "plugin": "laywill-language-specialists",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Flutter keyword lists and invented 60fps/80% targets; duplicates mobile roles and adds no boundary.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "framework-upgrader",
+      "new": {
+        "category": "maintenance",
+        "model": "sonnet",
+        "plugin": "laywill-maintenance",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "old": {
+        "category": "10-refactoring-and-modernization",
+        "model": "sonnet",
+        "plugin": "laywill-refactoring-modernization",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Read-migration-guide-then-step upgrade is the same loop as dependency-upgrader's major-version path; no framework-specific knowledge.",
+      "status": "merged",
+      "successor": "dependency-upgrader",
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "frontend-developer",
+      "new": null,
+      "old": {
+        "category": "08-general-development",
+        "model": "sonnet",
+        "plugin": "laywill-general-development",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Pure role persona with no domain method; duplicates React/Vue/Angular agents and 12-frontend-and-ui.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "fsharp-specialist",
+      "new": null,
+      "old": {
+        "category": "07-language-and-framework-specialists",
+        "model": "sonnet",
+        "plugin": "laywill-language-specialists",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Generic functional-programming vocabulary (DUs, railway errors) the model knows; code-writing persona with no boundary.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "fullstack-developer",
+      "new": null,
+      "old": {
+        "category": "08-general-development",
+        "model": "sonnet",
+        "plugin": "laywill-general-development",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Describes the main session's own job across layers; no method or boundary.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "game-developer",
+      "new": null,
+      "old": {
+        "category": "08-general-development",
+        "model": "sonnet",
+        "plugin": "laywill-general-development",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Broad game-dev topic list with invented metrics (crash <0.1%); no procedure or boundary.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "git-workflow-manager",
+      "new": null,
+      "old": {
+        "category": "13-developer-experience-and-tooling",
+        "model": "haiku",
+        "plugin": "laywill-developer-experience",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Branching-strategy keyword lists; the model knows Git Flow and trunk-based development.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "golang-pro",
+      "new": null,
+      "old": {
+        "category": "07-language-and-framework-specialists",
+        "model": "sonnet",
+        "plugin": "laywill-language-specialists",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Restates Effective Go idioms and pprof/race-detector basics already in model defaults; no boundary reason.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "graphql-architect",
+      "new": null,
+      "old": {
+        "category": "02-architecture-and-design",
+        "model": "opus",
+        "plugin": "laywill-architecture-design",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Persona plus federation keywords and invented thresholds; writes code in the caller's context so gains nothing from isolation.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "haskell-expert",
+      "new": null,
+      "old": {
+        "category": "07-language-and-framework-specialists",
+        "model": "sonnet",
+        "plugin": "laywill-language-specialists",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Type-system and monad keyword lists with no procedure; code writing in the main session's place.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "helm-chart-builder",
+      "new": {
+        "category": "infrastructure",
+        "model": "sonnet",
+        "plugin": "laywill-infrastructure",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "old": {
+        "category": "19-infrastructure-as-code",
+        "model": "sonnet",
+        "plugin": "laywill-infrastructure-code",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "helm lint, template, diff before upgrade is cluster change discipline; fold into the single Kubernetes live-ops agent.",
+      "status": "merged",
+      "successor": "kubernetes-specialist",
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "i18n-extractor",
+      "new": null,
+      "old": {
+        "category": "12-frontend-and-ui",
+        "model": "sonnet",
+        "plugin": "laywill-frontend-ui",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Bulk string extraction with key-naming and plural rules is a solid procedure but a skill, not a separate context.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "iam-policy-author",
+      "new": {
+        "category": "review",
+        "model": "opus",
+        "plugin": "laywill-review",
+        "tools": [
+          "Glob",
+          "Grep",
+          "Read"
+        ]
+      },
+      "old": {
+        "category": "20-security-and-secrets",
+        "model": "sonnet",
+        "plugin": "laywill-security-secrets",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Escalation-path detection (iam:PassRole combos) and policy simulator checks are audit method; authoring itself is IaC work.",
+      "status": "merged",
+      "successor": "security-auditor",
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "incident-responder",
+      "new": {
+        "category": "production",
+        "model": "sonnet",
+        "plugin": "laywill-production",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "old": {
+        "category": "23-production-ops-and-observability",
+        "model": "sonnet",
+        "plugin": "laywill-production-ops",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [],
+      "reason": null,
+      "status": "moved",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "integration-test-writer",
+      "new": {
+        "category": "test-and-debug",
+        "model": "sonnet",
+        "plugin": "laywill-test-debug",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "old": {
+        "category": "09-testing-and-qa",
+        "model": "sonnet",
+        "plugin": "laywill-testing-qa",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Generic integration test advice duplicating the test-writer keeper; testcontainers/WireMock notes fold in as one section.",
+      "status": "merged",
+      "successor": "coverage-gap-filler",
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "iot-engineer",
+      "new": null,
+      "old": {
+        "category": "21-specialized-domains",
+        "model": "sonnet",
+        "plugin": "laywill-specialized-domains",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Generic IoT architecture lists with invented targets; no method or boundary.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "java-architect",
+      "new": null,
+      "old": {
+        "category": "07-language-and-framework-specialists",
+        "model": "sonnet",
+        "plugin": "laywill-language-specialists",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Enterprise Java/Spring buzzword list overlapping spring-boot-engineer; no method, no boundary.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "javascript-pro",
+      "new": null,
+      "old": {
+        "category": "07-language-and-framework-specialists",
+        "model": "sonnet",
+        "plugin": "laywill-language-specialists",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "ES2023/Node feature inventory the model already knows; generic code-writer persona.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "kotlin-specialist",
+      "new": null,
+      "old": {
+        "category": "07-language-and-framework-specialists",
+        "model": "sonnet",
+        "plugin": "laywill-language-specialists",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Coroutines/KMP/Compose keyword lists with invented coverage targets; no boundary.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "kubernetes-specialist",
+      "new": {
+        "category": "infrastructure",
+        "model": "sonnet",
+        "plugin": "laywill-infrastructure",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "old": {
+        "category": "19-infrastructure-as-code",
+        "model": "sonnet",
+        "plugin": "laywill-infrastructure-code",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [],
+      "reason": null,
+      "status": "moved",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "language-modernizer",
+      "new": null,
+      "old": {
+        "category": "10-refactoring-and-modernization",
+        "model": "sonnet",
+        "plugin": "laywill-refactoring-modernization",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Lists var-to-const, f-strings, records; idioms any frontier model applies unprompted, no boundary needed.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "laravel-specialist",
+      "new": null,
+      "old": {
+        "category": "07-language-and-framework-specialists",
+        "model": "sonnet",
+        "plugin": "laywill-language-specialists",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Laravel ecosystem keyword list plus retired rollback-service prose; no non-default method.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "legacy-modernizer",
+      "new": null,
+      "old": {
+        "category": "10-refactoring-and-modernization",
+        "model": "sonnet",
+        "plugin": "laywill-refactoring-modernization",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Persona and keyword lists (strangler fig, facade) with invented thresholds; no checkable method.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "legal-advisor",
+      "new": null,
+      "old": {
+        "category": "06-business-and-product",
+        "model": "sonnet",
+        "plugin": "laywill-business-product",
+        "tools": [
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "WebFetch",
+          "WebSearch",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Generic legal topics with drafting role a model should not own; code-relevant licence work lives in license-auditor.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "license-auditor",
+      "new": {
+        "category": "review",
+        "model": "opus",
+        "plugin": "laywill-review",
+        "tools": [
+          "Bash",
+          "Glob",
+          "Grep",
+          "Read",
+          "WebFetch",
+          "WebSearch"
+        ]
+      },
+      "old": null,
+      "prs": [],
+      "reason": null,
+      "status": "added",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "linter-fixer",
+      "new": {
+        "category": "maintenance",
+        "model": "sonnet",
+        "plugin": "laywill-maintenance",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "old": {
+        "category": "10-refactoring-and-modernization",
+        "model": "sonnet",
+        "plugin": "laywill-refactoring-modernization",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [],
+      "reason": null,
+      "status": "moved",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "llm-architect",
+      "new": null,
+      "old": {
+        "category": "15-data-science-and-ai",
+        "model": "opus",
+        "plugin": "laywill-data-science-ai",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "LLM serving/RAG keyword lists with invented latency targets; no method.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "lockfile-resolver",
+      "new": {
+        "category": "maintenance",
+        "model": "sonnet",
+        "plugin": "laywill-maintenance",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "old": {
+        "category": "16-dependency-and-package-management",
+        "model": "sonnet",
+        "plugin": "laywill-dependency-management",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Regenerate-not-hand-merge and second-install idempotency check are a section of the upgrader, not a separate agent.",
+      "status": "merged",
+      "successor": "dependency-upgrader",
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "log-analyzer",
+      "new": {
+        "category": "test-and-debug",
+        "model": "sonnet",
+        "plugin": "laywill-test-debug",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "old": {
+        "category": "11-bug-fixing-and-debugging",
+        "model": "sonnet",
+        "plugin": "laywill-bug-fixing-debugging",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [],
+      "reason": null,
+      "status": "moved",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "log-pipeline-manager",
+      "new": null,
+      "old": {
+        "category": "23-production-ops-and-observability",
+        "model": "sonnet",
+        "plugin": "laywill-production-ops",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Fluent Bit, ELK and Loki config knowledge is model-default; single-service-first rollout is generic.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "lua-specialist",
+      "new": null,
+      "old": {
+        "category": "07-language-and-framework-specialists",
+        "model": "sonnet",
+        "plugin": "laywill-language-specialists",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Roblox/LOVE/Defold topic lists without concrete procedure; code writing with no boundary.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "m365-admin",
+      "new": {
+        "category": "infrastructure",
+        "model": "sonnet",
+        "plugin": "laywill-infrastructure",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "old": {
+        "category": "21-specialized-domains",
+        "model": "sonnet",
+        "plugin": "laywill-specialized-domains",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Thin M365 checklist; capture-state-then-change Graph/EXO admin is the same Microsoft live-admin job as windows-infra-admin.",
+      "status": "merged",
+      "successor": "windows-infra-admin",
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "machine-learning-engineer",
+      "new": null,
+      "old": {
+        "category": "15-data-science-and-ai",
+        "model": "sonnet",
+        "plugin": "laywill-data-science-ai",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Serving keyword lists; duplicate of ml-engineer, which is also generic.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "market-researcher",
+      "new": {
+        "category": "review",
+        "model": "sonnet",
+        "plugin": "laywill-review",
+        "tools": [
+          "Glob",
+          "Grep",
+          "Read",
+          "WebFetch",
+          "WebSearch"
+        ]
+      },
+      "old": {
+        "category": "01-research-and-discovery",
+        "model": "haiku",
+        "plugin": "laywill-research-discovery",
+        "tools": [
+          "Glob",
+          "Grep",
+          "Read",
+          "WebFetch",
+          "WebSearch"
+        ]
+      },
+      "prs": [
+        356
+      ],
+      "reason": "Folded into research-analyst as a market sizing and segmentation section.",
+      "status": "merged",
+      "successor": "research-analyst",
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "mcp-developer",
+      "new": null,
+      "old": {
+        "category": "08-general-development",
+        "model": "sonnet",
+        "plugin": "laywill-general-development",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Generic MCP/JSON-RPC topic list without current spec detail; main session builds MCP servers.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "message-queue-configurator",
+      "new": null,
+      "old": {
+        "category": "18-api-and-service-integration",
+        "model": "sonnet",
+        "plugin": "laywill-api-service-integration",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Broker feature catalogue (Kafka, RabbitMQ, SQS) is generic; nothing a general-purpose agent with Bash would not already apply.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "microservices-architect",
+      "new": null,
+      "old": {
+        "category": "02-architecture-and-design",
+        "model": "opus",
+        "plugin": "laywill-architecture-design",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Generic cloud-native checklist with invented resource ranges; design work the main loop or Plan already does.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "migration-planner",
+      "new": null,
+      "old": {
+        "category": "05-planning-and-estimation",
+        "model": "haiku",
+        "plugin": "laywill-planning-estimation",
+        "tools": [
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "WebFetch",
+          "WebSearch",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Phased-plan checklist is what Plan already produces; retired JSON progress output.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "ml-engineer",
+      "new": null,
+      "old": {
+        "category": "15-data-science-and-ai",
+        "model": "sonnet",
+        "plugin": "laywill-data-science-ai",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "ML lifecycle keyword lists with invented targets; no method or boundary.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "mlops-engineer",
+      "new": null,
+      "old": {
+        "category": "15-data-science-and-ai",
+        "model": "sonnet",
+        "plugin": "laywill-data-science-ai",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Generic platform lists plus embedded code and retired emergency-stop/blast-radius content; no method.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "mobile-app-developer",
+      "new": null,
+      "old": {
+        "category": "08-general-development",
+        "model": "sonnet",
+        "plugin": "laywill-general-development",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Mobile topic list with invented targets; duplicates mobile-developer, flutter-expert and swift-expert.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "mobile-developer",
+      "new": null,
+      "old": {
+        "category": "08-general-development",
+        "model": "sonnet",
+        "plugin": "laywill-general-development",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "React Native keyword list with invented battery/FPS numbers; duplicates mobile-app-developer.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "monorepo-manager",
+      "new": null,
+      "old": {
+        "category": "16-dependency-and-package-management",
+        "model": "sonnet",
+        "plugin": "laywill-dependency-management",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Workspace config reference (turbo/nx/pnpm) is knowledge, not method; no boundary.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "network-engineer",
+      "new": null,
+      "old": {
+        "category": "19-infrastructure-as-code",
+        "model": "sonnet",
+        "plugin": "laywill-infrastructure-code",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Generic topology and protocol lists with invented SLAs; cloud network changes belong to the IaC agent.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "nextjs-developer",
+      "new": null,
+      "old": {
+        "category": "07-language-and-framework-specialists",
+        "model": "sonnet",
+        "plugin": "laywill-language-specialists",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "App Router keyword list and invented Web Vitals scores; main session handles Next.js work.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "nlp-engineer",
+      "new": null,
+      "old": {
+        "category": "15-data-science-and-ai",
+        "model": "sonnet",
+        "plugin": "laywill-data-science-ai",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "NLP task keyword lists with invented F1 targets; no method.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "ocaml-specialist",
+      "new": null,
+      "old": {
+        "category": "07-language-and-framework-specialists",
+        "model": "sonnet",
+        "plugin": "laywill-language-specialists",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "OCaml/dune topic lists with duplicated sections and no checkable method; no boundary.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "orm-model-builder",
+      "new": null,
+      "old": {
+        "category": "14-data-and-database",
+        "model": "sonnet",
+        "plugin": "laywill-data-database",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "ORM syntax per framework is model knowledge; no boundary needed for generating models.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "package-publisher",
+      "new": null,
+      "old": {
+        "category": "16-dependency-and-package-management",
+        "model": "sonnet",
+        "plugin": "laywill-dependency-management",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Its merge target artifact-publisher is deleted; publishing to a registry is a release step the caller runs with the project's own tooling.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "pattern-migrator",
+      "new": null,
+      "old": {
+        "category": "10-refactoring-and-modernization",
+        "model": "sonnet",
+        "plugin": "laywill-refactoring-modernization",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Catalogue-all-instances, order by dependency, migrate in batches is a good reusable codemod procedure, not an agent.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "payment-integration",
+      "new": null,
+      "old": {
+        "category": "21-specialized-domains",
+        "model": "opus",
+        "plugin": "laywill-specialized-domains",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Duplicates fintech-engineer and third-party-integrator; test-key vs live-key check is a one-line rule.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "penetration-tester",
+      "new": null,
+      "old": {
+        "category": "20-security-and-secrets",
+        "model": "opus",
+        "plugin": "laywill-security-secrets",
+        "tools": [
+          "Bash",
+          "Glob",
+          "Grep",
+          "Read"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Body is bullet lists of attack categories with no method; active exploitation needs rules of engagement the file never defines.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "performance-engineer",
+      "new": null,
+      "old": {
+        "category": "03-analysis-and-review",
+        "model": "sonnet",
+        "plugin": "laywill-analysis-review",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Generic profiling and load-test keywords with invented parameter ranges; no method a model lacks.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "php-pro",
+      "new": null,
+      "old": {
+        "category": "07-language-and-framework-specialists",
+        "model": "sonnet",
+        "plugin": "laywill-language-specialists",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "PHP 8.3 feature list and PHPStan/PSR checklist the model applies unprompted; overlaps laravel-specialist.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "pipeline-builder",
+      "new": null,
+      "old": {
+        "category": "17-build-and-ci-cd",
+        "model": "sonnet",
+        "plugin": "laywill-build-ci-cd",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Platform syntax lists for GitHub Actions, GitLab and Jenkins restate model knowledge; writing YAML needs no context isolation or tool limit.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "platform-engineer",
+      "new": null,
+      "old": {
+        "category": "19-infrastructure-as-code",
+        "model": "opus",
+        "plugin": "laywill-infrastructure-code",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "IDP and Backstage persona with invented adoption metrics; no checkable method, opus unjustified.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "postgres-pro",
+      "new": null,
+      "old": {
+        "category": "14-data-and-database",
+        "model": "sonnet",
+        "plugin": "laywill-data-database",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Postgres feature list with invented targets; overlaps database-administrator and sql-pro; no method.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "powershell-5.1-expert",
+      "new": null,
+      "old": {
+        "category": "07-language-and-framework-specialists",
+        "model": "sonnet",
+        "plugin": "laywill-language-specialists",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        369,
+        400
+      ],
+      "reason": "Merged into powershell-expert (#369), which record 0002 then deleted (#400): real Desktop-vs-Core edition and encoding knowledge, but it writes code in the caller's place; better loaded as a skill.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": [
+        "powershell-expert"
+      ]
+    },
+    {
+      "name": "powershell-7-expert",
+      "new": null,
+      "old": {
+        "category": "07-language-and-framework-specialists",
+        "model": "sonnet",
+        "plugin": "laywill-language-specialists",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        369,
+        400
+      ],
+      "reason": "Merged into powershell-expert (#369), which record 0002 then deleted (#400): real Desktop-vs-Core edition and encoding knowledge, but it writes code in the caller's place; better loaded as a skill.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": [
+        "powershell-expert"
+      ]
+    },
+    {
+      "name": "powershell-module-architect",
+      "new": null,
+      "old": {
+        "category": "07-language-and-framework-specialists",
+        "model": "sonnet",
+        "plugin": "laywill-language-specialists",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        369,
+        400
+      ],
+      "reason": "Merged into powershell-expert (#369), which record 0002 then deleted (#400): real Desktop-vs-Core edition and encoding knowledge, but it writes code in the caller's place; better loaded as a skill.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": [
+        "powershell-expert"
+      ]
+    },
+    {
+      "name": "powershell-security-hardening",
+      "new": {
+        "category": "infrastructure",
+        "model": "sonnet",
+        "plugin": "laywill-infrastructure",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "old": {
+        "category": "20-security-and-secrets",
+        "model": "opus",
+        "plugin": "laywill-security-secrets",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "JEA, logging and WinRM hardening are Windows host changes with the same backup-first discipline as windows-infra-admin.",
+      "status": "merged",
+      "successor": "windows-infra-admin",
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "powershell-ui-architect",
+      "new": null,
+      "old": {
+        "category": "07-language-and-framework-specialists",
+        "model": "sonnet",
+        "plugin": "laywill-language-specialists",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        369,
+        400
+      ],
+      "reason": "Merged into powershell-expert (#369), which record 0002 then deleted (#400): real Desktop-vs-Core edition and encoding knowledge, but it writes code in the caller's place; better loaded as a skill.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": [
+        "powershell-expert"
+      ]
+    },
+    {
+      "name": "product-manager",
+      "new": null,
+      "old": {
+        "category": "05-planning-and-estimation",
+        "model": "haiku",
+        "plugin": "laywill-planning-estimation",
+        "tools": [
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "WebFetch",
+          "WebSearch",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Persona with invented satisfaction metrics; product strategy needs no tool limit or isolation.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "project-manager",
+      "new": {
+        "category": "maintenance",
+        "model": "haiku",
+        "plugin": "laywill-maintenance",
+        "tools": [
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "WebFetch",
+          "WebSearch",
+          "Write"
+        ]
+      },
+      "old": {
+        "category": "05-planning-and-estimation",
+        "model": "haiku",
+        "plugin": "laywill-planning-estimation",
+        "tools": [
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "WebFetch",
+          "WebSearch",
+          "Write"
+        ]
+      },
+      "prs": [],
+      "reason": null,
+      "status": "moved",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "prompt-engineer",
+      "new": null,
+      "old": {
+        "category": "13-developer-experience-and-tooling",
+        "model": "sonnet",
+        "plugin": "laywill-developer-experience",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Generic prompt-pattern lists with invented accuracy targets; no evaluation procedure.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "python-pro",
+      "new": null,
+      "old": {
+        "category": "07-language-and-framework-specialists",
+        "model": "sonnet",
+        "plugin": "laywill-language-specialists",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Generic Python tech-stack list with invented 90% coverage target; nothing beyond defaults.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "qa-expert",
+      "new": null,
+      "old": {
+        "category": "03-analysis-and-review",
+        "model": "sonnet",
+        "plugin": "laywill-analysis-review",
+        "tools": [
+          "Bash",
+          "Glob",
+          "Grep",
+          "Read"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "QA strategy checklist with invented coverage targets; overlaps category 09 test agents and Plan.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "quant-analyst",
+      "new": null,
+      "old": {
+        "category": "06-business-and-product",
+        "model": "opus",
+        "plugin": "laywill-business-product",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Keyword list of pricing and backtesting topics the model knows; generic safeguards; no method beyond defaults.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "r-specialist",
+      "new": null,
+      "old": {
+        "category": "07-language-and-framework-specialists",
+        "model": "sonnet",
+        "plugin": "laywill-language-specialists",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Tidyverse/Shiny topic lists; no procedure or boundary beyond the main session.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "rails-expert",
+      "new": null,
+      "old": {
+        "category": "07-language-and-framework-specialists",
+        "model": "sonnet",
+        "plugin": "laywill-language-specialists",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Rails keyword list with inconsistent versions (8.1 vs 7.x) and invented 95% coverage; no boundary.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "react-specialist",
+      "new": null,
+      "old": {
+        "category": "07-language-and-framework-specialists",
+        "model": "sonnet",
+        "plugin": "laywill-language-specialists",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Bulleted React vocabulary with invented scores; duplicates frontend roles and 12-frontend-and-ui.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "readme-generator",
+      "new": null,
+      "old": {
+        "category": "04-documentation",
+        "model": "haiku",
+        "plugin": "laywill-documentation",
+        "tools": [
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "README section template and discovery list are a procedure, not an agent; needs no context isolation.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "refactoring-specialist",
+      "new": null,
+      "old": {
+        "category": "10-refactoring-and-modernization",
+        "model": "sonnet",
+        "plugin": "laywill-refactoring-modernization",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Fowler catalogue names and generic safety advice; the model already knows them and needs no separate context.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "regression-hunter",
+      "new": {
+        "category": "test-and-debug",
+        "model": "sonnet",
+        "plugin": "laywill-test-debug",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "old": {
+        "category": "11-bug-fixing-and-debugging",
+        "model": "sonnet",
+        "plugin": "laywill-bug-fixing-debugging",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [],
+      "reason": null,
+      "status": "moved",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "release-planner",
+      "new": null,
+      "old": {
+        "category": "05-planning-and-estimation",
+        "model": "haiku",
+        "plugin": "laywill-planning-estimation",
+        "tools": [
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Plan-shaped output; staged rollout and per-stage go/no-go criteria could be a release-planning skill.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "replication-configurator",
+      "new": {
+        "category": "production",
+        "model": "sonnet",
+        "plugin": "laywill-production",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "old": {
+        "category": "24-production-data-ops",
+        "model": "sonnet",
+        "plugin": "laywill-production-data-ops",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Replication and failover topology changes are HA/DR operations; one replica at a time with lag checks folds into the DR agent.",
+      "status": "merged",
+      "successor": "backup-restore-manager",
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "research-analyst",
+      "new": {
+        "category": "review",
+        "model": "sonnet",
+        "plugin": "laywill-review",
+        "tools": [
+          "Glob",
+          "Grep",
+          "Read",
+          "WebFetch",
+          "WebSearch"
+        ]
+      },
+      "old": {
+        "category": "01-research-and-discovery",
+        "model": "sonnet",
+        "plugin": "laywill-research-discovery",
+        "tools": [
+          "Glob",
+          "Grep",
+          "Read",
+          "WebFetch",
+          "WebSearch"
+        ]
+      },
+      "prs": [],
+      "reason": null,
+      "status": "moved",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "responsive-adapter",
+      "new": null,
+      "old": {
+        "category": "12-frontend-and-ui",
+        "model": "sonnet",
+        "plugin": "laywill-frontend-ui",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Mobile-first, clamp(), container queries and 44px targets are model defaults; no boundary.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "retention-policy-enforcer",
+      "new": {
+        "category": "production",
+        "model": "sonnet",
+        "plugin": "laywill-production",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "old": {
+        "category": "24-production-data-ops",
+        "model": "sonnet",
+        "plugin": "laywill-production-data-ops",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [],
+      "reason": null,
+      "status": "moved",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "risk-assessor",
+      "new": null,
+      "old": {
+        "category": "05-planning-and-estimation",
+        "model": "haiku",
+        "plugin": "laywill-planning-estimation",
+        "tools": [
+          "Glob",
+          "Grep",
+          "Read",
+          "WebFetch",
+          "WebSearch"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Likelihood/impact register duplicates feasibility work and Plan; a scoring grid the model applies unprompted.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "risk-manager",
+      "new": null,
+      "old": {
+        "category": "06-business-and-product",
+        "model": "opus",
+        "plugin": "laywill-business-product",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Enterprise risk framework keywords (Basel, COSO) with no procedure; no boundary reason.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "rollback-manager",
+      "new": {
+        "category": "production",
+        "model": "sonnet",
+        "plugin": "laywill-production",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "old": {
+        "category": "22-deployment-and-release",
+        "model": "sonnet",
+        "plugin": "laywill-deployment-release",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Rollback is the inverse of deploy; layer order traffic, app, DB, config and pinning last-good belong in deployer.",
+      "status": "merged",
+      "successor": "deployer",
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "runbook-writer",
+      "new": null,
+      "old": {
+        "category": "04-documentation",
+        "model": "haiku",
+        "plugin": "laywill-documentation",
+        "tools": [
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "WebFetch",
+          "WebSearch",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Runbook structure (diagnose before remediate, expected output, escalation) is a reusable template best as a skill.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "rust-engineer",
+      "new": null,
+      "old": {
+        "category": "07-language-and-framework-specialists",
+        "model": "sonnet",
+        "plugin": "laywill-language-specialists",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Ownership/clippy/Miri checklist already default for a frontier model; code-writing persona.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "sales-engineer",
+      "new": null,
+      "old": {
+        "category": "06-business-and-product",
+        "model": "sonnet",
+        "plugin": "laywill-business-product",
+        "tools": [
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "WebFetch",
+          "WebSearch",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Pre-sales persona with invented conversion rates; nothing tied to a codebase.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "scaling-manager",
+      "new": null,
+      "old": {
+        "category": "23-production-ops-and-observability",
+        "model": "sonnet",
+        "plugin": "laywill-production-ops",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "HPA/ASG/VMSS settings are model knowledge with invented limits; capacity work needs no dedicated agent.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "schema-designer",
+      "new": null,
+      "old": {
+        "category": "02-architecture-and-design",
+        "model": "sonnet",
+        "plugin": "laywill-architecture-design",
+        "tools": [
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Normalisation and indexing keywords any model knows; overlaps data-layer agents; no boundary reason.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "schema-migrator",
+      "new": null,
+      "old": {
+        "category": "14-data-and-database",
+        "model": "sonnet",
+        "plugin": "laywill-data-database",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Migration safety review (CONCURRENTLY, NOT VALID then VALIDATE, expand/contract, lock duration) is a strong skill; authoring needs no isolation.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "scrum-master",
+      "new": {
+        "category": "maintenance",
+        "model": "haiku",
+        "plugin": "laywill-maintenance",
+        "tools": [
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "WebFetch",
+          "WebSearch",
+          "Write"
+        ]
+      },
+      "old": {
+        "category": "05-planning-and-estimation",
+        "model": "haiku",
+        "plugin": "laywill-planning-estimation",
+        "tools": [
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "WebFetch",
+          "WebSearch",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Ceremony facilitation persona; nothing it can do from a repository with these tools.",
+      "status": "merged",
+      "successor": "project-manager",
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "sdk-wrapper-builder",
+      "new": null,
+      "old": {
+        "category": "18-api-and-service-integration",
+        "model": "sonnet",
+        "plugin": "laywill-api-service-integration",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Adapter-plus-in-memory-double pattern is textbook; interface-first wrapper procedure fits a skill, no agent boundary needed.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "search-specialist",
+      "new": {
+        "category": "review",
+        "model": "sonnet",
+        "plugin": "laywill-review",
+        "tools": [
+          "Glob",
+          "Grep",
+          "Read",
+          "WebFetch",
+          "WebSearch"
+        ]
+      },
+      "old": {
+        "category": "01-research-and-discovery",
+        "model": "haiku",
+        "plugin": "laywill-research-discovery",
+        "tools": [
+          "Glob",
+          "Grep",
+          "Read",
+          "WebFetch",
+          "WebSearch"
+        ]
+      },
+      "prs": [
+        356
+      ],
+      "reason": "Search method folded into research-analyst as a search strategy section; code search is left to the built-in Explore.",
+      "status": "merged",
+      "successor": "research-analyst",
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "secret-rotator",
+      "new": {
+        "category": "infrastructure",
+        "model": "sonnet",
+        "plugin": "laywill-infrastructure",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "old": {
+        "category": "20-security-and-secrets",
+        "model": "sonnet",
+        "plugin": "laywill-security-secrets",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [],
+      "reason": null,
+      "status": "moved",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "security-auditor",
+      "new": {
+        "category": "review",
+        "model": "opus",
+        "plugin": "laywill-review",
+        "tools": [
+          "Glob",
+          "Grep",
+          "Read"
+        ]
+      },
+      "old": {
+        "category": "03-analysis-and-review",
+        "model": "opus",
+        "plugin": "laywill-analysis-review",
+        "tools": [
+          "Glob",
+          "Grep",
+          "Read"
+        ]
+      },
+      "prs": [],
+      "reason": null,
+      "status": "moved",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "security-engineer",
+      "new": null,
+      "old": {
+        "category": "20-security-and-secrets",
+        "model": "opus",
+        "plugin": "laywill-security-secrets",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "DevSecOps persona with invented targets; duplicates security-auditor and secret-rotator; opus unjustified for generic content.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "seed-data-generator",
+      "new": null,
+      "old": {
+        "category": "14-data-and-database",
+        "model": "sonnet",
+        "plugin": "laywill-data-database",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Topological FK insert order, idempotent upsert and production guard make a good skill; merge with test-fixture-generator content.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "seo-specialist",
+      "new": null,
+      "old": {
+        "category": "06-business-and-product",
+        "model": "haiku",
+        "plugin": "laywill-business-product",
+        "tools": [
+          "Glob",
+          "Grep",
+          "Read",
+          "WebFetch",
+          "WebSearch"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Generic SEO audit list; technical checks overlap accessibility/frontend work and need no agent boundary.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "sla-monitor",
+      "new": null,
+      "old": {
+        "category": "23-production-ops-and-observability",
+        "model": "sonnet",
+        "plugin": "laywill-production-ops",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Overlaps alert-configurator; error-budget and multi-window burn-rate calculation with report template suits a skill.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "slack-expert",
+      "new": null,
+      "old": {
+        "category": "13-developer-experience-and-tooling",
+        "model": "sonnet",
+        "plugin": "laywill-developer-experience",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "WebFetch",
+          "WebSearch",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Slack API knowledge the model has; best practices fit a skill or docs lookup; overlaps third-party-integrator.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "snapshot-updater",
+      "new": {
+        "category": "test-and-debug",
+        "model": "sonnet",
+        "plugin": "laywill-test-debug",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "old": {
+        "category": "09-testing-and-qa",
+        "model": "sonnet",
+        "plugin": "laywill-testing-qa",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [],
+      "reason": null,
+      "status": "moved",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "solution-architect",
+      "new": null,
+      "old": {
+        "category": "02-architecture-and-design",
+        "model": "sonnet",
+        "plugin": "laywill-architecture-design",
+        "tools": [
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Single-paragraph architecture keyword list; duplicates Plan for end-to-end design.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "spring-boot-engineer",
+      "new": null,
+      "old": {
+        "category": "07-language-and-framework-specialists",
+        "model": "sonnet",
+        "plugin": "laywill-language-specialists",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Spring Boot keyword list duplicating java-architect; no method or boundary.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "sql-pro",
+      "new": null,
+      "old": {
+        "category": "07-language-and-framework-specialists",
+        "model": "sonnet",
+        "plugin": "laywill-language-specialists",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Generic SQL tuning topics with invented limits; overlaps 14 database-optimizer and postgres-pro.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "sre-engineer",
+      "new": null,
+      "old": {
+        "category": "23-production-ops-and-observability",
+        "model": "sonnet",
+        "plugin": "laywill-production-ops",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "SRE persona restating SLO, incident and chaos content held elsewhere; mostly embedded gate and audit code.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "stack-trace-interpreter",
+      "new": {
+        "category": "test-and-debug",
+        "model": "sonnet",
+        "plugin": "laywill-test-debug",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "old": {
+        "category": "11-bug-fixing-and-debugging",
+        "model": "sonnet",
+        "plugin": "laywill-bug-fixing-debugging",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Reading a trace and mapping frames to source is step one of debugging; the model does it unprompted.",
+      "status": "merged",
+      "successor": "debugger",
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "style-refactorer",
+      "new": null,
+      "old": {
+        "category": "12-frontend-and-ui",
+        "model": "sonnet",
+        "plugin": "laywill-frontend-ui",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "CSS methodology summaries and dead-CSS advice; generic and needs no isolation.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "swift-expert",
+      "new": null,
+      "old": {
+        "category": "07-language-and-framework-specialists",
+        "model": "sonnet",
+        "plugin": "laywill-language-specialists",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Swift/SwiftUI feature inventory; duplicates mobile roles, no boundary.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "system-modeler",
+      "new": null,
+      "old": {
+        "category": "02-architecture-and-design",
+        "model": "sonnet",
+        "plugin": "laywill-architecture-design",
+        "tools": [
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Diagram types listed (C4, sequence, state) that the model produces unprompted in Mermaid; no boundary need.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "task-planner",
+      "new": {
+        "category": "maintenance",
+        "model": "haiku",
+        "plugin": "laywill-maintenance",
+        "tools": [
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "WebFetch",
+          "WebSearch",
+          "Write"
+        ]
+      },
+      "old": {
+        "category": "05-planning-and-estimation",
+        "model": "haiku",
+        "plugin": "laywill-planning-estimation",
+        "tools": [
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Epic decomposition with dependency ordering is exactly the built-in Plan agent's job.",
+      "status": "merged",
+      "successor": "project-manager",
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "tech-debt-reducer",
+      "new": null,
+      "old": {
+        "category": "10-refactoring-and-modernization",
+        "model": "sonnet",
+        "plugin": "laywill-refactoring-modernization",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Grep for TODO/FIXME and fix in batches; generic, no domain method or boundary.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "technical-writer",
+      "new": null,
+      "old": {
+        "category": "04-documentation",
+        "model": "haiku",
+        "plugin": "laywill-documentation",
+        "tools": [
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "WebFetch",
+          "WebSearch",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Generic writing checklist with invented readability score; duplicates documentation-engineer and the main loop.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "technology-researcher",
+      "new": {
+        "category": "review",
+        "model": "sonnet",
+        "plugin": "laywill-review",
+        "tools": [
+          "Glob",
+          "Grep",
+          "Read",
+          "WebFetch",
+          "WebSearch"
+        ]
+      },
+      "old": {
+        "category": "01-research-and-discovery",
+        "model": "sonnet",
+        "plugin": "laywill-research-discovery",
+        "tools": [
+          "Glob",
+          "Grep",
+          "Read",
+          "WebFetch",
+          "WebSearch"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Technology comparison is a research question; its ecosystem-health and maturity indicators fold into research-analyst as one section.",
+      "status": "merged",
+      "successor": "research-analyst",
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "terraform-engineer",
+      "new": {
+        "category": "infrastructure",
+        "model": "sonnet",
+        "plugin": "laywill-infrastructure",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "old": {
+        "category": "19-infrastructure-as-code",
+        "model": "sonnet",
+        "plugin": "laywill-infrastructure-code",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [],
+      "reason": null,
+      "status": "moved",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "test-automator",
+      "new": null,
+      "old": {
+        "category": "09-testing-and-qa",
+        "model": "sonnet",
+        "plugin": "laywill-testing-qa",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Generic framework-building checklist with invented targets (coverage >80%, flaky <1%); overlaps qa-expert and the test-writer keeper.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "test-fixture-generator",
+      "new": null,
+      "old": {
+        "category": "09-testing-and-qa",
+        "model": "sonnet",
+        "plugin": "laywill-testing-qa",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Factory/fixture generation needs no agent boundary; FK-ordered, deterministic, PII-free generation is a reusable skill (pair with seed-data-generator).",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "theme-generator",
+      "new": null,
+      "old": {
+        "category": "12-frontend-and-ui",
+        "model": "sonnet",
+        "plugin": "laywill-frontend-ui",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Token generation with computed WCAG contrast per pair is a reusable procedure; no agent boundary.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "third-party-integrator",
+      "new": null,
+      "old": {
+        "category": "18-api-and-service-integration",
+        "model": "sonnet",
+        "plugin": "laywill-api-service-integration",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Sandbox-first, env-var credentials and retries are defaults; overlaps sdk-wrapper-builder and webhook-configurator.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "tooling-engineer",
+      "new": null,
+      "old": {
+        "category": "13-developer-experience-and-tooling",
+        "model": "sonnet",
+        "plugin": "laywill-developer-experience",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Generic CLI/tooling persona; duplicates cli-developer and has no method.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "trend-analyst",
+      "new": {
+        "category": "review",
+        "model": "sonnet",
+        "plugin": "laywill-review",
+        "tools": [
+          "Glob",
+          "Grep",
+          "Read",
+          "WebFetch",
+          "WebSearch"
+        ]
+      },
+      "old": {
+        "category": "01-research-and-discovery",
+        "model": "haiku",
+        "plugin": "laywill-research-discovery",
+        "tools": [
+          "Glob",
+          "Grep",
+          "Read",
+          "WebFetch",
+          "WebSearch"
+        ]
+      },
+      "prs": [
+        356
+      ],
+      "reason": "Folded into research-analyst as a trend and foresight analysis section.",
+      "status": "merged",
+      "successor": "research-analyst",
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "typescript-pro",
+      "new": null,
+      "old": {
+        "category": "07-language-and-framework-specialists",
+        "model": "sonnet",
+        "plugin": "laywill-language-specialists",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Advanced-type keyword list the model knows; code writing in the main session's place.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "ui-component-builder",
+      "new": null,
+      "old": {
+        "category": "12-frontend-and-ui",
+        "model": "sonnet",
+        "plugin": "laywill-frontend-ui",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "APG pattern, keyboard and axe checklist is useful as a skill; component building belongs in the main loop; review side covered by accessibility-tester.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "ui-designer",
+      "new": null,
+      "old": {
+        "category": "08-general-development",
+        "model": "sonnet",
+        "plugin": "laywill-general-development",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Design-process bullet lists with no checkable output; overlaps 12-frontend-and-ui agents.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "unit-test-writer",
+      "new": {
+        "category": "test-and-debug",
+        "model": "sonnet",
+        "plugin": "laywill-test-debug",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "old": {
+        "category": "09-testing-and-qa",
+        "model": "sonnet",
+        "plugin": "laywill-testing-qa",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Writing unit tests is what the coverage keeper does; mocking and edge-case lists are model defaults.",
+      "status": "merged",
+      "successor": "coverage-gap-filler",
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "ux-researcher",
+      "new": null,
+      "old": {
+        "category": "06-business-and-product",
+        "model": "sonnet",
+        "plugin": "laywill-business-product",
+        "tools": [
+          "Glob",
+          "Grep",
+          "Read",
+          "WebFetch",
+          "WebSearch"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "User research needs participants a subagent cannot reach; checklist is model default knowledge.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "vault-configurator",
+      "new": {
+        "category": "infrastructure",
+        "model": "sonnet",
+        "plugin": "laywill-infrastructure",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "old": {
+        "category": "20-security-and-secrets",
+        "model": "sonnet",
+        "plugin": "laywill-security-secrets",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Secrets-manager engine and policy setup overlaps secret-rotator; scoped test token validation is the useful part.",
+      "status": "merged",
+      "successor": "secret-rotator",
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "vue-expert",
+      "new": null,
+      "old": {
+        "category": "07-language-and-framework-specialists",
+        "model": "sonnet",
+        "plugin": "laywill-language-specialists",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Vue 3/Nuxt keyword list with invented targets; no method beyond defaults.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "vulnerability-patcher",
+      "new": {
+        "category": "maintenance",
+        "model": "sonnet",
+        "plugin": "laywill-maintenance",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "old": {
+        "category": "16-dependency-and-package-management",
+        "model": "sonnet",
+        "plugin": "laywill-dependency-management",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Minimum-fixed-version CVE patching with audit rescan is a mode of the upgrader; keep its transitive-override ladder.",
+      "status": "merged",
+      "successor": "dependency-upgrader",
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "webhook-configurator",
+      "new": null,
+      "old": {
+        "category": "18-api-and-service-integration",
+        "model": "sonnet",
+        "plugin": "laywill-api-service-integration",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Raw-body HMAC, constant-time compare and delivery-ID dedupe are a concrete checklist better shipped as a skill than an agent.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "websocket-engineer",
+      "new": null,
+      "old": {
+        "category": "08-general-development",
+        "model": "sonnet",
+        "plugin": "laywill-general-development",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Thin WebSocket topic list with no method; main session handles it.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "windows-infra-admin",
+      "new": {
+        "category": "infrastructure",
+        "model": "sonnet",
+        "plugin": "laywill-infrastructure",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "old": {
+        "category": "19-infrastructure-as-code",
+        "model": "sonnet",
+        "plugin": "laywill-infrastructure-code",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [],
+      "reason": null,
+      "status": "moved",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "wordpress-master",
+      "new": null,
+      "old": {
+        "category": "07-language-and-framework-specialists",
+        "model": "sonnet",
+        "plugin": "laywill-language-specialists",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "WebFetch",
+          "WebSearch",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "WordPress topic list with invented targets (99.99% uptime); nonce and prepare rules are model defaults.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    },
+    {
+      "name": "workflow-author",
+      "new": null,
+      "old": {
+        "category": "17-build-and-ci-cd",
+        "model": "sonnet",
+        "plugin": "laywill-build-ci-cd",
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "prs": [
+        400
+      ],
+      "reason": "Reusable workflow authoring is ordinary editing; SHA pinning, least-privilege permissions and actionlint checks make a good skill checklist.",
+      "status": "deleted",
+      "successor": null,
+      "tools_added": [],
+      "tools_removed": [],
+      "via": []
+    }
+  ],
+  "new_ref": "HEAD",
+  "old_ref": "v2.2.0",
+  "plugins": [
+    {
+      "new": {
+        "directory": "review",
+        "name": "laywill-review",
+        "version": "3.0.0"
+      },
+      "old": {
+        "directory": "03-analysis-and-review",
+        "name": "laywill-analysis-review",
+        "version": "2.1.0"
+      },
+      "status": "renamed"
+    },
+    {
+      "new": null,
+      "old": {
+        "directory": "18-api-and-service-integration",
+        "name": "laywill-api-service-integration",
+        "version": "2.1.0"
+      },
+      "status": "removed"
+    },
+    {
+      "new": null,
+      "old": {
+        "directory": "02-architecture-and-design",
+        "name": "laywill-architecture-design",
+        "version": "2.1.0"
+      },
+      "status": "removed"
+    },
+    {
+      "new": {
+        "directory": "test-and-debug",
+        "name": "laywill-test-debug",
+        "version": "3.0.0"
+      },
+      "old": {
+        "directory": "11-bug-fixing-and-debugging",
+        "name": "laywill-bug-fixing-debugging",
+        "version": "2.1.0"
+      },
+      "status": "renamed"
+    },
+    {
+      "new": null,
+      "old": {
+        "directory": "17-build-and-ci-cd",
+        "name": "laywill-build-ci-cd",
+        "version": "2.1.0"
+      },
+      "status": "removed"
+    },
+    {
+      "new": null,
+      "old": {
+        "directory": "06-business-and-product",
+        "name": "laywill-business-product",
+        "version": "2.1.0"
+      },
+      "status": "removed"
+    },
+    {
+      "new": null,
+      "old": {
+        "directory": "14-data-and-database",
+        "name": "laywill-data-database",
+        "version": "2.1.0"
+      },
+      "status": "removed"
+    },
+    {
+      "new": null,
+      "old": {
+        "directory": "15-data-science-and-ai",
+        "name": "laywill-data-science-ai",
+        "version": "2.1.0"
+      },
+      "status": "removed"
+    },
+    {
+      "new": {
+        "directory": "maintenance",
+        "name": "laywill-maintenance",
+        "version": "3.0.0"
+      },
+      "old": {
+        "directory": "16-dependency-and-package-management",
+        "name": "laywill-dependency-management",
+        "version": "2.1.0"
+      },
+      "status": "renamed"
+    },
+    {
+      "new": {
+        "directory": "production",
+        "name": "laywill-production",
+        "version": "3.0.0"
+      },
+      "old": {
+        "directory": "22-deployment-and-release",
+        "name": "laywill-deployment-release",
+        "version": "2.1.0"
+      },
+      "status": "renamed"
+    },
+    {
+      "new": null,
+      "old": {
+        "directory": "13-developer-experience-and-tooling",
+        "name": "laywill-developer-experience",
+        "version": "2.1.0"
+      },
+      "status": "removed"
+    },
+    {
+      "new": {
+        "directory": "maintenance",
+        "name": "laywill-maintenance",
+        "version": "3.0.0"
+      },
+      "old": {
+        "directory": "04-documentation",
+        "name": "laywill-documentation",
+        "version": "2.1.0"
+      },
+      "status": "renamed"
+    },
+    {
+      "new": null,
+      "old": {
+        "directory": "12-frontend-and-ui",
+        "name": "laywill-frontend-ui",
+        "version": "2.1.0"
+      },
+      "status": "removed"
+    },
+    {
+      "new": null,
+      "old": {
+        "directory": "08-general-development",
+        "name": "laywill-general-development",
+        "version": "2.1.0"
+      },
+      "status": "removed"
+    },
+    {
+      "new": {
+        "directory": "infrastructure",
+        "name": "laywill-infrastructure",
+        "version": "3.0.0"
+      },
+      "old": {
+        "directory": "19-infrastructure-as-code",
+        "name": "laywill-infrastructure-code",
+        "version": "2.1.0"
+      },
+      "status": "renamed"
+    },
+    {
+      "new": null,
+      "old": {
+        "directory": "07-language-and-framework-specialists",
+        "name": "laywill-language-specialists",
+        "version": "2.1.0"
+      },
+      "status": "removed"
+    },
+    {
+      "new": {
+        "directory": "maintenance",
+        "name": "laywill-maintenance",
+        "version": "3.0.0"
+      },
+      "old": {
+        "directory": "05-planning-and-estimation",
+        "name": "laywill-planning-estimation",
+        "version": "2.1.0"
+      },
+      "status": "renamed"
+    },
+    {
+      "new": {
+        "directory": "production",
+        "name": "laywill-production",
+        "version": "3.0.0"
+      },
+      "old": {
+        "directory": "24-production-data-ops",
+        "name": "laywill-production-data-ops",
+        "version": "2.1.0"
+      },
+      "status": "renamed"
+    },
+    {
+      "new": {
+        "directory": "production",
+        "name": "laywill-production",
+        "version": "3.0.0"
+      },
+      "old": {
+        "directory": "23-production-ops-and-observability",
+        "name": "laywill-production-ops",
+        "version": "2.1.0"
+      },
+      "status": "renamed"
+    },
+    {
+      "new": {
+        "directory": "maintenance",
+        "name": "laywill-maintenance",
+        "version": "3.0.0"
+      },
+      "old": {
+        "directory": "10-refactoring-and-modernization",
+        "name": "laywill-refactoring-modernization",
+        "version": "2.1.0"
+      },
+      "status": "renamed"
+    },
+    {
+      "new": {
+        "directory": "review",
+        "name": "laywill-review",
+        "version": "3.0.0"
+      },
+      "old": {
+        "directory": "01-research-and-discovery",
+        "name": "laywill-research-discovery",
+        "version": "2.1.0"
+      },
+      "status": "renamed"
+    },
+    {
+      "new": {
+        "directory": "infrastructure",
+        "name": "laywill-infrastructure",
+        "version": "3.0.0"
+      },
+      "old": {
+        "directory": "20-security-and-secrets",
+        "name": "laywill-security-secrets",
+        "version": "2.1.0"
+      },
+      "status": "renamed"
+    },
+    {
+      "new": null,
+      "old": {
+        "directory": "21-specialized-domains",
+        "name": "laywill-specialized-domains",
+        "version": "2.1.0"
+      },
+      "status": "removed"
+    },
+    {
+      "new": {
+        "directory": "test-and-debug",
+        "name": "laywill-test-debug",
+        "version": "3.0.0"
+      },
+      "old": {
+        "directory": "09-testing-and-qa",
+        "name": "laywill-testing-qa",
+        "version": "2.1.0"
+      },
+      "status": "renamed"
+    }
+  ],
+  "summary": {
+    "agent_status": {
+      "added": 2,
+      "deleted": 144,
+      "merged": 36,
+      "moved": 23
+    },
+    "agents_new": 25,
+    "agents_old": 203,
+    "plugin_status": {
+      "removed": 11,
+      "renamed": 13
+    },
+    "plugins_new": 5,
+    "plugins_old": 24
+  }
+}
