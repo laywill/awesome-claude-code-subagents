@@ -231,17 +231,49 @@ def read_snapshot(tree: Tree) -> Snapshot:
     return Snapshot(agents, plugins, renames, tuple(sorted(duplicates)))
 
 
-def entry_problem(name: str, entry: Any) -> str | None:
-    """Why an overlay entry is malformed, or None when it is well formed."""
+def is_pr_list(value: Any) -> bool:
+    """A non-empty list of PR numbers (ints, not bools)."""
+    return (
+        isinstance(value, list)
+        and bool(value)
+        and all(isinstance(pr, int) and not isinstance(pr, bool) for pr in value)
+    )
+
+
+# The overlay's schema: each key, what its value must satisfy, and how a
+# FAIL line describes that. `via` is the only optional key; an explicit
+# `"to": null` is required so that a misspelt `to` can't pass as null.
+ENTRY_SCHEMA: dict[str, tuple[Callable[[Any], bool], str]] = {
+    "fate": (lambda v: v in SUCCESSOR_RULES, "merged or deleted"),
+    "to": (lambda v: v is None or isinstance(v, str), "a string or null"),
+    "reason": (lambda v: isinstance(v, str) and bool(v.strip()), "a non-empty string"),
+    "prs": (is_pr_list, "a non-empty list of PR numbers"),
+    "via": (
+        lambda v: isinstance(v, list) and all(isinstance(x, str) for x in v),
+        "a list of agent names",
+    ),
+}
+OPTIONAL_KEYS = frozenset({"via"})
+
+
+def entry_problems(name: str, entry: Any) -> list[str]:
+    """Every way an overlay entry breaks the schema; empty when it fits."""
     if not isinstance(entry, dict):
-        return f"overlay entry {name} is not an object"
-    if entry.get("fate") not in SUCCESSOR_RULES:
-        return f"overlay entry {name} has fate {entry.get('fate')!r}"
-    if not str(entry.get("reason") or "").strip():
-        return f"overlay entry {name} gives no reason"
-    if not entry.get("prs"):
-        return f"overlay entry {name} names no PR"
-    return None
+        return [f"overlay entry {name} is not an object"]
+    problems = [
+        f"overlay entry {name} has unknown key {key!r}"
+        for key in sorted(set(entry) - set(ENTRY_SCHEMA))
+    ]
+    problems += [
+        f"overlay entry {name} lacks {key!r}"
+        for key in sorted(set(ENTRY_SCHEMA) - OPTIONAL_KEYS - set(entry))
+    ]
+    problems += [
+        f"overlay entry {name}: {key} must be {expected}, not {entry[key]!r}"
+        for key, (valid, expected) in ENTRY_SCHEMA.items()
+        if key in entry and not valid(entry[key])
+    ]
+    return problems
 
 
 def parse_overlay(raw: Mapping[str, Any]) -> tuple[dict[str, Fate], list[str]]:
@@ -251,15 +283,15 @@ def parse_overlay(raw: Mapping[str, Any]) -> tuple[dict[str, Fate], list[str]]:
     for name, entry in sorted(raw.items()):
         if name.startswith("_"):
             continue
-        problem = entry_problem(name, entry)
-        if problem:
-            problems.append(problem)
+        entry_faults = entry_problems(name, entry)
+        if entry_faults:
+            problems += entry_faults
             continue
         fates[name] = Fate(
             entry["fate"],
-            entry.get("to"),
+            entry["to"],
             entry["reason"].strip(),
-            tuple(sorted(int(pr) for pr in entry["prs"])),
+            tuple(sorted(entry["prs"])),
             tuple(sorted(entry.get("via", []))),
         )
     return fates, problems

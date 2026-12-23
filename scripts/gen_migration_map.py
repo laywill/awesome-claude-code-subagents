@@ -67,15 +67,22 @@ def main(argv: list[str] | None = None) -> int:
     old = read_snapshot(GitTree(args.old_ref, args.repo))
     new = read_snapshot(GitTree(args.new_ref, args.repo))
     doc, problems = build_document((args.old_ref, args.new_ref), old, new, overlay)
+    # Render every output before writing any, so a failure writes nothing.
+    outputs: dict[Path, str] = {}
+    if args.out:
+        outputs[args.out] = dumps(doc)
+    if args.upgrading and not problems:
+        try:
+            text = args.upgrading.read_text(encoding="utf-8")
+            outputs[args.upgrading] = update_regions(text, doc)
+        except ValueError as error:
+            problems.append(f"{args.upgrading}: {error}")
     if problems:
         for problem in problems:
             print(f"FAIL  {problem}", file=sys.stderr)
         return 1
-    if args.out:
-        write(args.out, dumps(doc))
-    if args.upgrading:
-        text = args.upgrading.read_text(encoding="utf-8")
-        write(args.upgrading, update_regions(text, doc))
+    for path, rendered in outputs.items():
+        write(path, rendered)
     print(summary(doc))
     return 0
 
