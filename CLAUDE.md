@@ -36,7 +36,6 @@ Other top-level pieces:
 - `categories/<plugin>/.claude-plugin/plugin.json` — per-plugin manifest listing every agent file explicitly
 - `.claude/agents/` — repo-maintenance agents used *on* this repo. `agent-uplifter` applies the v3 template to one agent file end to end, stamps it and lints it clean; the per-plugin uplifts run one per file, and the calling session owns everything outside the file (four places, allowlist, ratchet, version bump). For bulk description rewrites without Claude tokens, use `scripts/compress-descriptions.py`.
 - No installer script: plugins are the only supported install path, and `install-agents.sh` was retired in v3 (`docs/decisions/0003-retire-install-agents.md`). Don't reintroduce one; vendoring users copy files from a tagged release
-- `tools/` — Claude Code skills that browse/fetch the catalog, installed to `~/.claude/commands/`
 - `AGENT_SECURITY_GUIDELINES.md` — authoritative keep/delete policy for safety content in agent files (read before writing any)
 
 ## A New Agent Must Beat the Built-ins

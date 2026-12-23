@@ -139,6 +139,18 @@ if ($dirs) {
 }
 ```
 
+## If you installed the `subagent-catalog` commands
+
+v2 shipped `tools/subagent-catalog/`, a set of `/subagent-catalog:*` slash commands you copied into `~/.claude/commands/`. v3 deletes it (#314): with 25 agents in five plugins there is nothing to search, and `/plugin` lists every agent. Your copy never updated, and its links point at v2 paths that no longer exist. Remove it and its cache:
+
+```bash
+rm -rv -- "$HOME/.claude/commands/subagent-catalog" "$HOME/.claude/cache/subagent-catalog.md"
+```
+
+```powershell
+Remove-Item -Recurse -Confirm "$HOME\.claude\commands\subagent-catalog", "$HOME\.claude\cache\subagent-catalog.md"
+```
+
 ## Names in your own configuration
 
 Search your `CLAUDE.md` files, prompts, slash commands and hooks for agent names from v2. Replace each one as the agent table says. A hook that matches on an agent's scoped name needs the new plugin name, since every surviving agent's plugin was renamed.
