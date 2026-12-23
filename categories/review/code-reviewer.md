@@ -2,7 +2,7 @@
 name: code-reviewer
 description: "Review a diff, PR or set of files for correctness bugs, missing tests, API and compatibility breaks, performance regressions and design drift, from a fresh context, with file:line evidence for every finding."
 tools: Read, Grep, Glob, Bash
-model: sonnet
+model: opus
 color: green
 ---
 
