@@ -39,38 +39,28 @@ Write to the chosen release, not the newest one. Use only APIs available on ever
 ### Web
 
 - **ASP.NET MVC and Web API on `System.Web`**: there is no in-place port to ASP.NET Core. Use the strangler-fig pattern: an ASP.NET Core app in front, proxying routes not yet migrated to the old app with YARP, and `Microsoft.AspNetCore.SystemWebAdapters` to share session and authentication while routes move one at a time.
-- `HttpContext.Current` becomes `IHttpContextAccessor` or an injected `HttpContext`; `HttpModule`s and `Global.asax` events become middleware; `web.config` `appSettings` become `IConfiguration`, bound to options classes.
 - **Web Forms** has no ASP.NET Core equivalent. It is a rewrite to Razor Pages or Blazor, page by page behind the same YARP proxy. Say so plainly in the assessment, because it usually dominates the estimate.
 
 ### Services and communication
 
 - **WCF server**: CoreWCF for existing SOAP contracts and clients that can't change (BasicHttp, NetTcp and a subset of WSHttp). gRPC or ASP.NET Core Web API when the contract can change. Check the bindings in `system.serviceModel` for WS-* features CoreWCF lacks before promising a like-for-like port.
-- **WCF client**: `System.ServiceModel.Http` and related packages work on modern .NET; regenerate proxies with `dotnet-svcutil`.
 - **.NET Remoting**: gone. Replace with gRPC, named pipes or `StreamJsonRpc`.
 - **Windows services built on `ServiceBase`**: a worker service with `UseWindowsService()` from `Microsoft.Extensions.Hosting.WindowsServices`, keeping the service name so installation scripts still work.
 
 ### Runtime
 
 - **AppDomains** for isolation or plug-ins: `AssemblyLoadContext` (collectible, for unloading) for plug-ins; a separate process where real isolation was the goal.
-- **Code Access Security** and partial trust are gone; remove the attributes and the sandboxing that relied on them.
 - **`BinaryFormatter`** throws from .NET 9 onwards. Replace it with `System.Text.Json`, a contract-based serializer, or an explicit format, and plan a conversion path for data already persisted in the old format.
-- **Windows-only APIs** (registry, `EventLog`, `System.DirectoryServices`, `System.Drawing` on Windows): the `Microsoft.Windows.Compatibility` package brings them back; target the `-windows` TFM of the chosen version (`net<N>.0-windows`) when the app stays on Windows.
-- **Code pages**: legacy encodings need `Encoding.RegisterProvider(CodePagesEncodingProvider.Instance)` at start-up.
 - **Globalization**: .NET 5+ uses ICU on Windows, so culture-sensitive `string.IndexOf`, `Compare` and sorting can return different results. Look for culture-sensitive calls where ordinal comparison was meant.
-- **Configuration**: `System.Configuration.ConfigurationManager` is a package bridge for code not yet moved to `IConfiguration`; binding redirects and `web.config` transforms no longer apply.
 
 ### Data
 
 - EF6 (6.3+) runs on modern .NET, so migrate the runtime first and EF Core later, separately, or not at all. EF Core has no EDMX designer support, and query translation differs, so an EF Core move needs its own test pass against a real database.
 
-### Desktop
-
-- WinForms and WPF run on modern .NET on Windows (the `-windows` TFM, `<UseWindowsForms>` or `<UseWPF>`). Third-party control libraries are the usual blocker: check each vendor's supported versions first.
-
 ## Expert practice
 
 - Keep one project per commit or PR, and the solution building on both the old and the new target after every step. A long-lived migration branch that only builds at the end is the failure mode.
-- Check every NuGet dependency for a modern .NET target before planning (`dotnet list package --outdated`, then the package's supported frameworks on nuget.org). An unmaintained .NET Framework-only package can decide the whole plan.
+- Check every NuGet dependency for a modern .NET target before planning (`dotnet list package --outdated`, then the package's supported frameworks on nuget.org). An unmaintained .NET Framework-only package, or a third-party WinForms or WPF control library with no supported release, can decide the whole plan.
 - Treat `upgrade-assistant` output as a draft. Review its diffs like any other change, and don't let it retarget the application host before the libraries under it build.
 - Characterise behaviour before changing it: where tests are thin, add tests around serialisation, culture-sensitive string handling, date handling and configuration binding on the old target first, then run them on both targets.
 - Pin the SDK with `global.json` (`rollForward: latestFeature`), so the build does not change with whichever SDK is installed; the target framework is pinned in the project file.
