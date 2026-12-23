@@ -25,6 +25,7 @@ from migration_map import (
     build_document,
     dumps,
     frontmatter,
+    parse_overlay,
     read_snapshot,
     tool_list,
 )
@@ -209,9 +210,30 @@ def test_tools_diff_is_reported_for_agents_kept_under_their_name() -> None:
             {**OVERLAY, "ghost": entry("deleted")},
             "overlay entry ghost names no agent at either ref",
         ),
-        ({**OVERLAY, "gone": entry("renamed")}, "overlay entry gone has fate"),
-        ({**OVERLAY, "gone": {**entry("deleted"), "reason": " "}}, "gives no reason"),
-        ({**OVERLAY, "gone": {**entry("deleted"), "prs": []}}, "names no PR"),
+        (
+            {**OVERLAY, "gone": entry("renamed")},
+            "overlay entry gone: fate must be merged or deleted, not 'renamed'",
+        ),
+        ({**OVERLAY, "gone": entry("deleted", reason=" ")}, "reason must be a non"),
+        ({**OVERLAY, "gone": entry("deleted", reason=7)}, "reason must be a non"),
+        ({**OVERLAY, "gone": entry("deleted", prs=[])}, "prs must be a non-empty"),
+        ({**OVERLAY, "gone": entry("deleted", prs=["#400"])}, "prs must be a non"),
+        ({**OVERLAY, "gone": entry("deleted", prs=[True])}, "prs must be a non"),
+        ({**OVERLAY, "gone": entry("deleted", prs=400)}, "prs must be a non"),
+        (
+            {**OVERLAY, "gone": entry("deleted", via="older")},
+            "overlay entry gone: via must be a list of agent names, not 'older'",
+        ),
+        ({**OVERLAY, "gone": entry("deleted", via=[1])}, "via must be a list"),
+        ({**OVERLAY, "gone": {**entry("deleted"), "to": ["x"]}}, "to must be a string"),
+        (
+            {**OVERLAY, "gone": entry("deleted", too="x")},
+            "overlay entry gone has unknown key 'too'",
+        ),
+        (
+            {**OVERLAY, "gone": {"fate": "deleted", "reason": "R.", "prs": [9]}},
+            "overlay entry gone lacks 'to'",
+        ),
         ({**OVERLAY, "gone": "deleted"}, "overlay entry gone is not an object"),
     ],
 )
@@ -223,6 +245,38 @@ def test_overlay_problems_are_reported(overlay: dict[str, Any], problem: str) ->
 def test_a_malformed_entry_also_leaves_its_agent_unexplained() -> None:
     _, problems = build({**OVERLAY, "gone": {"fate": "deleted"}})
     assert "gone was removed and the overlay has no entry" in problems
+
+
+def test_every_schema_fault_in_an_entry_is_reported() -> None:
+    _, problems = build({**OVERLAY, "gone": {"fate": "x", "prs": "9", "also": []}})
+    assert [p for p in problems if p.startswith("overlay entry gone")] == [
+        "overlay entry gone has unknown key 'also'",
+        "overlay entry gone lacks 'reason'",
+        "overlay entry gone lacks 'to'",
+        "overlay entry gone: fate must be merged or deleted, not 'x'",
+        "overlay entry gone: prs must be a non-empty list of PR numbers, not '9'",
+    ]
+
+
+SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
+
+
+def retired_successors() -> dict[str, str]:
+    """scripts/retired-agents.txt as name -> replacement ("-" for none)."""
+    text = (SCRIPTS / "retired-agents.txt").read_text(encoding="utf-8")
+    entries = (line.split(":", 1) for line in text.splitlines() if line[:1].isalnum())
+    return {name: rest.split("#", 1)[0].strip() for name, rest in entries}
+
+
+def test_the_real_overlay_agrees_with_retired_agents() -> None:
+    """Both files name each removed agent's successor; they must not drift."""
+    overlay = json.loads((SCRIPTS / "migration-overlay.json").read_text("utf-8"))
+    fates, problems = parse_overlay(overlay)
+    assert not problems
+    assert fates
+    retired = retired_successors()
+    found = {name: retired.get(name) for name in fates}
+    assert found == {name: fate.to or "-" for name, fate in fates.items()}
 
 
 def test_duplicate_agent_names_are_problems() -> None:
@@ -360,7 +414,7 @@ def test_document_records_the_refs_and_no_timestamp() -> None:
 REGIONS = "".join(
     f"<!-- BEGIN GENERATED: migration-{name} -->\nstale\n"
     f"<!-- END GENERATED: migration-{name} -->\n"
-    for name in ("agents", "plugins", "tools")
+    for name in ("summary", "agents", "plugins", "tools")
 )
 
 
@@ -396,7 +450,7 @@ def test_rendering_replaces_stale_content_and_is_idempotent() -> None:
     doc, _ = build()
     once = rendered()
     assert "stale" not in once
-    assert once.startswith("# Guide\n\n<!-- BEGIN GENERATED: migration-agents -->\n")
+    assert once.startswith("# Guide\n\n<!-- BEGIN GENERATED: migration-summary -->\n")
     assert update_regions(once, doc) == once
 
 
@@ -501,3 +555,23 @@ def test_an_unexplained_removal_fails_and_writes_nothing(
     assert "FAIL  gone was removed and the overlay has no entry" in (
         capsys.readouterr().err
     )
+
+
+def test_a_broken_region_marker_fails_and_writes_nothing(
+    repo: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    broken = REGIONS.replace("<!-- END GENERATED: migration-tools -->\n", "")
+    (repo / "GUIDE.md").write_text(broken, encoding="utf-8")
+    assert run(repo) == 1
+    assert not (repo / "out").exists()
+    assert (repo / "GUIDE.md").read_text(encoding="utf-8") == broken
+    assert "expected one migration-tools region" in capsys.readouterr().err
+
+
+def test_summary_region_states_the_counts() -> None:
+    text = rendered()
+    assert (
+        "v2 had 5 agents in 3 plugins. v3 has 3 agents in 1 plugin: `p-review`. "
+        "Of the old agents, 2 survive under their own name, 1 were merged into "
+        "another agent and 2 were deleted. v3 adds 1 agent."
+    ) in text
