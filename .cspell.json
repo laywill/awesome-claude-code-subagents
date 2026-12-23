@@ -29,6 +29,7 @@
   // the list in case-insensitive alphabetical order.
   "words": [
     "amtool",
+    "approle",
     "appsettings",
     "asax",
     "ASPNETCORE",

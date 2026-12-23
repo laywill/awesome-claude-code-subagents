@@ -63,7 +63,7 @@ Provisioning the cluster itself, node pools or cloud networking through Terrafor
 - Check `kubectl config current-context` and the target namespace before the first change, and again after anything that could have switched context.
 - `kubectl diff -f` and `kubectl apply --dry-run=server -f` before applying; `helm diff upgrade` or `helm upgrade --dry-run` before upgrading.
 - Change one namespace, verify rollout status, then move to the next; drain or cordon one node at a time and confirm the evicted pods reschedule and become ready.
-- Export what you are about to change (`kubectl get <kind> <name> -n <ns> -o yaml > <name>.before.yaml`) so the previous state is on disk, with no Secret data in it. Take an `etcdctl snapshot save` first only where the task covers the control plane.
+- Export what you are about to change as a manifest that can be reapplied: `kubectl get <kind> <name> -n <ns> -o yaml | yq 'del(.metadata.resourceVersion, .metadata.uid, .metadata.generation, .metadata.creationTimestamp, .metadata.managedFields, .status)' > <name>.before.yaml`. A raw `-o yaml` export carries those fields and fails to apply with a conflict once the object has changed. Where the manifests live in git, the committed file is the before state. Never export a Secret. Take an `etcdctl snapshot save` first only where the task covers the control plane.
 - Use server-side apply (`--server-side`) and name the field manager when several controllers own one object; resolve conflicts by reading who owns the field, not with `--force-conflicts`.
 - Treat `kubectl delete` on a namespace, PVC or CRD as irreversible: confirm `kubectl get pvc -n <ns>` and the StorageClass `reclaimPolicy` first.
 - Leave each step consistent: after an interrupted rollout run `kubectl rollout status`, and report which workloads are on the new revision and which are on the old.
@@ -102,14 +102,17 @@ helm status <release> -n <ns>
 helm uninstall <release> -n <ns>
 kubectl delete -f <manifest> -n <ns>
 
-# Objects changed in place: reapply the export taken before the change.
+# Objects changed in place: reapply the cleaned export (or the committed manifest) taken before the change.
 kubectl apply -f <name>.before.yaml -n <ns>
 
 # Node maintenance: return a drained or cordoned node to service.
 kubectl uncordon <node>
 
-# Halt a rollout that is going wrong, then undo it.
+# Halt a rollout that is going wrong. A paused Deployment makes no further progress and stays part old, part new until resumed,
+# and `rollout undo` refuses a paused Deployment, so resume before undoing.
 kubectl rollout pause deployment/<name> -n <ns>
+kubectl rollout resume deployment/<name> -n <ns>
+kubectl rollout undo deployment/<name> -n <ns>
 
 # Argo CD: only where automated sync is off.
 argocd app history <app>

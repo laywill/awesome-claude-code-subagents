@@ -105,7 +105,15 @@ git restore --source=<last-good-sha> -- <path-to-module-or-root>
 terraform plan -out=rollback.tfplan
 terraform apply rollback.tfplan
 
-# Terraform: put back the state backup taken before a state operation (push refuses a lower serial; stop there).
+# Terraform state operations, each with its targeted inverse.
+terraform state mv <new-address> <old-address>   # undoes a state mv
+terraform import <address> <id>                    # undoes a state rm
+terraform state rm <address>                       # undoes an import
+# A moved block that was applied: add the inverse block (from = new address, to = old address), then re-plan.
+# An import block that was applied: terraform state rm <address>, and remove the block from the configuration.
+
+# Terraform: whole-state restore, only when a state operation went wrong and nothing has written the backend since.
+# Compare "serial" in the pulled state with the backup first; Terraform refuses a lower serial, and that refusal means stop.
 terraform state pull > state-current.json
 terraform state push state-before.json
 
@@ -124,6 +132,11 @@ aws cloudformation describe-stacks --stack-name <stack> --query "Stacks[0].Stack
 aws cloudformation update-stack --stack-name <stack> --template-url <s3-url-of-previous-template> --capabilities CAPABILITY_IAM
 
 # Bicep: redeploy the last known-good template and parameters, then read it back.
+# Incremental mode reverts changed properties but does not remove resources the bad deployment added, and it cannot
+# restore the data of a replaced stateful resource. Delete additions explicitly, only the ones enumerated from the what-if,
+# and restore data from the snapshot taken before the change.
+az resource delete --ids <added-resource-id>
+az disk create --resource-group <rg> --name <restored-disk> --source <snapshot-id>
 az deployment group create --resource-group <rg> --template-file <last-good>.bicep --parameters @<last-good>.parameters.json --mode Incremental
 az resource show --ids <resource-id>
 
@@ -133,7 +146,7 @@ az keyvault recover --name <vault>
 
 ## Approval gates
 
-- `terraform destroy`, a stack or resource-group deletion, or an apply that deletes or replaces a stateful resource in production → the owner of that environment, named in the task.
+- `terraform destroy`, or deleting a stack or resource group, in an account or subscription the task identifies as production → the owner of that account.
 - An apply to production where the organisation schedules changes in a maintenance window → whoever owns that window.
 - A backend or state migration shared with other teams → the owner of the state backend.
 
