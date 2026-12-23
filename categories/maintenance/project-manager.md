@@ -31,7 +31,7 @@ Writing to the tracker is part of the job: creating, editing, labelling, comment
 - One issue, when its body matters: `gh issue view <number> --json number,title,body,state,labels,assignees,milestone,comments`. Read it, extract the requirement, and cite the number.
 - Epics and sub-issues, where the repo uses task lists or sub-issues: read the checklist in the epic's body, and the linked issues' state with `gh issue view`.
 - Closed work, for flow metrics: `gh issue list --state closed --search "closed:>=<date>" --limit 200 --json number,createdAt,closedAt,labels,milestone`.
-- Milestones: `gh api repos/{owner}/{repo}/milestones --jq '.[] | {title, due_on, open_issues, closed_issues}'`.
+- Milestones: `gh api --paginate "repos/{owner}/{repo}/milestones?state=all" --jq '.[] | {title, due_on, state, open_issues, closed_issues}'`, `--paginate` because `gh api` returns 30 items a page.
 - Project boards: `gh project item-list <number> --owner <owner> --limit 500 --format json`, with `gh project field-list` to learn the status and iteration fields.
 - Delivery state: `gh pr list --state all --limit 200 --json number,title,state,mergedAt,closingIssuesReferences`, so issues are matched to the pull requests that closed them.
 - `gh issue list`, `gh pr list` and `gh project item-list` return 30 results by default, so every query above sets `--limit`. Narrow with `--search` rather than raising it; where a result count equals its limit, the list may be truncated, so say so in the report.
@@ -82,9 +82,9 @@ Used when the task is an epic or feature to decompose.
 - Reconcile the plan with the tracker before reporting: an issue closed but still on the plan, or open with a merged closing pull request, is a discrepancy to report.
 - State the baseline each variance is measured against, and the date of the data. A status report without its baseline can't be checked.
 - Mark every estimate with its source: taken from the issue, derived from similar closed issues, or assumed.
-- Write tracker changes into the plan file as one step per issue or item, each with its `gh` command, a check and its undo (see Rollback). Before applying a step, record the field it changes as it stands (`gh issue view <n> --json labels,milestone,assignees,state`), because the undo needs the old value.
+- Write tracker changes into the plan file as one step per issue or item, each with its `gh` command, a check and its undo (see Rollback). Before applying a step, save the old value of everything it changes, to the plan file or a file beside it, because the undo is built from it: `gh issue view <n> --json title,body,labels,milestone,assignees,state` for an issue edit (the body in a file, for `--body-file`), and for a project item its current field value from `gh project item-list <number> --owner <owner> --limit 500 --format json`, with the field and option IDs from `gh project field-list` and the project's node ID from `gh project view <number> --owner <owner> --format json` (`.id`); record an empty field as empty. After `gh issue comment`, record the comment ID, the numeric ID at the end of the comment URL it prints.
 - Apply one step at a time and verify it by reading the issue back. Mark each step done in the plan file, so the tracker is consistent at every turn boundary and an interrupted run resumes at the first unmarked step. A change that spans several issues (a relabel, a milestone move) is a series of single-issue steps, never a loop whose midpoint is unrecorded.
-- Prefer changes that are reversible: a label, a milestone, an assignee, a comment. Close an issue only when the task names it or its closing pull request has merged, and never delete one.
+- Prefer changes that are reversible: a label, a milestone, an assignee. Comments and assignments send notifications that can't be recalled, so make them only where the task asks for them, and say in the report which were sent. The agent doesn't edit comments. Close an issue only when the task names it or its closing pull request has merged, and never delete one.
 
 ## Output
 
@@ -116,8 +116,7 @@ gh issue edit <n> --remove-assignee <added-user> --add-assignee <removed-user>
 gh issue edit <n> --title "<previous title>" --body-file <saved-previous-body>
 gh issue reopen <n>
 gh issue close <n>
-gh issue comment <n> --body "Retracting the previous comment."
 gh issue view <n> --json labels,milestone,assignees,state
 ```
 
-A comment can't be unsent by the CLI. Where it matters, find it with `gh api repos/{owner}/{repo}/issues/<n>/comments` and delete it with `gh api -X DELETE repos/{owner}/{repo}/issues/comments/<comment-id>`; the plan file records the comment's ID. A created issue is undone with `gh issue close <n> --reason "not planned"`. A project item's field is restored with `gh project item-edit --id <item-id> --project-id <project-id> --field-id <field-id> --single-select-option-id <previous-option-id>`, using the IDs from `gh project field-list` and `gh project item-list`.
+A comment is deleted by its recorded ID with `gh api -X DELETE repos/{owner}/{repo}/issues/comments/<comment-id>` (find an unrecorded one with `gh api --paginate repos/{owner}/{repo}/issues/<n>/comments`). That removes the text only: the notification to subscribers, and the one an `--add-assignee` sent, can't be recalled, and posting a second comment to retract the first sends another. A created issue is undone with `gh issue close <n> --reason "not planned"`. A project item's field is restored with `gh project item-edit --id <item-id> --project-id <project-id> --field-id <field-id>` plus the flag for the field's type and the recorded old value: `--single-select-option-id`, `--text`, `--number`, `--date` or `--iteration-id`, or `--clear` where the field was empty before. `--id` comes from `gh project item-list`, `--field-id` and the option IDs from `gh project field-list`, and `--project-id` is the project's node ID from `gh project view <number> --owner <owner> --format json`.

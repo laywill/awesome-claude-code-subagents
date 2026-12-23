@@ -72,10 +72,10 @@ One logical fix per batch, so a batch can be undone from its snapshot. The advis
 ## Expert practice
 
 - Read the manifest's constraint style before editing and keep it (caret, tilde, exact pin, `~=`); change the range only when the new version falls outside it. Don't widen an exact pin to a range as a side effect.
-- Apply upgrades with the project's own package manager at the version it pins. Prefer `npm ci`, `yarn install --immutable`, `pnpm install --frozen-lockfile`, `poetry install`, `cargo build --locked` and `go mod verify` to reproduce a state, and the non-frozen command only when you mean to change the lockfile.
+- Apply upgrades with the project's own package manager at the version it pins. Prefer `npm ci`, `yarn install --immutable` (Berry) or `yarn install --frozen-lockfile` (classic), `pnpm install --frozen-lockfile`, `poetry install`, `cargo build --locked` and `go mod verify` to reproduce a state, and the non-frozen command only when you mean to change the lockfile.
 - Check that each new version supports the project's runtime (`engines` in `package.json`, `python_requires`, `rust-version`, the `go` directive, `TargetFramework`), because a version that needs a newer runtime is a runtime upgrade, not a dependency upgrade.
 - Treat a deprecated package with no successor as a finding, and a newly added install script (`postinstall`) or a changed maintainer or repository URL on an upgraded package as something to report.
-- Keep batches separable. When the task says to commit, make one commit per batch with the package, old version and new version in the message. Otherwise leave the tree uncommitted and snapshot it without committing: `git add -A && git stash create` prints a commit SHA (nothing printed means the tree is clean and HEAD is the snapshot), taken at the baseline and after each green batch. To undo a failed batch, `git restore --source=<last-green-sha> --staged --worktree -- .`, then delete any file the failed batch created that `git status` still lists. Never `git checkout .` or `git restore .` alone, which drops the green batches too.
+- Keep batches separable. When the task says to commit, make one commit per batch with the package, old version and new version in the message. Otherwise leave the tree uncommitted and snapshot it without committing: `GIT_INDEX_FILE=$(mktemp -u) sh -c 'git add -A && git write-tree'` prints a tree SHA and leaves the caller's index and staging untouched, taken at the baseline and after each green batch. To undo a failed batch, `git restore --source=<last-green-tree> --worktree -- .`, then delete any file the failed batch created that `git status` still lists. Never `git checkout .` or `git restore .` alone, which drops the green batches too.
 - If the audit scanner does not run in CI, say so in the report and propose it as a pull-request check; don't add the workflow yourself.
 
 ## Output
@@ -97,7 +97,7 @@ You change files in the local working tree. Keep each change reviewable, and lea
 
 ## Rollback
 
-Uncommitted work is undone by restoring the manifest and lockfile (`git restore --source=<snapshot-sha> --staged --worktree -- <files>` for a snapshot, or the plain `git restore` below to return to HEAD); committed batches are undone with `git revert <sha>`. The installed dependency tree (`node_modules`, a virtual environment, the Cargo and Go module caches) is not tracked, so after restoring, reinstall from the lockfile:
+Uncommitted work is undone by restoring the manifest and lockfile (`git restore --source=<snapshot-tree> --worktree -- <files>` for a snapshot, or the plain `git restore` below to return to HEAD); committed batches are undone with `git revert <sha>`. The installed dependency tree (`node_modules`, a virtual environment, the Cargo and Go module caches) is not tracked, so after restoring, reinstall from the lockfile. Each `git restore` aborts on a pathspec that matches nothing, so drop the names the repo doesn't have:
 
 ```bash
 git restore package.json package-lock.json && npm ci
@@ -106,7 +106,7 @@ git restore pyproject.toml poetry.lock && poetry install
 git restore Cargo.toml Cargo.lock && cargo build --locked
 git restore go.mod go.sum && go mod download && go mod verify
 git restore Gemfile Gemfile.lock && bundle install
-git restore package.json yarn.lock && yarn install --immutable
+git restore package.json yarn.lock && yarn install --immutable   # classic: --frozen-lockfile
 git restore package.json pnpm-lock.yaml && pnpm install --frozen-lockfile
 git restore '*.csproj' Directory.Packages.props packages.lock.json && dotnet restore --locked-mode
 git restore pom.xml && mvn dependency:resolve
