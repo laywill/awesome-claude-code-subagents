@@ -162,7 +162,11 @@ Search your `CLAUDE.md` files, prompts, slash commands and hooks for agent names
 These agents kept their name, but their `tools` list is different in v3:
 
 <!-- BEGIN GENERATED: migration-tools -->
-No agent kept under its v2 name has a different `tools` list.
+| Agent | v3 plugin | Tools removed | Tools added |
+| --- | --- | --- | --- |
+| `log-analyzer` | `laywill-test-debug` | Edit, Write | - |
+| `regression-hunter` | `laywill-test-debug` | Edit | - |
+| `snapshot-updater` | `laywill-test-debug` | Write | - |
 <!-- END GENERATED: migration-tools -->
 
 A permission rule can't be scoped to a subagent, so none of your existing rules depended on an agent's old grants. What changes is how an agent behaves:
