@@ -6,7 +6,7 @@ Called by scripts/validate-catalog.sh, which passes its arguments through:
     python3 scripts/catalog_lint.py [--verbose] [category-dir ...]
     python3 scripts/catalog_lint.py --file <agent-file> [--file ...]
 
-It checks the ratchet and allowlist files, checks each operating-notes
+It checks the ratchet, allowlist and retired-agents files, checks each operating-notes
 template against the block under its profile's heading in
 AGENT_SECURITY_GUIDELINES.md section 7, and runs the
 per-file rules in scripts/agent_lint.py over every agent file. A finding's
@@ -15,9 +15,9 @@ class decides whether it fails:
     C   content finding: FAIL in a category listed in
         scripts/lint-enforced-categories.txt, WARN everywhere else
     F   always FAIL: a stamped block that exists but is malformed or has
-        drifted from its template, or an allowlist entry the file's own
-        profile rules out
-    W   always WARN: the invented-metric heuristic
+        drifted from its template, an allowlist entry the file's own
+        profile rules out, or a retired agent name (#376)
+    W   always WARN: the invented-metric and unknown-hand-off heuristics
 
 Outside the enforced categories the pre-v3 catalog raises thousands of
 warnings, so by default they print as counts by rule and by category.
@@ -31,8 +31,9 @@ what agent-uplifter needs while other uplifts edit sibling files: no other
 agent file is read. A relative path is taken from the repository root. Every
 finding for the named files prints in full, FAIL or WARN by the same ratchet,
 and a count comes last. A path that isn't an agent file fails, and then nothing
-is linted and no count prints. The ratchet, allowlist and template checks
-still run; they read file names and config, not agent files.
+is linted and no count prints. The ratchet, allowlist, retired-agents and
+template checks still run; they read file names and config, not agent files.
+The hand-off rules learn the catalog's agent names from file names, too.
 
 Standard library only: CI runs it with the runner's system Python.
 """
@@ -45,6 +46,7 @@ import re
 import sys
 from collections import Counter
 from pathlib import Path
+from typing import NamedTuple
 
 from agent_file import (
     ALLOWLIST_FILE,
@@ -57,6 +59,13 @@ from agent_file import (
     split_lines,
 )
 from agent_lint import Finding, lint_file
+from lint_content import (
+    BUILT_IN_AGENTS,
+    NO_REPLACEMENT,
+    RETIRED_ENTRY_RE,
+    RETIRED_FILE,
+    Roster,
+)
 from lint_model import Severity
 
 ENFORCED_FILE = "scripts/lint-enforced-categories.txt"
@@ -109,6 +118,40 @@ def check_allowlist(text: str, agent_names: set[str]) -> list[str]:
             failures.append(
                 f"{where}: unknown rule '{rule}' ({', '.join(ALLOWLIST_RULES)})"
             )
+    return failures
+
+
+def check_retired(text: str, agent_names: set[str]) -> list[str]:
+    """Failures for malformed, repeated or impossible retired-agent entries."""
+    failures = []
+    seen: set[str] = set()
+    replacements = agent_names | BUILT_IN_AGENTS | {NO_REPLACEMENT}
+    for no, line in enumerate(split_lines(text), start=1):
+        if line.strip() == "" or line.strip().startswith("#"):
+            continue
+        where = f"{RETIRED_FILE}:{no}"
+        match = RETIRED_ENTRY_RE.fullmatch(line)
+        if not match:
+            failures.append(
+                f"{where} is not '<retired-name>: <replacement> # <reason>': {line}"
+            )
+            continue
+        name, replacement, reason = match.groups()
+        problems = (
+            (not reason.strip(), f"{where} has no reason after '#'"),
+            (name in seen, f"{where} repeats {name}"),
+            (name in agent_names, f"{where}: {name} is still an agent in categories/"),
+            (
+                replacement not in replacements,
+                (
+                    f"{where}: replacement {replacement} is not an agent in "
+                    f"categories/, a built-in ({', '.join(sorted(BUILT_IN_AGENTS))})"
+                    f" or '{NO_REPLACEMENT}'"
+                ),
+            ),
+        )
+        failures += [message for problem, message in problems if problem]
+        seen.add(name)
     return failures
 
 
@@ -247,6 +290,43 @@ def load_ratchet(
     return enforced, allow
 
 
+def load_roster(root: Path, files: list[str], out: Reporter) -> Roster:
+    """The hand-off roster: agent names from file names, retired names checked."""
+    agent_names = {Path(f).stem for f in files}
+    retired: dict[str, str] = {}
+    path = root / RETIRED_FILE
+    if not path.is_file():
+        out.fail(f"{RETIRED_FILE} does not exist")
+    else:
+        text = read_text(path)
+        for message in check_retired(text, agent_names):
+            out.fail(message)
+        # A retired name that is still an agent has failed above already; it
+        # isn't also reported in the agent's own files.
+        retired = {
+            name: replacement
+            for name, replacement in Roster.parse_retired(text).items()
+            if name not in agent_names
+        }
+    return Roster(frozenset(agent_names), retired)
+
+
+class Config(NamedTuple):
+    """The checked config files, as the per-file lint reads them."""
+
+    enforced: set[str]
+    allow: Allowlist
+    roster: Roster
+
+
+def load_config(root: Path, files: list[str], out: Reporter) -> Config:
+    """Read and check the ratchet, the allowlist and the retired-agents list."""
+    out.section("The content-lint ratchet and allowlist are well-formed")
+    enforced, allow = load_ratchet(root, files, out)
+    out.section(f"{RETIRED_FILE} is well-formed (#376)")
+    return Config(enforced, allow, load_roster(root, files, out))
+
+
 def select_files(
     root: Path, files: list[str], only: list[str], out: Reporter
 ) -> list[str] | None:
@@ -282,8 +362,7 @@ def run(
     out = Reporter()
     files = agent_files(root)
 
-    out.section("The content-lint ratchet and allowlist are well-formed")
-    enforced, allow = load_ratchet(root, files, out)
+    config = load_config(root, files, out)
 
     out.section(f"Operating-notes templates match {GUIDELINES_FILE} §7")
     # §7 is the wording's source of truth; templates/ is what gets stamped.
@@ -293,8 +372,8 @@ def run(
         out.fail(message)
 
     out.section(
-        "Agent content: frontmatter, body skeleton, markup, stamp, banned content "
-        "(#318)"
+        "Agent content: frontmatter, body skeleton, markup, stamp, banned content, "
+        "hand-offs (#318, #376)"
     )
     targets = files if only is None else select_files(root, files, only, out)
     if targets is None:
@@ -302,9 +381,11 @@ def run(
     findings = [
         finding
         for f in targets
-        for finding in lint_file(f, read_text(root / f), templates, allow)
+        for finding in lint_file(
+            f, read_text(root / f), templates, config.allow, config.roster
+        )
     ]
-    failures, warnings = ratchet(findings, enforced)
+    failures, warnings = ratchet(findings, config.enforced)
     for f in failures:
         out.fail(f"{f.path}: [{f.rule}] {f.message}")
     if only is None:

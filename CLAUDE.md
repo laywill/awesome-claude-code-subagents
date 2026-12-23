@@ -56,6 +56,8 @@ Adding, renaming, moving, or deleting an agent means updating all four, or the p
 3. `categories/<plugin>/README.md` — description under "Available Subagents", plus the "Quick Selection Guide" table row
 4. Root `README.md` — `- [**agent-name**](categories/<plugin>/agent-name.md) - Brief description`, alphabetical within the plugin
 
+Removing, renaming or merging an agent also adds its old name to `scripts/retired-agents.txt` (see Content lint and the per-category ratchet).
+
 Bump versions when publishing changes: the plugin's `plugin.json` `version`, and `.claude-plugin/marketplace.json` `metadata.version`. The exception is work on an open release train (see Git Workflow), where the train sets every version once and PRs into it change none.
 
 ## Agent File Format
@@ -207,6 +209,7 @@ A subagent can't talk to the user. It runs to the end and returns one final mess
 - **Write "the caller", not "the user"**, wherever the agent file means whoever invoked it, and don't explain the mechanism in the file ("You can't ask the user mid-task"); state the behaviour.
 - **Anything the user must see is named in `## Output`.** An assumption, a default chosen, a warning about the user's choice, a risk found along the way: if Output doesn't list it, the final report can drop it.
 - **Approval gates stop and hand back.** At a gate's trigger the agent stops and returns the operation and who must confirm it, unless the task already says it is confirmed or that no such process exists.
+- **A hand-off names the target agent in backticks, in `## Scope` or `## Output`.** A subagent can't start another one, so "route licence findings to `license-auditor`" is routing advice for the caller, which decides whether to dispatch; it is never an instruction to invoke the agent. Name only an agent in the catalog or a built-in (`Explore`, `Plan`, `general-purpose`, `claude`). The lint fails on a name listed in `scripts/retired-agents.txt` anywhere in an agent file outside fenced code and the stamped block, and warns on an agent-shaped name in backticks in Scope or Output that no agent answers to (#376).
 
 The stamped operating notes already follow this ("stop and report what you need", "return the plan"). #370 records how the template got it wrong.
 
@@ -304,6 +307,8 @@ It reports every failure it finds rather than stopping at the first, and exits n
 | `templates/operating-notes-{findings,local,live}.md` match their blocks in `AGENT_SECURITY_GUIDELINES.md` §7 | the stamped wording drifting from the policy it comes from |
 | A stamped operating-notes block, where one exists, matches its profile's template | a hand-edited block, a marker naming the wrong profile, a legacy `tier=N` marker, or a missing or repeated marker |
 | `scripts/lint-enforced-categories.txt` and `scripts/lint-allowlist.txt` are well-formed | a misspelt category that silently enforces nothing; an allowlist entry with no reason, an unknown rule, or an agent that no longer exists |
+| `scripts/retired-agents.txt` is well-formed | an entry with no reason, a repeated name, a retired name that is still an agent, or a replacement that is neither an agent, a built-in nor `-` |
+| No agent file names a retired agent | a hand-off left pointing at an agent that was removed, renamed or merged; the message names the replacement |
 
 Adding an agent therefore means updating the count in the README badge and in `.claude-plugin/marketplace.json`, not just the four places.
 
@@ -312,7 +317,8 @@ Adding an agent therefore means updating the count in the README badge and in `.
 The rules marked as linted under Agent File Format (frontmatter keys, values and profile rules; Body skeleton; Markup; Operating notes; the Retired and Structural lines of Banned content) are checked by `scripts/agent_lint.py`, one file at a time. It parses each file once into `scripts/lint_model.py`'s immutable model, then runs the rules in `scripts/lint_frontmatter.py`, `scripts/lint_body.py` and `scripts/lint_content.py`, which are functions over that model and never re-parse text. `scripts/catalog_lint.py` runs it over the catalog and applies the ratchet, and `validate-catalog.sh` runs that. The stamper reads files through the same model, so the two can't disagree about a heading, a fence or a stamp marker. Most agent files predate v3, so these findings are ratcheted:
 
 - **`scripts/lint-enforced-categories.txt`** lists category directories. In a listed category every content finding fails the build; elsewhere it is a warning. Each plugin's v3 uplift adds its directory as its last step; #328 requires every category and removes the ratchet.
-- Two exceptions to the ratchet: a stamped block that exists but has drifted or is malformed, and a `sonnet-instead-of-opus` entry on a live agent, always fail; the invented-metric heuristic (`metric-invented`) only ever warns.
+- Exceptions to the ratchet: a stamped block that exists but has drifted or is malformed, a `sonnet-instead-of-opus` entry on a live agent, and a retired agent name (`handoff-retired`) always fail; the invented-metric and unknown-hand-off heuristics (`metric-invented`, `handoff-unknown`) only ever warn.
+- **`scripts/retired-agents.txt`** maps each removed agent name to the agent that took its job, a built-in, or `-` for none, one per line as `<retired-name>: <replacement> # <reason>`, added in the PR that removes, renames or merges the agent. The hand-off rules read agent names from file names, so `--file` still reads no sibling file.
 - Warnings print as counts by rule and by category. `./scripts/validate-catalog.sh --verbose` lists every one; `./scripts/validate-catalog.sh review` lists that category's. Arguments change what is printed, never what fails.
 - **`scripts/lint-allowlist.txt`** holds the reviewed per-file exceptions, one per line as `<agent-name>: <rule> # <reason>`. The one rule is `sonnet-instead-of-opus`, valid on agents that are not live. The reason is mandatory.
 - **`python3 scripts/catalog_lint.py --file <path>`** (repeatable) lints only the named agent files, reading no other agent file, and prints every finding for them in full, warnings included, then a count. The ratchet still decides FAIL or WARN. Unlike the arguments above, it changes what fails, so `validate-catalog.sh` refuses it. `agent-uplifter` uses it, since parallel uplifts are editing the sibling files.
