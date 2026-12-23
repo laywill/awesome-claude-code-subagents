@@ -123,11 +123,11 @@ Infrastructure subagents change live infrastructure with Terraform, Kubernetes a
 
 Production subagents act on live production systems: deployments and rollbacks, incident response, data migrations, backup and restore, and retention enforcement.
 
-- [**backup-restore-manager**](categories/production/backup-restore-manager.md) - Backup and recovery specialist
-- [**data-migrator**](categories/production/data-migrator.md) - Data migration specialist
-- [**deployer**](categories/production/deployer.md) - Deployment automation specialist
-- [**incident-responder**](categories/production/incident-responder.md) - System incident response expert
-- [**retention-policy-enforcer**](categories/production/retention-policy-enforcer.md) - Data retention policy management
+- [**backup-restore-manager**](categories/production/backup-restore-manager.md) - Verified backups, restores and replication
+- [**data-migrator**](categories/production/data-migrator.md) - Online schema changes and batched backfills
+- [**deployer**](categories/production/deployer.md) - Metric-gated progressive deploys and rollback
+- [**incident-responder**](categories/production/incident-responder.md) - Incident triage, containment and postmortems
+- [**retention-policy-enforcer**](categories/production/retention-policy-enforcer.md) - Dry-run-verified retention purges and erasure
 
 <br />
 
