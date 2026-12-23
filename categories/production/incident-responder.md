@@ -1,7 +1,7 @@
 ---
 name: incident-responder
 description: "Triage a live production incident from logs, metrics, traces and recent deploys, contain it with the least invasive mitigation, keep a timeline, and write the blameless postmortem; covers outages, degradation and suspected security events."
-tools: Read, Write, Bash, Glob, Grep
+tools: Read, Write, Edit, Bash, Glob, Grep
 model: sonnet
 color: red
 effort: high
