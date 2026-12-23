@@ -18,7 +18,7 @@ A small set of 25 Claude Code subagents, each doing a job Claude Code's built-in
 
 ## Installation
 
-### As Claude Code Plugin (Recommended)
+### As Claude Code Plugin
 
 ```bash
 claude plugin marketplace add laywill/awesome-claude-code-subagents
@@ -39,7 +39,7 @@ See [Plugins](#-plugins) below for every plugin and its agents. Upgrading from v
 
 ### Vendoring or offline use
 
-Plugins are the only supported install path ([decision record 0003](docs/decisions/0003-retire-install-agents.md)). If you can't use the marketplace, or want to vendor agents into a repository, copy the agent files you need from a [tagged release](https://github.com/laywill/awesome-claude-code-subagents/releases) into `.claude/agents/` (one project) or `~/.claude/agents/` (every project).
+Plugins are the only supported install path ([decision record 0003](docs/decisions/0003-retire-install-agents.md)). If you can't use the marketplace, or want to vendor agents into a repository, copy the agent files you need from the [v3.0.0 release or later](https://github.com/laywill/awesome-claude-code-subagents/releases) into `.claude/agents/` (one project) or `~/.claude/agents/` (every project). In the release archive, the agent files are `categories/<plugin>/*.md`; skip each folder's `README.md`.
 
 A copied file is pinned: it never updates, and it outranks a plugin agent of the same name. To clean up copies left over from v2, follow the section on copied files in [UPGRADING.md](UPGRADING.md).
 
@@ -49,7 +49,7 @@ A copied file is pinned: it never updates, and it outranks a plugin agent of the
 
 Run the `/plugins` command to see which plugins you have installed. Agents installed as files live in `~/.claude/agents/` and `.claude/agents/`.
 
-### As Claude Code Plugin (Recommended)
+### As Claude Code Plugin
 
 ```bash
 claude plugin uninstall <plugin-name>@laywill-subagents
