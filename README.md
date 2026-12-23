@@ -88,11 +88,11 @@ Codebase search and plan-mode research are covered by Claude Code's built-in `Ex
 
 Test and debug subagents close coverage gaps, update snapshot baselines, diagnose defects, analyse logs and bisect regressions in the local checkout.
 
-- [**coverage-gap-filler**](categories/test-and-debug/coverage-gap-filler.md) - Test coverage improvement specialist
-- [**debugger**](categories/test-and-debug/debugger.md) - Advanced debugging specialist
-- [**log-analyzer**](categories/test-and-debug/log-analyzer.md) - Log analysis and diagnostics expert
-- [**regression-hunter**](categories/test-and-debug/regression-hunter.md) - Regression detection specialist
-- [**snapshot-updater**](categories/test-and-debug/snapshot-updater.md) - Snapshot test management
+- [**coverage-gap-filler**](categories/test-and-debug/coverage-gap-filler.md) - Unit, integration and e2e tests for the riskiest coverage gaps
+- [**debugger**](categories/test-and-debug/debugger.md) - Reproduce, root-cause and fix bugs with a regression test
+- [**log-analyzer**](categories/test-and-debug/log-analyzer.md) - Log timelines and cross-service root cause with quoted evidence
+- [**regression-hunter**](categories/test-and-debug/regression-hunter.md) - Find the culprit commit with a verified git bisect predicate
+- [**snapshot-updater**](categories/test-and-debug/snapshot-updater.md) - Update snapshot baselines for intended changes only
 
 ### [Maintenance](categories/maintenance/)
 

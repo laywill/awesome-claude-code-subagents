@@ -2107,11 +2107,9 @@
         "plugin": "laywill-test-debug",
         "tools": [
           "Bash",
-          "Edit",
           "Glob",
           "Grep",
-          "Read",
-          "Write"
+          "Read"
         ]
       },
       "old": {
@@ -3037,11 +3035,9 @@
         "plugin": "laywill-test-debug",
         "tools": [
           "Bash",
-          "Edit",
           "Glob",
           "Grep",
-          "Read",
-          "Write"
+          "Read"
         ]
       },
       "old": {
@@ -3062,7 +3058,10 @@
       "status": "moved",
       "successor": null,
       "tools_added": [],
-      "tools_removed": [],
+      "tools_removed": [
+        "Edit",
+        "Write"
+      ],
       "via": []
     },
     {
@@ -4276,7 +4275,6 @@
         "plugin": "laywill-test-debug",
         "tools": [
           "Bash",
-          "Edit",
           "Glob",
           "Grep",
           "Read",
@@ -4301,7 +4299,9 @@
       "status": "moved",
       "successor": null,
       "tools_added": [],
-      "tools_removed": [],
+      "tools_removed": [
+        "Edit"
+      ],
       "via": []
     },
     {
@@ -5021,8 +5021,7 @@
           "Edit",
           "Glob",
           "Grep",
-          "Read",
-          "Write"
+          "Read"
         ]
       },
       "old": {
@@ -5043,7 +5042,9 @@
       "status": "moved",
       "successor": null,
       "tools_added": [],
-      "tools_removed": [],
+      "tools_removed": [
+        "Write"
+      ],
       "via": []
     },
     {

@@ -15,3 +15,4 @@
 # .mega-linter.yml so MegaLinter blocks on them directly.
 maintenance
 review
+test-and-debug
