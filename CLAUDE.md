@@ -58,6 +58,14 @@ Adding, renaming, moving, or deleting an agent means updating all four, or the p
 
 Removing, renaming or merging an agent also adds its old name to `scripts/retired-agents.txt` (see Content lint and the per-category ratchet).
 
+Any of these changes, and any change to an agent's `tools`, also means regenerating the v2 to v3 migration map and the tables in `UPGRADING.md`. An agent that is removed or merged first needs an entry in `scripts/migration-overlay.json`, with a successor that agrees with `retired-agents.txt`. The generator reads git, not the working tree, so commit the change, then run this and commit what it writes:
+
+```bash
+python3 scripts/gen_migration_map.py v2.2.0 HEAD --overlay scripts/migration-overlay.json --out docs/migration/v2-to-v3.json --upgrading UPGRADING.md
+```
+
+The `migration-map` job in `validate.yml` runs the same command and fails on any diff.
+
 Bump versions when publishing changes: the plugin's `plugin.json` `version`, and `.claude-plugin/marketplace.json` `metadata.version`. The exception is work on an open release train (see Git Workflow), where the train sets every version once and PRs into it change none.
 
 ## Agent File Format

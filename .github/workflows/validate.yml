@@ -80,6 +80,39 @@ jobs:
       - name: Lint Python
         run: ./scripts/lint-python.sh
 
+  migration-map:
+    name: Migration map and UPGRADING.md tables are fresh
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          # Nothing here pushes; don't leave the token in .git/config
+          persist-credentials: false
+          # The map is generated from the v2.2.0 tag, which a shallow
+          # clone doesn't have; full history brings every tag.
+          fetch-depth: 0
+
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+
+      # Standard library only, so no install step. The command is the one in
+      # the generator's docstring; it fails by itself when an agent was
+      # removed without an entry in scripts/migration-overlay.json.
+      - name: Regenerate the migration map and its tables
+        run: >-
+          python scripts/gen_migration_map.py v2.2.0 HEAD
+          --overlay scripts/migration-overlay.json
+          --out docs/migration/v2-to-v3.json
+          --upgrading UPGRADING.md
+
+      # --intent-to-add makes git diff see a file the PR deleted and the
+      # generator recreated; plain git diff ignores untracked files.
+      - name: Fail if the committed copies are stale
+        run: |
+          git add --intent-to-add docs/migration/v2-to-v3.json UPGRADING.md
+          git diff --exit-code -- docs/migration/v2-to-v3.json UPGRADING.md
+
   plugin-schema:
     name: Plugin manifest schema (claude plugin validate)
     runs-on: ubuntu-latest
