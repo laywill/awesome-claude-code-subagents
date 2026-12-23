@@ -106,8 +106,12 @@ jobs:
           --out docs/migration/v2-to-v3.json
           --upgrading UPGRADING.md
 
+      # --intent-to-add makes git diff see a file the PR deleted and the
+      # generator recreated; plain git diff ignores untracked files.
       - name: Fail if the committed copies are stale
-        run: git diff --exit-code -- docs/migration/v2-to-v3.json UPGRADING.md
+        run: |
+          git add --intent-to-add docs/migration/v2-to-v3.json UPGRADING.md
+          git diff --exit-code -- docs/migration/v2-to-v3.json UPGRADING.md
 
   plugin-schema:
     name: Plugin manifest schema (claude plugin validate)
