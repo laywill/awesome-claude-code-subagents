@@ -346,7 +346,7 @@
       ],
       "reason": "Thin body; Bicep what-if before deploy is the same plan-then-apply live job as terraform-engineer.",
       "status": "merged",
-      "successor": "terraform-engineer",
+      "successor": "iac-engineer",
       "tools_added": [],
       "tools_removed": [],
       "via": []
@@ -817,7 +817,7 @@
       ],
       "reason": "Changeset review flagging Replacement=True on stateful resources is the strongest content; belongs in one IaC plan/apply agent.",
       "status": "merged",
-      "successor": "terraform-engineer",
+      "successor": "iac-engineer",
       "tools_added": [],
       "tools_removed": [],
       "via": []
@@ -5407,10 +5407,12 @@
           "Write"
         ]
       },
-      "prs": [],
-      "reason": null,
-      "status": "moved",
-      "successor": null,
+      "prs": [
+        423
+      ],
+      "reason": "Absorbed CloudFormation and Bicep, so it is named for the job rather than one tool (record 0002, points for review 3).",
+      "status": "renamed",
+      "successor": "iac-engineer",
       "tools_added": [],
       "tools_removed": [],
       "via": []
@@ -6244,7 +6246,8 @@
       "added": 2,
       "deleted": 144,
       "merged": 36,
-      "moved": 23
+      "moved": 22,
+      "renamed": 1
     },
     "agents_new": 25,
     "agents_old": 203,
