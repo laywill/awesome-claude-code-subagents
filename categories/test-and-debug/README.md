@@ -7,7 +7,7 @@ claude plugin marketplace add laywill/awesome-claude-code-subagents
 claude plugin install laywill-test-debug@laywill-subagents
 ```
 
-Test and Debug subagents write and maintain tests, and diagnose and fix defects, in the local working tree. They close the highest-risk coverage gaps, update snapshot baselines after intentional changes, reproduce and isolate bugs, extract root causes from logs, and find the commit that introduced a regression. Their changes are local and reviewable with `git diff`, and fixes come with a regression test.
+Test and Debug subagents write and maintain tests, and diagnose and fix defects, in the local working tree; `log-analyzer` is read-only. They close the highest-risk coverage gaps, update snapshot baselines after intentional changes, reproduce and isolate bugs, extract root causes from logs, and find the commit that introduced a regression. Their changes are local and reviewable with `git diff`, and fixes come with a regression test.
 
 ## When to Use Test and Debug Agents
 
@@ -24,31 +24,31 @@ Use these subagents when you need to:
 
 ### [**coverage-gap-filler**](coverage-gap-filler.md) — Identify and fill test coverage gaps
 
-Analyses code coverage reports to find untested paths, identifies the highest-value gaps based on risk and complexity, and writes tests to close them.
+Reads coverage reports (lcov, Cobertura, Istanbul, JaCoCo, coverage.py), ranks the untested paths by risk, and writes the unit, integration and end-to-end tests that close them, then reruns coverage.
 
 **Use when:** Coverage is below target, before a major release, or after a bug is found in untested code (to prevent regression).
 
 ### [**debugger**](debugger.md) — Systematically diagnose code defects
 
-Works methodically through a defect — reproducing it, isolating variables, testing hypotheses, and identifying the root cause. Produces a diagnosis report before recommending a fix.
+Reproduces a bug first, proves the root cause from the stack trace, code and experiments, makes the smallest fix, and adds a regression test that fails before the fix.
 
-**Use when:** A bug is complex or non-obvious and you need systematic investigation before implementing a fix.
+**Use when:** You have a bug, a stack trace or a failing test and want it reproduced, fixed and covered by a regression test.
 
 ### [**log-analyzer**](log-analyzer.md) — Analyse application logs to identify root causes
 
-Parses and analyses application, system, or infrastructure logs to identify error patterns, anomalies, and root causes. Correlates events across log sources and timelines.
+Reads application, system and service logs, ranks distinct errors, finds the first deviation, and correlates events across services into a timeline with quoted evidence and a confidence level. Read-only.
 
 **Use when:** A problem is visible in logs but the pattern or cause isn't immediately clear, especially in distributed systems.
 
 ### [**regression-hunter**](regression-hunter.md) — Find the commit that introduced a bug
 
-Uses git bisect, blame, and history analysis to identify which commit introduced a regression. Produces a commit reference and explanation of the change that caused the issue.
+Verifies a test predicate on both boundary commits, runs `git bisect run` in a scratch worktree, and explains from the culprit diff why behaviour changed.
 
 **Use when:** A bug wasn't present in a previous version and you need to find exactly when and how it was introduced.
 
 ### [**snapshot-updater**](snapshot-updater.md) — Update snapshot tests after intentional changes
 
-Reviews and updates snapshot tests after intentional UI or output changes. Validates that changes are expected and correct before approving snapshot updates.
+Reads each failing snapshot diff against the intended change, updates only the baselines that change explains, and returns the rest as suspected regressions.
 
 **Use when:** You've made deliberate UI or output changes that caused snapshot failures and need to update the baseline thoughtfully.
 
