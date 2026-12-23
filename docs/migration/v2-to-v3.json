@@ -254,7 +254,7 @@
       "name": "architect-reviewer",
       "new": {
         "category": "review",
-        "model": "sonnet",
+        "model": "opus",
         "plugin": "laywill-review",
         "tools": [
           "Bash",
@@ -825,7 +825,7 @@
       "name": "code-reviewer",
       "new": {
         "category": "review",
-        "model": "sonnet",
+        "model": "opus",
         "plugin": "laywill-review",
         "tools": [
           "Bash",
