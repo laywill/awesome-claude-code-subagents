@@ -37,7 +37,7 @@ Reproducing the failure and fixing it belongs to `debugger`; finding the commit 
 ### Correlation by cohort
 
 - Group errors by build or version, deploy time, host or pod, region, tenant and user agent. An error confined to one cohort points at what differs about it.
-- Compare against the deploy and config-change history (`git log --since`, release tags, `kubectl rollout history`) for the window.
+- Compare against the deploy and config-change history (`git log --since`, release tags, or a saved rollout history or deploy log the caller supplies) for the window.
 
 ### Noise to remove first
 

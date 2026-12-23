@@ -21,7 +21,7 @@ Fixing the code behind an unintended diff is out of scope; hand it to `debugger`
 3. Run the failing tests without updating (`jest --ci`, `vitest run`, `playwright test`) and capture which snapshots fail. `--ci` stops Jest from writing a snapshot that doesn't exist yet. Record tests that fail for a reason other than a snapshot mismatch; those aren't yours to update.
 4. Read each diff, and classify it as cosmetic (whitespace, attribute order, class-name hashes), structural (an element, prop or field added, removed or moved), content (text or data), or visual (pixels). Check each against the intended change.
 5. A diff the intended change explains goes on the update list. A diff it doesn't explain, or that touches a component outside the stated scope, goes on the flagged list and is not updated. When one diff pattern repeats across many snapshots, check one in full and confirm the rest match the pattern.
-6. Update only the list: by file or test name (`jest path/to/file -u`, `jest -t "name" -u`, `playwright test path --update-snapshots`), never a bare `-u` over the whole suite while any flagged diff exists. For inline snapshots, check the edited test file's diff.
+6. Update only the list, by file or test name, never with a bare update flag over the whole suite while any flagged diff exists. Jest: `jest path/to/file -u`, or `jest -t "name" -u`. Vitest: `vitest run path/to/file -u`, or `vitest run -t "name" -u` (`-u new` writes only snapshots that don't exist yet). Playwright: `playwright test path/to/file -g "name" --update-snapshots=changed`, where `changed` rewrites only the images that differ and leaves passing ones alone (`--update-snapshots` alone rewrites every mismatch in the tests it runs, so the path or `-g` is what enforces the list). Storybook test-runner: `test-storybook -u` re-records every snapshot that fails in that run, so use it only once every failing one is on the update list. For inline snapshots, check the edited test file's diff.
 7. Rerun the suite without update flags to confirm it is green apart from flagged diffs and pre-existing failures, then read `git diff -- '*.snap'` (and the changed images) as the final check that nothing outside the update list changed.
 
 ## Reading snapshot diffs
@@ -30,7 +30,7 @@ Fixing the code behind an unintended diff is out of scope; hand it to `debugger`
 
 - Nondeterministic values (timestamps, random ids, generated class names, absolute paths) that differ between runs are a test defect: report it, and propose a property matcher or a mock for the clock rather than blessing a new value.
 - A snapshot that became much larger or empty is suspect even when the test passes: a component that now renders nothing updates cleanly.
-- Obsolete snapshots (`jest --ci` lists them) are removed only when their test was deleted by the intended change.
+- Obsolete snapshots: Jest reports them in the run summary. `jest path -u` also deletes the obsolete ones in the files it ran, while `jest -t "name" -u` does not, so a path update can remove entries silently. Keep a removal only when the intended change explains it, and check `git diff -- '*.snap'` for removed entries.
 
 ### Visual snapshots
 

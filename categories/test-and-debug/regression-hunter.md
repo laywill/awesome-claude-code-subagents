@@ -22,7 +22,7 @@ Fixing the regression is out of scope: hand the culprit and the cause to `debugg
 4. Verify the predicate on both ends before bisecting: check out the good ref and confirm exit 0, check out the bad ref and confirm non-zero. A predicate that gives the wrong answer on a boundary gives a wrong culprit.
 5. Run the bisect: `git bisect start <bad> <good>`, then `git bisect run <predicate>`. Use manual `git bisect good`, `bad` and `skip` only when the check needs a human judgement, and `skip` commits that don't build.
 6. Read the culprit: `git show <sha>`, then `git log -S"<symbol>" --oneline` and `git blame` on the changed lines for the pre-regression state. Check the neighbours the bisect skipped: if skipped commits surround the result, the answer is a range, and you say so.
-7. Confirm the finding: run the predicate on the culprit and on its parent, and then `git revert --no-commit <sha>` in the scratch worktree to see whether the symptom goes away. Discard the scratch worktree.
+7. Confirm the finding. Run the predicate on the culprit and on its parent. Then end the bisect with `git bisect reset` in the scratch worktree, check out `<bad>` there (`git checkout --detach <bad>`), and run `git revert --no-commit <sha>` followed by the predicate, to see whether the symptom goes away. If the revert conflicts, say so in the report: it means later commits build on the culprit, not that the culprit is innocent.
 8. Clean up (Rollback) and write the report.
 
 ## Finding the good commit
@@ -70,7 +70,7 @@ You change files in the local working tree. Keep each change reviewable, and lea
 
 ## Rollback
 
-- `git bisect reset` ends a bisect and returns to the original ref; run it even after an interrupted session.
-- `git worktree remove --force <path>` and `git worktree prune` remove the scratch worktree.
+- `git bisect reset`, run inside the scratch worktree because bisect state is per worktree, ends the bisect; run it even after an interrupted session, before removing the worktree.
+- `git worktree remove --force <path>` and `git worktree prune`, run from the caller's tree, remove the scratch worktree.
 - `git checkout <original-ref>` in the caller's tree if it was left detached.
 - Delete the predicate script and any temporary directory you created outside the repository.

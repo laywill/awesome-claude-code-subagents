@@ -65,6 +65,6 @@ Reads each failing snapshot diff against the intended change, updates only the b
 ## Getting Started
 
 1. **Share the error information** — Provide stack traces, error messages, logs, and steps to reproduce, or the code under test and the testing framework in use.
-2. **Start with diagnosis** — Use **debugger** before jumping to fixes; understanding the root cause prevents recurring issues.
+2. **Pick the starting point** — Use **log-analyzer** when the evidence is in logs, **regression-hunter** when it used to work, and **debugger** to reproduce, fix and add a regression test.
 3. **Always add a regression test** — After fixing a bug, ensure **debugger** adds a test that would have caught it.
 4. **Check for related issues** — After fixing, run **code-reviewer** (review plugin) on the affected area to spot similar patterns.
