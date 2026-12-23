@@ -112,9 +112,9 @@ Maintenance subagents do the recurring upkeep of a codebase: lint fixes at scale
 
 Infrastructure subagents change live infrastructure with Terraform, Kubernetes and Windows Server tooling, and rotate secrets, planning before they apply.
 
+- [**iac-engineer**](categories/infrastructure/iac-engineer.md) - Terraform, CloudFormation and Bicep with plan and change-set review
 - [**kubernetes-specialist**](categories/infrastructure/kubernetes-specialist.md) - Kubernetes and Helm changes on live clusters, with dry-run and diff first
 - [**secret-rotator**](categories/infrastructure/secret-rotator.md) - Credential and certificate rotation with consumer verification before revocation
-- [**terraform-engineer**](categories/infrastructure/terraform-engineer.md) - Terraform, CloudFormation and Bicep with plan and change-set review
 - [**windows-infra-admin**](categories/infrastructure/windows-infra-admin.md) - Windows Server, Active Directory and Microsoft 365 administration
 
 ### [Production](categories/production/)

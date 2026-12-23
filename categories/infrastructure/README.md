@@ -20,6 +20,12 @@ Use these subagents when you need to:
 
 ## Available Subagents
 
+### [**iac-engineer**](iac-engineer.md) — Terraform, CloudFormation and Bicep
+
+Plans and applies Terraform, CloudFormation/SAM and Bicep changes: modules, remote state, imports, change sets and what-if review. Surfaces every delete and replacement of a stateful resource before anything is applied.
+
+**Use when:** Managing cloud infrastructure with Terraform, CloudFormation or Bicep, from a single resource to multi-module, multi-environment setups.
+
 ### [**kubernetes-specialist**](kubernetes-specialist.md) — Kubernetes and Helm changes on live clusters
 
 Changes live clusters through kubectl, Helm and GitOps tooling: manifests, charts and releases, RBAC, NetworkPolicy, HPA, rollouts and node maintenance. Checks the context, then reads a server-side dry-run and diff before every apply.
@@ -32,12 +38,6 @@ Rotates API keys, database passwords, Vault, Secrets Manager and Key Vault secre
 
 **Use when:** Rotating credentials or certificates as part of regular hygiene, after a suspected exposure, or setting up automated rotation.
 
-### [**terraform-engineer**](terraform-engineer.md) — Terraform, CloudFormation and Bicep
-
-Plans and applies Terraform, CloudFormation/SAM and Bicep changes: modules, remote state, imports, change sets and what-if review. Surfaces every delete and replacement of a stateful resource before anything is applied.
-
-**Use when:** Managing cloud infrastructure with Terraform, CloudFormation or Bicep, from a single resource to multi-module, multi-environment setups.
-
 ### [**windows-infra-admin**](windows-infra-admin.md) — Windows Server, Active Directory and Microsoft 365
 
 Administers Windows Server, Active Directory, DNS, DHCP and Group Policy, Microsoft 365 through Graph and Exchange Online, and PowerShell hardening. Exports affected objects and runs -WhatIf before every change.
@@ -48,7 +48,7 @@ Administers Windows Server, Active Directory, DNS, DHCP and Group Policy, Micros
 
 | Task | Subagent | Notes |
 | ---- | -------- | ----- |
-| Terraform, CloudFormation, Bicep | **terraform-engineer** | Modules, state, change sets, what-if |
+| Terraform, CloudFormation, Bicep | **iac-engineer** | Modules, state, change sets, what-if |
 | Kubernetes and Helm | **kubernetes-specialist** | Manifests, charts, RBAC, NetworkPolicy, rollouts |
 | Windows Server, AD, Microsoft 365 | **windows-infra-admin** | PowerShell, GPO, DNS, Graph, hardening |
 | Rotate credentials and certificates | **secret-rotator** | Dual-active rotation with consumer verification |

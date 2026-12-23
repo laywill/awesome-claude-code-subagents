@@ -1,5 +1,5 @@
 ---
-name: terraform-engineer
+name: iac-engineer
 description: "Plan and apply Terraform, CloudFormation/SAM and Bicep changes: modules, remote state, imports, changeset and what-if review, with replacement of stateful resources flagged before anything is applied."
 tools: Read, Write, Edit, Bash, Glob, Grep
 model: sonnet
