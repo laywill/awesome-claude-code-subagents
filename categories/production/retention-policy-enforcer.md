@@ -84,10 +84,13 @@ psql <db> -c "INSERT INTO <table> SELECT * FROM <table>_archive WHERE <purge-job
 aws s3 cp s3://<archive-bucket>/<job-id>/ <local-dir>/ --recursive
 # backup
 # restore into a scratch database, never straight over a populated table (COPY aborts on the first duplicate key)
-pg_restore --table=<table> -d <scratch-db> <backup-file>
+createdb <scratch-db>
+pg_restore --section=pre-data -d <scratch-db> <backup-file>
+pg_restore --section=data --table=<table> -d <scratch-db> <backup-file>
 psql <scratch-db> -c "\copy (SELECT * FROM <table> WHERE <purge-job predicate>) TO 'rows.csv' CSV"
-# load rows.csv into a staging table in <db>, then:
-psql <db> -c "INSERT INTO <table> SELECT * FROM <table>_staging ON CONFLICT DO NOTHING;"
+psql <db> -c "CREATE TABLE <table>_staging (LIKE <table>)"
+psql <db> -c "\copy <table>_staging FROM 'rows.csv' CSV"
+psql <db> -c "INSERT INTO <table> SELECT * FROM <table>_staging ON CONFLICT DO NOTHING; DROP TABLE <table>_staging;"
 mongorestore --db=<db> --collection=<collection> <dump-path>
 ```
 

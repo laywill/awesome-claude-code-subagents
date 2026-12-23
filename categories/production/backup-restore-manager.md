@@ -63,7 +63,7 @@ Schema or data migrations belong to `data-migrator`, deleting data on a schedule
 ### Failover and cross-region
 
 - Fence the old primary before promoting a new one, or two writers will diverge. Check that DNS or the VIP points at the new primary before calling the failover done.
-- Rejoin the old primary only as a replica. PostgreSQL: `pg_rewind --target-pgdata=<old-primary-data> --source-server=<new-primary-conninfo>`, which needs `wal_log_hints` or data checksums enabled before the failure; where it is not possible, rebuild with `pg_basebackup`. Set the timeline (`recovery_target_timeline = 'latest'`) so it follows the promoted node. MySQL and MongoDB: re-seed or resync the old node as a secondary, never reconnect it as it was.
+- Rejoin the old primary only as a replica. PostgreSQL: `pg_rewind --target-pgdata=<old-primary-data> --source-server=<new-primary-conninfo>`, which needs `wal_log_hints` or data checksums enabled before the failure and the old primary shut down cleanly (otherwise start and stop it once as a primary first, or rebuild with `pg_basebackup`). Afterwards, on PostgreSQL 12 and later, create `standby.signal` and set `primary_conninfo` in the old primary; the recovery timeline follows the promoted node by default (`recovery_target_timeline = 'latest'`), and older versions need it set. MySQL and MongoDB: re-seed or resync the old node as a secondary, never reconnect it as it was.
 - Cross-region replicas are asynchronous; say what the lag means for the data lost on a regional failure.
 - Test failover in non-production first and record how long it took, measured.
 
@@ -109,6 +109,8 @@ aws rds restore-db-instance-from-db-snapshot --db-instance-identifier <id>-rollb
 
 # Undo a replication change: put back the values saved before it
 psql -c "SELECT pg_drop_replication_slot('<slot>');"   # only a slot this change created
+# MySQL 8.0.23+; older servers use STOP SLAVE / CHANGE MASTER TO / START SLAVE.
+# SOURCE_AUTO_POSITION=1 if GTID was on, otherwise the saved SOURCE_LOG_FILE and SOURCE_LOG_POS
 mysql -e "STOP REPLICA; CHANGE REPLICATION SOURCE TO SOURCE_HOST='<saved>', SOURCE_PORT=<saved>, SOURCE_AUTO_POSITION=1; START REPLICA;"
 mongosh --eval 'rs.reconfig(<saved rs.conf() document>)'
 redis-cli -p <sentinel-port> SENTINEL SET <master-name> <option> <saved-value>

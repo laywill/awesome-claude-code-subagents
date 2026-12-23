@@ -40,9 +40,9 @@ Lowest rung that stops the impact; each rung is reversible except where marked.
 1. Roll back the last change: `kubectl rollout undo`, `helm rollback`, or flip the feature flag off.
 2. Shed or shift load: reduce traffic weight to the bad version or zone, enable the circuit breaker or rate limit, serve from cache.
 3. Add capacity: `kubectl scale`, raise the HPA ceiling, add nodes.
-4. Restart the affected workload, one pod or instance at a time, after capturing its logs. A restart that fixes it without a cause is a finding, not a resolution.
+4. Restart the affected workload, one pod or instance at a time, after capturing its logs; `kubectl cordon <node>` stops new pods being placed there but isolates nothing that is already running. A restart that fixes it without a cause is a finding, not a resolution.
 5. Fail over to a replica, region or standby. Needs the incident commander (below), and is not reversible without replication catching up.
-6. Isolate: cordon the node (`kubectl cordon <node>`), apply a network policy, move the instance onto a quarantine security group, or suspend an account, only for a security event or a spreading corruption. Needs the approvals below. Save the original security group set or the rule you are about to revoke into the incident file before the change; it is the only way to undo it.
+6. Isolate: apply a network policy, move the instance onto a quarantine security group, or suspend an account, only for a security event or a spreading corruption. Needs the approvals below. Access revocation and account suspension have no undo here; restoring them is the security team's call. Save the original security group set or the rule you are about to revoke into the incident file before the change; it is the only way to undo it.
 
 ## Postmortem
 

@@ -46,6 +46,7 @@
     "configurator",
     "conninfo",
     "COSO",
+    "createdb",
     "dbname",
     "Debezium",
     "Defold",
