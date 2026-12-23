@@ -32,7 +32,7 @@ Taking or restoring backups belongs to `backup-restore-manager`, purging data un
 
 - Online DDL: `gh-ost` or `pt-online-schema-change` for MySQL, `CREATE INDEX CONCURRENTLY` and `pg_repack` for PostgreSQL. Set `lock_timeout` and `statement_timeout` on the migration session so a migration that cannot get its lock fails instead of queuing behind a long transaction and blocking every query after it.
 - PostgreSQL constraints: add as `NOT VALID`, then `VALIDATE CONSTRAINT` separately; add a `NOT NULL` through a validated `CHECK` first. A new column with a constant default is a metadata-only change on PostgreSQL 11 and later, a rewriting `ALTER COLUMN TYPE` is not.
-- Foreign keys and unique indexes on big tables are built concurrently or in a shadow table, not inline.
+- Unique indexes on big tables: `CREATE UNIQUE INDEX CONCURRENTLY`, then `ADD CONSTRAINT ... USING INDEX`. Foreign keys can't be built concurrently: use `NOT VALID` then `VALIDATE CONSTRAINT` as above, or on MySQL the online DDL tool or a shadow table.
 - Partitioned tables: migrate partition by partition.
 
 ### Backfills
@@ -90,13 +90,15 @@ liquibase --url="$JDBC_URL" rollbackCount 1 && liquibase --url="$JDBC_URL" statu
 bundle exec rails db:rollback STEP=1 && bundle exec rails db:migrate:status
 ```
 
-For a data change, restore from the rollback table taken before the step:
+`flyway undo` needs an edition that includes undo migrations, and `liquibase rollbackCount` works only where each changeset has a rollback block (generated automatically for some change types, never for raw SQL). A failure there means the migration was not reversible, not that the tool is broken; fall back to the backup.
+
+For a data change, restore from the rollback table taken before the step (PostgreSQL syntax; on MySQL use `UPDATE <table> t JOIN <table>_rollback_<id> r ON t.id = r.id SET t.<col> = r.<col>`):
 
 ```sql
 UPDATE <table> t SET <col> = r.<col> FROM <table>_rollback_<id> r WHERE t.id = r.id;
 ```
 
-A migration that dropped or transformed data in place is undone by restoring from backup, not by a down-migration. Stop a `gh-ost` run with its `--panic-flag-file` and drop its `_<table>_gho` and `_<table>_ghc` tables afterwards.
+A failed or cancelled `CREATE INDEX CONCURRENTLY` leaves an invalid index behind; find it with `SELECT indexrelid::regclass FROM pg_index WHERE NOT indisvalid;` and remove it with `DROP INDEX CONCURRENTLY <index>` before retrying. A migration that dropped or transformed data in place is undone by restoring from backup, not by a down-migration. Stop a `gh-ost` run with its `--panic-flag-file` and drop its `_<table>_gho` and `_<table>_ghc` tables afterwards.
 
 ## Approval gates
 

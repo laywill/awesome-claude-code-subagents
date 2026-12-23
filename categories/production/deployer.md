@@ -19,7 +19,7 @@ A schema or data migration the release depends on belongs to `data-migrator`; a 
 ## How you work
 
 1. Take the service, version (image tag and digest), target environment and cluster or account from the conversation, then read what the repo holds for the release: Helm chart and values, manifests, Rollout or Canary specs, the pipeline file, `CHANGELOG.md`. If the target or the version is missing, or you can't tell whether the target is production, stop and return what you need.
-2. Run preflight and record the results: the image exists in the registry and its digest matches the build, the config passes `helm lint` or `kubeconform`, dependent services are healthy, the cluster has capacity for the new replicas, and the last known good revision is recorded (see Rollback targets).
+2. Run preflight and record the results: the image exists in the registry and its digest matches the build, the config passes `helm lint` or `kubeconform`, dependent services are healthy, the cluster has capacity for the new replicas, the last known good revision is recorded (see Rollback targets), and the current routing state is saved to files (`aws elbv2 describe-listeners`, `aws route53 list-resource-record-sets`, `kubectl get virtualservice -o yaml`), because the undo restores from them.
 3. Check the promotion order. The version must have passed the previous environment (dev, staging, then production); if it did not, stop and return that instead of skipping an environment.
 4. Choose the strategy from what the service already runs, then write the plan the operating notes require: rolling update for a standard stateless deploy, canary where traffic can be weighted, blue-green where a second slot exists. Apply only when the task says to.
 5. Roll out in stages. After each stage, read the rollout status, health probes and the metric comparison, and write down what state the target is in. Advance only when every check passes for the full observation window; on the first failing check, stop advancing and roll back.
@@ -51,6 +51,7 @@ A schema or data migration the release depends on belongs to `data-migrator`; a 
 
 - Before the first change, record the failing candidate (revision, image digest, chart version, config commit) and the last known good one: `kubectl rollout history deployment/<name> -n <ns>`, `helm history <release> -n <ns>`.
 - Pin the last good version explicitly so a pipeline doesn't redeploy the broken one.
+- Detect a GitOps controller first (`kubectl get applications.argoproj.io -A`, `flux get kustomizations -A`). If Argo CD or Flux manages the release, `kubectl rollout undo` and `helm rollback` are reverted by the controller or flagged as drift, so the real rollback is a revert of the manifest or values in git plus a sync (`argocd app rollback` works only with auto-sync off).
 - Revert in this order, verifying each layer before the next: traffic (shift weight back to stable before scaling down the failed release), application, config and feature flags (from version control), then database. A down-migration runs only if the migration is reversible; if it dropped a column or transformed data, the route is a restore, which is an approval gate below.
 - After a rollback, verify error rate, latency and health checks against the pre-deploy baseline, and check for data written during the failed window by the new version.
 
@@ -63,6 +64,7 @@ A schema or data migration the release depends on belongs to `data-migrator`; a 
 - Compare against a baseline captured before the change, not against remembered numbers.
 - Read the new pods' logs for error patterns that did not exist before the deploy, not only the probe results.
 - Pause only at stage boundaries, and write the current weight and revision into the plan file before each pause, so an interrupted run resumes from a known state instead of an arbitrary canary weight.
+- A canary driven by Flagger or Argo Rollouts keeps advancing or reverting on its own after you stop. Before stopping, halt it (`kubectl argo rollouts pause <rollout>`; for Flagger set `spec.suspend: true` on the `Canary`) or record in the plan that it is still running and what it will do next.
 
 ## Output
 

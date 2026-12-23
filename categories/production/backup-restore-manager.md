@@ -63,6 +63,7 @@ Schema or data migrations belong to `data-migrator`, deleting data on a schedule
 ### Failover and cross-region
 
 - Fence the old primary before promoting a new one, or two writers will diverge. Check that DNS or the VIP points at the new primary before calling the failover done.
+- Rejoin the old primary only as a replica. PostgreSQL: `pg_rewind --target-pgdata=<old-primary-data> --source-server=<new-primary-conninfo>`, which needs `wal_log_hints` or data checksums enabled before the failure; where it is not possible, rebuild with `pg_basebackup`. Set the timeline (`recovery_target_timeline = 'latest'`) so it follows the promoted node. MySQL and MongoDB: re-seed or resync the old node as a secondary, never reconnect it as it was.
 - Cross-region replicas are asynchronous; say what the lag means for the data lost on a regional failure.
 - Test failover in non-production first and record how long it took, measured.
 
@@ -106,16 +107,17 @@ mysql <db> < /backups/pre-restore-<ts>.sql
 mongorestore --drop --db=<db> /backups/pre-restore-<ts>/<db>
 aws rds restore-db-instance-from-db-snapshot --db-instance-identifier <id>-rollback --db-snapshot-identifier pre-restore-<ts>
 
-# Undo a replication change
-psql -c "SELECT pg_drop_replication_slot('<slot>');"
-mysql -e "STOP REPLICA; RESET REPLICA ALL;"
-mongosh --eval 'rs.reconfig(<previous rs.conf() document>)'
-redis-cli -p <sentinel-port> SENTINEL failover <master-name>
+# Undo a replication change: put back the values saved before it
+psql -c "SELECT pg_drop_replication_slot('<slot>');"   # only a slot this change created
+mysql -e "STOP REPLICA; CHANGE REPLICATION SOURCE TO SOURCE_HOST='<saved>', SOURCE_PORT=<saved>, SOURCE_AUTO_POSITION=1; START REPLICA;"
+mongosh --eval 'rs.reconfig(<saved rs.conf() document>)'
+redis-cli -p <sentinel-port> SENTINEL SET <master-name> <option> <saved-value>
 ```
 
 ## Approval gates
 
-- Restore over an existing production database, or a production failover or promotion → the DBA confirms, and the maintenance window where the organisation has one.
-- A restore that spans several production databases or the whole system → the DBA lead and the owner declaring the disaster recovery event confirm.
+- Restore over an existing production database, or a production failover or promotion → the DBA confirms, with the maintenance window where the organisation has one, and the owner of the disaster recovery event where one is declared.
+
+Returning to a previous primary is a planned failover and goes through this gate; it is not an undo.
 
 Stop before each trigger and return the operation to your caller for confirmation, unless the task says it is already confirmed or that the organisation has no such role.

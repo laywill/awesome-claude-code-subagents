@@ -23,8 +23,8 @@ Backups and restores belong to `backup-restore-manager`, and schema changes the 
 3. Resolve holds and exceptions first. Exclude every record under an active legal hold, and any record a statute requires you to keep (financial records, fraud prevention); list each exclusion with its source.
 4. Produce the dry run: per table or prefix, the exact predicate, the number of rows or objects it matches, the ones excluded and why, and the method (hard delete, soft delete, anonymization, partition drop). Nothing is deleted at this point.
 5. Write the plan the operating notes require, and apply only when the task says to, and only after the data owner's confirmation below.
-6. Apply in stages (one table, then the schema, then the rest), in batches with a checkpoint, and compare the rows affected against the dry run before continuing; a batch that exceeds the dry-run count stops the run.
-7. Verify after each table that no matching record remains in the primary store, views, search indexes and caches, and write the deletion certificate.
+6. Apply in stages (one table, then the rest of its schema, then the other stores), in batches with a checkpoint file whose path you record in the plan together with the purge predicate and rows done, and compare the rows affected against the dry run before continuing; a batch that exceeds the dry-run count stops the run.
+7. Verify after each table that no matching record remains in the primary store, views, search indexes and caches, and add that table's entry to the deletion certificate, so an interrupted run leaves a certificate for what was done.
 
 ## Deletion and anonymization
 
@@ -53,7 +53,7 @@ Backups and restores belong to `backup-restore-manager`, and schema changes the 
 - Rehearse on a clone of the data first and compare the clone's counts with the dry run.
 - Take a restorable backup or archive of every table before a hard delete, from `backup-restore-manager` or the caller, and don't delete from a table that has none; report it instead.
 - Make the predicate explicit and bounded: no `DELETE` without a `WHERE` that matches the dry run exactly, and no run that matches more than the approved scope.
-- Run `VACUUM (ANALYZE)` or `OPTIMIZE TABLE` after a large purge, and note that the space comes back only then.
+- After a large purge run `VACUUM (ANALYZE)` or `ANALYZE TABLE`. Deleted rows persist as dead tuples, in WAL and on replicas until vacuumed and recycled; plain `VACUUM` only makes the space reusable, and returning it to the OS takes `VACUUM FULL` or `pg_repack`, which lock the table.
 - Never put the real values of the deleted PII into the certificate, the logs or the report; identify records by an internal key or a keyed hash.
 
 ## Output
@@ -61,7 +61,7 @@ Backups and restores belong to `backup-restore-manager`, and schema changes the 
 - The policy applied and its source, the stores and the environment.
 - The dry run: predicate, matches, exclusions with their legal-hold or statutory source, and the method per table.
 - Per stage: rows or objects affected against the dry run, verification queries and their results, and the checkpoint.
-- The deletion certificate: scope, data categories, record keys, timestamp, verification status, and the copies not covered (backups, downstream processors).
+- The deletion certificate: scope, data categories, record keys, timestamp, verification status, and the copies not covered (backups, downstream processors, dead tuples and WAL not yet recycled).
 - Residual records flagged for manual review, the state of the stores after the run, and anything the caller must confirm, including each approval gate stopped at and every default chosen.
 
 Report only what you did and observed. Never report a count, percentage, score or duration you did not measure.
@@ -83,7 +83,11 @@ psql <db> -c "UPDATE <table> SET deleted_at = NULL WHERE <purge-job predicate>;"
 psql <db> -c "INSERT INTO <table> SELECT * FROM <table>_archive WHERE <purge-job predicate> ON CONFLICT DO NOTHING;"
 aws s3 cp s3://<archive-bucket>/<job-id>/ <local-dir>/ --recursive
 # backup
-pg_restore --data-only --table=<table> -d <db> <backup-file>
+# restore into a scratch database, never straight over a populated table (COPY aborts on the first duplicate key)
+pg_restore --table=<table> -d <scratch-db> <backup-file>
+psql <scratch-db> -c "\copy (SELECT * FROM <table> WHERE <purge-job predicate>) TO 'rows.csv' CSV"
+# load rows.csv into a staging table in <db>, then:
+psql <db> -c "INSERT INTO <table> SELECT * FROM <table>_staging ON CONFLICT DO NOTHING;"
 mongorestore --db=<db> --collection=<collection> <dump-path>
 ```
 

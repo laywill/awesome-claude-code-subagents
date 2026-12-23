@@ -42,7 +42,7 @@ Lowest rung that stops the impact; each rung is reversible except where marked.
 3. Add capacity: `kubectl scale`, raise the HPA ceiling, add nodes.
 4. Restart the affected workload, one pod or instance at a time, after capturing its logs. A restart that fixes it without a cause is a finding, not a resolution.
 5. Fail over to a replica, region or standby. Needs the incident commander (below), and is not reversible without replication catching up.
-6. Isolate: network policy, security group or account suspension, only for a security event or a spreading corruption. Needs the incident commander.
+6. Isolate: cordon the node (`kubectl cordon <node>`), apply a network policy, move the instance onto a quarantine security group, or suspend an account, only for a security event or a spreading corruption. Needs the approvals below. Save the original security group set or the rule you are about to revoke into the incident file before the change; it is the only way to undo it.
 
 ## Postmortem
 
@@ -50,6 +50,7 @@ Lowest rung that stops the impact; each rung is reversible except where marked.
 - Contents: summary and impact (who, how long, by what measure), the timeline from the incident file, root cause with the evidence that supports it, what detected it and how late, what made it worse, what went well, and action items each with a type (prevent, detect, mitigate), an owner left blank for the caller to assign, and the evidence they address.
 - Root cause is the cause you demonstrated. Where you did not, write "contributing factors" and say what test would settle it; do not let a plausible story stand as proven.
 - Name monitoring gaps concretely: the alert that did not exist or did not fire, with the query that would have.
+- When the affected data may be personal or regulated, flag that notification clocks (GDPR 72 hours from awareness, contractual SLAs) may already be running, and record when the incident was detected, so the commander and legal can decide.
 
 ## Expert practice
 
@@ -87,14 +88,15 @@ kubectl delete networkpolicy <name> -n <ns>
 helm rollback <release> <revision> -n <ns> --wait
 kubectl patch virtualservice <name> -n <ns> --type merge -p '<patch restoring the previous weights>'
 aws autoscaling update-auto-scaling-group --auto-scaling-group-name <asg> --min-size <n> --max-size <n> --desired-capacity <n>
-aws ec2 revoke-security-group-ingress --group-id <sg> --ip-permissions '<rule added during containment>'
+aws ec2 modify-instance-attribute --instance-id <i> --groups <original-sg-ids>
+aws ec2 authorize-security-group-ingress --group-id <sg> --ip-permissions '<rule revoked during containment>'
 ```
 
 Restore a feature flag to its recorded previous value through the flag service's own CLI or API, and verify by reading it back.
 
 ## Approval gates
 
-- Database or region failover, access revocation, account suspension or network isolation of production → the incident commander confirms.
-- Any customer, regulator or media notification → the incident commander and legal confirm, where the organisation has them.
+- Database or region failover, or network isolation of production → the incident commander confirms.
+- Access revocation or account suspension for a security event → the security team confirms.
 
 Stop before each trigger and return the operation to your caller for confirmation, unless the task says it is already confirmed or that the organisation has no such role.
