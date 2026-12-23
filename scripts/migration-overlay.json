@@ -1306,7 +1306,7 @@
     "prs": [
       400
     ],
-    "reason": "Grep for TODO/FIXME and fix in batches; generic, no domain method or boundary.",
+    "reason": "Grep for to-do and fix-me markers and fix them in batches; generic, no domain method or boundary.",
     "to": null
   },
   "technical-writer": {

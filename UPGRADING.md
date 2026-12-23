@@ -366,7 +366,7 @@ Each v2 agent and each new agent, with what happened to it. "merged" means anoth
 | `swift-expert` | deleted | `laywill-language-specialists` | nothing | #400 | Swift/SwiftUI feature inventory; duplicates mobile roles, no boundary. |
 | `system-modeler` | deleted | `laywill-architecture-design` | nothing | #400 | Diagram types listed (C4, sequence, state) that the model produces unprompted in Mermaid; no boundary need. |
 | `task-planner` | merged | `laywill-planning-estimation` | `project-manager` in `laywill-maintenance` | #400 | Epic decomposition with dependency ordering is exactly the built-in Plan agent's job. |
-| `tech-debt-reducer` | deleted | `laywill-refactoring-modernization` | nothing | #400 | Grep for TODO/FIXME and fix in batches; generic, no domain method or boundary. |
+| `tech-debt-reducer` | deleted | `laywill-refactoring-modernization` | nothing | #400 | Grep for to-do and fix-me markers and fix them in batches; generic, no domain method or boundary. |
 | `technical-writer` | deleted | `laywill-documentation` | nothing | #400 | Generic writing checklist with invented readability score; duplicates documentation-engineer and the main loop. |
 | `technology-researcher` | merged | `laywill-research-discovery` | `research-analyst` in `laywill-review` | #400 | Technology comparison is a research question; its ecosystem-health and maturity indicators fold into research-analyst as one section. |
 | `terraform-engineer` | moved | `laywill-infrastructure-code` | `terraform-engineer` in `laywill-infrastructure` | - | - |
