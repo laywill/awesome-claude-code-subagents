@@ -9,8 +9,7 @@ Each agent name seen at either ref gets one status:
 
     unchanged  same name, same category directory
     moved      same name, another category directory
-    renamed    gone; the overlay names the agent new at the new ref that is
-               the same agent under another name
+    renamed    gone; the overlay names its new name, an agent new at the new ref
     merged     gone; the overlay names the catalog agent that absorbed it
     deleted    gone; the overlay names a Claude Code built-in, or nothing
     added      new at the new ref, and not the new name of a renamed agent
