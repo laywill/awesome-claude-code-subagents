@@ -4,7 +4,11 @@ v3 is a breaking release. Most agent names are gone, every plugin name has chang
 
 ## What changed and why
 
-v2 shipped 203 agents in 24 plugins, one per category, and ranked the categories by risk in five tiers. v3 drops the risk tiers and cuts the catalog to 25 agents in five plugins grouped by function: `laywill-review`, `laywill-test-debug`, `laywill-maintenance`, `laywill-infrastructure` and `laywill-production`.
+v2 shipped one plugin per category and ranked the categories by risk in five tiers. v3 drops the risk tiers and culls the catalog to a small set of agents in a few plugins grouped by function. These counts are generated from the map:
+
+<!-- BEGIN GENERATED: migration-summary -->
+v2.2.0 had 203 agents in 24 plugins. v3 has 25 agents in 5 plugins: `laywill-infrastructure`, `laywill-maintenance`, `laywill-production`, `laywill-review`, `laywill-test-debug`. Of the old agents, 23 survive under their own name, 36 were merged into another agent and 144 were deleted. v3 adds 2 agents.
+<!-- END GENERATED: migration-summary -->
 
 An agent stays in v3 only if it draws a boundary that the main session can't: it keeps a noisy side task out of your context, limits its tools, reviews with fresh eyes, runs on a cheaper model, or works on a live system behind a turn cap. Knowing a language or playing a role doesn't count. Most v2 agents were a persona and a keyword list, so they were deleted. Where two agents did the same job, one was merged into the other.
 
@@ -28,9 +32,9 @@ claude plugin marketplace update laywill-subagents
 claude plugin list
 ```
 
-`marketplace.json` has a `renames` map that covers all 24 v2 plugin names, so you don't have to reinstall by hand:
+`marketplace.json` has a `renames` map that covers every v2 plugin name, so you don't have to reinstall by hand:
 
-- **A v2 plugin that has a v3 successor** loads under its new name. Claude Code rewrites the old key to the new one in `enabledPlugins` and `pluginConfigs` in your user, project and local settings, and shows a "Renamed to" notice once. Several v2 plugins map to one v3 plugin, so you may get more agents than before. For example, a user who had only `laywill-research-discovery` gets all six review agents.
+- **A v2 plugin that has a v3 successor** loads under its new name. Claude Code rewrites the old key to the new one in `enabledPlugins` and `pluginConfigs` in your user, project and local settings, and shows a "Renamed to" notice once. Several v2 plugins map to one v3 plugin, so you may get more agents than before. For example, a user who had only `laywill-research-discovery` gets every agent in `laywill-review`.
 - **A v2 plugin mapped to `null`** had no surviving agents. Claude Code drops its key from your settings and shows a "Removed from the marketplace" notice.
 - **A plugin enabled in managed settings** still loads under its new name, but Claude Code can't rewrite managed settings, so the notice comes back until an admin updates `enabledPlugins` there.
 
@@ -47,31 +51,33 @@ The commands below read the migration map, list every agent file whose name was 
 Requires `curl` and `jq`.
 
 ```bash
-curl -fsSL -o v2-to-v3.json \
+# Every file these steps write goes in a temporary directory, not your project
+tmp=$(mktemp -d)
+curl -fsSL -o "$tmp/v2-to-v3.json" \
   https://raw.githubusercontent.com/laywill/awesome-claude-code-subagents/main/docs/migration/v2-to-v3.json
 
 # Names that are gone in v3
 jq -r '.agents[] | select(.status == "merged" or .status == "deleted") | .name' \
-  v2-to-v3.json > removed-names.txt
+  "$tmp/v2-to-v3.json" > "$tmp/removed-names.txt"
 
 # List the copies, and check the list
 find "$HOME/.claude/agents" .claude/agents -type f -name '*.md' 2>/dev/null |
   while IFS= read -r file; do
-    if grep -Fxq -- "$(basename "$file" .md)" removed-names.txt; then
+    if grep -Fxq -- "$(basename "$file" .md)" "$tmp/removed-names.txt"; then
       printf '%s\n' "$file"
     fi
-  done > stale-agents.txt
-cat stale-agents.txt
+  done > "$tmp/stale-agents.txt"
+cat "$tmp/stale-agents.txt"
 
 # Then delete them
-while IFS= read -r file; do rm -v -- "$file"; done < stale-agents.txt
+while IFS= read -r file; do rm -v -- "$file"; done < "$tmp/stale-agents.txt"
 ```
 
 To see what replaced each one, look the name up in the agent table below, or run:
 
 ```bash
 jq -r '.agents[] | select(.status == "merged" or .status == "deleted")
-  | "\(.name) -> \(.successor // "nothing")"' v2-to-v3.json
+  | "\(.name) -> \(.successor // "nothing")"' "$tmp/v2-to-v3.json"
 ```
 
 ### PowerShell (Windows)
@@ -106,14 +112,14 @@ $map.agents | Where-Object { $_.status -in 'merged', 'deleted' } |
 
 ### Copies of agents that survived
 
-A copy of a surviving agent, such as `code-reviewer.md`, also outranks the plugin's v3 version and never updates. If you install the v3 plugins, list those copies the same way and remove the ones you didn't change yourself.
+A copy of a surviving agent, such as `code-reviewer.md`, also outranks the plugin's v3 version and never updates. If you install the v3 plugins, list those copies the same way, in the same shell (the bash version reuses `$tmp`), and remove the ones you didn't change yourself.
 
 ```bash
 jq -r '.agents[] | select(.status == "moved" or .status == "unchanged") | .name' \
-  v2-to-v3.json > kept-names.txt
+  "$tmp/v2-to-v3.json" > "$tmp/kept-names.txt"
 find "$HOME/.claude/agents" .claude/agents -type f -name '*.md' 2>/dev/null |
   while IFS= read -r file; do
-    if grep -Fxq -- "$(basename "$file" .md)" kept-names.txt; then
+    if grep -Fxq -- "$(basename "$file" .md)" "$tmp/kept-names.txt"; then
       printf '%s\n' "$file"
     fi
   done

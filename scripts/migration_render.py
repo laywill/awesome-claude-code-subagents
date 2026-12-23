@@ -117,7 +117,31 @@ def render_tools(doc: Mapping[str, Any]) -> str:
     return table(TOOLS_HEADER, rows) if rows else NO_TOOL_CHANGES
 
 
+def counted(count: int, noun: str) -> str:
+    """`count` and `noun`, plural unless the count is one."""
+    return f"{count} {noun}" if count == 1 else f"{count} {noun}s"
+
+
+def render_summary(doc: Mapping[str, Any]) -> str:
+    """The headline counts, and the new plugins by name."""
+    summary, status = doc["summary"], doc["summary"]["agent_status"]
+    plugins = sorted({row["new"]["name"] for row in doc["plugins"] if row["new"]})
+    return (
+        f"{doc['old_ref']} had {counted(summary['agents_old'], 'agent')} in "
+        f"{counted(summary['plugins_old'], 'plugin')}. v3 has "
+        f"{counted(summary['agents_new'], 'agent')} in "
+        f"{counted(summary['plugins_new'], 'plugin')}: "
+        + ", ".join(code(name) for name in plugins)
+        + ". Of the old agents, "
+        f"{status.get('unchanged', 0) + status.get('moved', 0)} survive under "
+        f"their own name, {status.get('merged', 0)} were merged into another "
+        f"agent and {status.get('deleted', 0)} were deleted. v3 adds "
+        f"{counted(status.get('added', 0), 'agent')}."
+    )
+
+
 RENDERERS: dict[str, Callable[[Mapping[str, Any]], str]] = {
+    "summary": render_summary,
     "agents": render_agents,
     "plugins": render_plugins,
     "tools": render_tools,
