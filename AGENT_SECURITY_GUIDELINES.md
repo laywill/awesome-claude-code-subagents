@@ -81,7 +81,7 @@ Which profile gets which of `maxTurns`, `effort` and `color` is in CLAUDE.md und
 
 Two consequences:
 
-- **`permissionMode` cannot tighten a permissive session.** Even in an agent copied into `~/.claude/agents/` (which is how `install-agents.sh` installs), `permissionMode: default` does nothing while the user is in auto mode. The same file ships in plugins, where the field is ignored outright, and we don't maintain two variants.
+- **`permissionMode` cannot tighten a permissive session.** Even in an agent copied into `~/.claude/agents/` (how a vendoring or offline user installs one), `permissionMode: default` does nothing while the user is in auto mode. The same file ships in plugins, where the field is ignored outright, and we don't maintain two variants.
 - **"Advisory" is not a reason to withhold a tool.** An agent that has to query a tracker with `gh`, read `git log` or run a scanner to produce its findings gets Bash; withholding it protects nothing (§1) and costs the agent its job. A tool the job never uses is removed instead, because it would mislabel the agent's profile, not because prose about it would be needed.
 
 ---

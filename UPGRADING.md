@@ -1,6 +1,6 @@
 # Upgrading from v2 to v3
 
-v3 is a breaking release. Most agent names are gone, every plugin name has changed, and the interactive installer is retired. This guide covers what to do for each way you might have installed v2. The tables at the end come from [`docs/migration/v2-to-v3.json`](docs/migration/v2-to-v3.json), which is generated from git and checked in CI.
+v3 is a breaking release. Most agent names are gone, every plugin name has changed, and the interactive installer was retired. This guide covers what to do for each way you might have installed v2. The tables at the end come from [`docs/migration/v2-to-v3.json`](docs/migration/v2-to-v3.json), which is generated from git and checked in CI.
 
 ## What changed and why
 
@@ -14,6 +14,7 @@ An agent stays in v3 only if it draws a boundary that the main session can't: it
 
 - [Decision record 0001](docs/decisions/0001-group-by-function-derive-capability.md) replaces the risk tiers with function groups, and derives each agent's capability from its `tools`.
 - [Decision record 0002](docs/decisions/0002-triage-agents-before-uplift.md) records the verdict on every agent: kept, merged into another agent, or deleted, each with a reason.
+- [Decision record 0003](docs/decisions/0003-retire-install-agents.md) retires `install-agents.sh`, leaving plugins as the only install path.
 
 Every surviving agent is in a plugin with a new name, so its scoped name changes too. For example, `laywill-analysis-review:code-reviewer` becomes `laywill-review:code-reviewer`.
 
@@ -42,7 +43,7 @@ If Claude Code reports that a renamed plugin is not cached, run `/reload-plugins
 
 ## If you installed with `install-agents.sh` or copied files
 
-`install-agents.sh` is retired in v3 (#320); install from the marketplace instead. If you used it, or copied agent files by hand, the copies are still in `~/.claude/agents/` or a project's `.claude/agents/`. Those copies never update, and a file there outranks a plugin agent of the same name. The v2 agents that were merged or deleted stay installed until you remove them.
+`install-agents.sh` was retired in v3 ([decision record 0003](docs/decisions/0003-retire-install-agents.md), #320); install from the marketplace instead. If you used it, or copied agent files by hand, the copies are still in `~/.claude/agents/` or a project's `.claude/agents/`. Those copies never update, and a file there outranks a plugin agent of the same name. The v2 agents that were merged or deleted stay installed until you remove them.
 
 The commands below read the migration map, list every agent file whose name was merged or deleted, and remove those files only after you've reviewed the list. They don't contain a list of agent names; the map is the only source. Run them from the root of each project that has a `.claude/agents/` folder. Any agent you wrote yourself under one of the removed names is listed too, so check the list before you delete anything.
 

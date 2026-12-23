@@ -46,7 +46,7 @@ source-roots = ["scripts", "tests"]
 
 [tool.pylint.basic]
 # scripts/ uses hyphenated filenames throughout (validate-catalog.sh,
-# install-agents.sh, compress-descriptions.py); allow the same for modules.
+# lint-python.sh, compress-descriptions.py); allow the same for modules.
 module-rgx = "[a-z_][a-z0-9_-]*$"
 
 [tool.pylint.design]
