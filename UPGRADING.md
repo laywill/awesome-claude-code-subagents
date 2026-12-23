@@ -162,7 +162,9 @@ Search your `CLAUDE.md` files, prompts, slash commands and hooks for agent names
 These agents survived, under their own name or a new one, but their `tools` list is different in v3:
 
 <!-- BEGIN GENERATED: migration-tools -->
-No surviving agent has a different `tools` list.
+| Agent | v3 plugin | Tools removed | Tools added |
+| --- | --- | --- | --- |
+| `project-manager` | `laywill-maintenance` | WebFetch, WebSearch | Bash |
 <!-- END GENERATED: migration-tools -->
 
 A permission rule can't be scoped to a subagent, so none of your existing rules depended on an agent's old grants. What changes is how an agent behaves:
