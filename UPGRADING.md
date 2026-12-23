@@ -141,7 +141,7 @@ if ($dirs) {
 
 ## If you installed the `subagent-catalog` commands
 
-v2 shipped `tools/subagent-catalog/`, a set of `/subagent-catalog:*` slash commands you copied into `~/.claude/commands/`. v3 deletes it (#314): with 25 agents in five plugins there is nothing to search, and `/plugin` lists every agent. Your copy never updated, and its links point at v2 paths that no longer exist. Remove it and its cache:
+v2 shipped `tools/subagent-catalog/`, a set of `/subagent-catalog:*` slash commands you copied into `~/.claude/commands/`. v3 deletes it (#314): the catalog is now small enough that there is nothing to search, and `/plugin` lists every agent. The command files themselves never updated, so remove them and their cache:
 
 ```bash
 rm -rv -- "$HOME/.claude/commands/subagent-catalog" "$HOME/.claude/cache/subagent-catalog.md"
@@ -150,6 +150,8 @@ rm -rv -- "$HOME/.claude/commands/subagent-catalog" "$HOME/.claude/cache/subagen
 ```powershell
 Remove-Item -Recurse -Confirm "$HOME\.claude\commands\subagent-catalog", "$HOME\.claude\cache\subagent-catalog.md"
 ```
+
+If you used `/subagent-catalog:fetch` to save agents into `~/.claude/agents/`, those files are copies like any other: remove them as [If you installed with `install-agents.sh` or copied files](#if-you-installed-with-install-agentssh-or-copied-files) describes.
 
 ## Names in your own configuration
 

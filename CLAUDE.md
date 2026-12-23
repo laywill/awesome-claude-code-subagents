@@ -401,7 +401,7 @@ A major release that changes many categories runs on a release branch, not `main
 
 - The train is `release/vX.Y.Z`, branched from `main`. Its first commit sets every category `plugin.json`, every `marketplace.json` plugin entry and `metadata.version` to the release version, so `claude plugin validate . --strict` passes on every PR into it. It also adds `release/**` to the CI triggers.
 - While a train is open, the milestone's issues branch from the train, open PRs with `--base release/vX.Y.Z`, and change no version.
-- `Closes #N` does nothing in a PR into the train: GitHub acts on closing keywords only for merges into the default branch. After merging, close each issue the PR completes by hand (`gh issue close N --reason completed --comment "Completed by #PR."`).
+- `Closes #N` in the description of a PR into the train closes nothing: GitHub acts on closing keywords only for merges into the default branch. (One in a commit message is carried into the squash commit and fires only when the release PR merges into `main`.) After merging, close each issue the PR completes by hand (`gh issue close N --reason completed --comment "Completed by #PR."`).
 - When `main` moves, merge `main` into the train. Never rebase it: that needs a force-push.
 - One draft PR merges the train into `main` at release. Tag `main` after that merge.
 - `release/v3.0.0` is open now: #383 is the release PR, and #324 lists the milestone.
